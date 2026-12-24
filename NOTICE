@@ -5,7 +5,9 @@ Required by Apache License 2.0, Section 4(b) and 4(d).
 
 License   : Apache License 2.0, Version 2.0, January 2004
 Copyright : EyvesCloud (EyvesCloud v3.6.37), github.com/fenhaolost/eyves-vm-panel
-Updated on: 2026-12-24 (RS-05b-2: secrets_at_rest.go, encoding/json encode.go and
+Updated on: 2026-12-24 (RS-05b-3: store_db.go's four key constructors and the EncryptNodeToken
+            seam behind them, plus the rbac.rs `\b` escape branch that an interrupted injection
+            sweep had deleted and a commit had then carried; RS-05b-2: secrets_at_rest.go, encoding/json encode.go and
             strconv.FormatFloat 'e' in eyves-core; RS-05b-1: gostr.rs from
             internal/taskstore/util.go and internal/api/util.go; RS-05a: gojson.rs,
             gostime.rs, ipnet.go and url.go into eyves-core; RS-04b-1: token.go,
@@ -925,6 +927,52 @@ Updated on: 2026-12-24 (RS-05b-2: secrets_at_rest.go, encoding/json encode.go an
           guarantee plus a published-file guarantee, so the injection moved to the chmod
           (which is red) and the masking is written into the source comment instead of
           being quietly dropped.)
+    backend/internal/config/store_db.go:96-140 (newStoreMetaKey / jsonKey / secretKey /
+      jsonSecretKey and the StoreEntry constructors behind them),
+      backend/internal/config/secrets_at_rest.go:83-123 (EncryptSecretAtRest and its
+      key-sourcing seam)
+      -> crates/eyves-configstore/tests/configstore_contract.rs over key_constructors.csv
+         (RS-05b-3 differential fixture: 81 records over 7 ops — entry_json 11, entry_secret 14,
+          sane_secret 7, entry_jsonsecret 12, sane_jsonsecret 12, guard 8, src_type 17 — from
+          eyves-impl/refbackend/internal/config/rustoracle_keys_test.go, which calls the four
+          unexported key constructors and the two `StoreEntry` builders directly.
+          These rows are fingerprints of *decisions*, not of ciphertext: `entry_json` pins the stored
+          document a `jsonKey` writes (key sort, HTML escapes, `1e+21`, the duplicate-key last-wins rule,
+          and the one failure sentence `序列化 app_meta[k] 失败: …`), the three `*_secret` ops pin what the
+          in-place seal leaves behind, and `out` for `guard` and `src_type` is a verdict rather than a
+          document. Those last two ops are the arms a Rust port cannot derive from its own types:
+          `src_type` records the Go type word `MetaSource` reports for each source kind — `<nil>`, `bool`,
+          `float64`, `string`, `[]interface {}` and `map[string]interface {}`, with Go's space in the last
+          two — and `guard` records, per kind, whether the entry installs a stored-form guard at all
+          (`secret`, `jsonsecret` and `normalized` yes; `text`, `bool`, `int`, `float` and `json` no),
+          which is what decides whether a row is re-checked on load.
+          The `entry_secret` rows drive the cipher twice over: the harness re-seals with the nonce it
+          recovered from Go's blob and requires byte equality, and it asserts that a *different* nonce
+          gives a *different* blob — that pair is the difference between a fresh ciphertext on every save
+          and a rewrite, and neither half is checkable from the corpus text alone.
+          Three defects in the harness itself were found while building this fixture, and each one is
+          the kind that leaves a green suite behind. (1) The `fields` column was written without
+          `storeUnesc`, so a multi-field row arrived at the constructor as one impossible field name
+          (`password\x1Fsmtp_password`); Go then encrypted nothing and the row was still *self-consistent*
+          — unencrypted output plus sane=true — so the Go-side shape check passed and only the Rust
+          replay could see it. (2) The blob comparison used to accept byte equality outright, which let a
+          port that base64-encodes instead of encrypting score full marks; it now requires the AES
+          round-trip (`seal(open(mine)) == theirs`) and accepts a bare equality only when the bytes also
+          appear verbatim in the input document, i.e. only for `EncryptNodeToken`'s "already a blob" arm.
+          (3) The nonce constant was 26 characters long rather than 24, which the builder accepted because
+          nothing asserted the length; there is now a `len(nonce) != 2*12` guard in the generator.
+          The plaintext argument of `encrypt_node_token_with` became `&[u8]` because of this fixture: Go
+          strings are bytes, `gojson::Value::Str` can hold a byte sequence that is not UTF-8 (the `a\xffb`
+          row), and a `&str`-only seam would have to corrupt a secret before encrypting it.
+          Proven by 18 targeted mutations (3 in node_token.rs, 1 in secrets_at_rest.rs, 14 in
+          store_meta.rs), all red, tree byte-identical to the backups afterwards. Two candidate
+          mutations were dropped before being run because they are equivalent to the code they mutate —
+          `encrypt_secret_at_rest` is `encrypt_secret_at_rest_checked(..).unwrap_or_default()` by
+          definition, and the `plain == ""` arm of `EncryptSecretAtRestChecked` is unreachable through the
+          field walker, which skips empty strings first; the empty-cell rows in node_token.csv cover that
+          arm directly. Two older RS-05b mutations were retired here as well: their anchors named
+          `encrypt_node_token(&str)`, and the two short-circuit arms now live in
+          `encrypt_node_token_bytes(&[u8])`, which the new entries mutate.)
     Go standard library path/filepath (Ext, Dir)
       -> crates/eyves-core/src/gofilepath.rs
          (RS-05b-1 added `ext` and `dir`, which `getDBPath` and the key file's
@@ -1056,3 +1104,89 @@ Updated on: 2026-12-24 (RS-05b-2: secrets_at_rest.go, encoding/json encode.go an
   This port targets the LXC and KVM drivers only, matching the constraint
   agreed for the Rust rewrite. Other hypervisor backends present upstream are
   not represented here.
+
+6. Differential-evidence status ("plan C", agreed 2026-12-24)
+-------------------------------------------------------------
+  The operator chose the delivery order "run first, then fix, then verify".
+  That order narrows where a *real upstream Go answer* is on record, so the
+  boundary is written down rather than left to be discovered. Everything under
+  "pinned" below was replayed byte for byte against Go output captured in
+  eyves-impl/refbackend (67 corpus files, 19,232 lines, counted 2026-12-24).
+  Everything under "not pinned" is a translation whose only evidence today is
+  that it compiles, that its own tests pass, and - where an injection entry
+  exists - that a deliberate defect turns the suite red.
+
+  Pinned by real Go answers
+    internal/config    store_db, store_index, store_cells, panel_access,
+                       ssl_paths, secrets_at_rest, nodetoken_crypto, token,
+                       auth_secret, keyhash, sanitized  (3,946 corpus lines in
+                       eyves-configstore, 456 in eyves-db, plus the stdlib half
+                       below)
+    internal/api       origins.go, session_cookie.go, rbac.go, the JWT/session
+                       claims path of auth.go, ratelimit.go   (9,696 lines in
+                       eyves-auth)
+    internal/{sts,kms,license,rbac,apiratelimit}  whole-package surfaces
+    internal/server    setupRoutes as the Go 1.26 ServeMux sees it (all 341
+                       registrations), the request-line adapter, the HTTPS 301,
+                       the two refusal shapes, sslEnabled, clientAddress
+                       (3,862 lines in eyves-http)
+    Go stdlib ported here  net/url, net, net/netip, net/http (Cookie, ServeMux,
+                       ReadRequest), encoding/json (decode *and* encode),
+                       encoding/base64, encoding/hex, strconv, strings, unicode,
+                       unicode/utf8, path/filepath, time (RFC3339), and the
+                       AES-GCM / ed25519 agreement between `ring` and Go
+                       (1,272 lines in eyves-core)
+
+  Not pinned - no differential evidence exists for these yet
+    internal/api      87,738 non-test lines / 168 files. Only the routing layer
+                      and the login throttle are replayed; **no handler body,
+                      response envelope or status code has a Go counterpart on
+                      record yet**. Measurement: 238 distinct `"/api/…"` string
+                      literals in those 168 files, 151 of which appear verbatim
+                      somewhere under crates/*/src, so 87 path literals exist
+                      upstream with no ported counterpart. Counts were taken
+                      with
+                        find internal/api -name '*.go' ! -name '*_test.go' \
+                          -print0 | xargs -0 grep -ho '"/api/[^"]*"' | sort -u
+                      and the same grep over crates/*/src.
+    internal/kvm      12,658 / 18. Plan C keeps differential evidence for auth,
+                      configstore and lxc only, so the KVM driver - half of what
+                      this panel is for - is currently translation plus its own
+                      tests. This is the largest single risk in the list.
+    internal/lxc      15,037 / 15. Retained for differential work, not started.
+    internal/config   roughly 10,000 of its 21,214 lines are still unported, and
+                      within the ported part several files are pinned only for
+                      the functions the panel's call sites use.
+    other packages    cli 4,215 / 6, storage 3,550 / 13, netbackend 2,449 / 7,
+                      s3 1,507 / 4, agent 1,499 / 3, metering 979 / 3,
+                      secgroup 708 / 2, and ~8,600 lines spread over 35 smaller
+                      packages (scheduler, taskqueue, notify, ha, node, session,
+                      secrets, templatesign, agentproto, imds, livemigrate,
+                      rbdbackup, zfsreplicate, …) - none of them ported yet, so
+                      none of them pinned.
+    frontend          apps/panel-web is checked against F-1…F-5 (the admin path
+                      and nonce injection, the 401 re-check, the v2 envelope
+                      typing, the WS subprotocol echo), not against a rendered
+                      DOM diff of the React original.
+
+  Gaps that no corpus can close on this machine, recorded rather than hidden
+    RT-1   the generated schema has never been executed against a real
+           PostgreSQL; the build host has none, so `schema-live.sql` is still
+           a hand-derived expectation.
+    RT-9   the sub-path table for prefix-registered handlers is not written.
+    RT-17  ALPN offers http/1.1 only; a Go TLS server negotiates h2 without the
+           author opting in, and `h2` is not in the offline registry.
+    RT-18  nothing is ever compressed: no DEFLATE crate exists offline, so
+           gzipMiddleware decides correctly and then emits no body transform.
+    RT-19  Go's ReadTimeout / IdleTimeout have no hyper equivalent, and
+           MaxHeaderBytes is byte-denominated where hyper counts headers.
+    RT-23  the three eyves-http seams (panel access, forwarded IP, SSL paths)
+           are injected as closures until RS-09 wires the real configstore.
+    RS-16  that domain needs operator authorisation before it can be ported.
+
+  What an operator should conclude: a green workspace here means "the pinned
+  surface still agrees with upstream Go", not "this panel behaves like the
+  upstream panel". The un-pinned surface above is where a behavioural
+  difference will first show up in production, and the three retained
+  differential domains (auth, configstore, lxc) are where it will be caught.
+
