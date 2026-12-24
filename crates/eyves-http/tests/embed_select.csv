@@ -1,0 +1,78 @@
+id,pattern,tree,out
+upstream_gitkeep_only,web/**,2:10:d 3:web 0:20:f 12:web/.gitkeep 0:,1:21:F 12:web/.gitkeep 1:0
+upstream_after_npm,web/**,4:42:f 18:web/assets/app.css 15:body{color:red}40:f 17:web/assets/app.js 14:console.log(1)26:f 15:web/favicon.ico 3:ICO38:f 14:web/index.html 15:<!doctype html>,4:28:F 18:web/assets/app.css 2:1527:F 17:web/assets/app.js 2:1424:F 15:web/favicon.ico 1:324:F 14:web/index.html 2:15
+upstream_dotfile_copied,web/**,3:22:f 12:web/.babelrc 2:{}26:f 17:web/.map/index.js 1:x28:f 14:web/index.html 6:<html>,3:21:F 12:web/.babelrc 1:226:F 17:web/.map/index.js 1:123:F 14:web/index.html 1:6
+bare_dir,web,2:17:f 9:web/a.txt 1:A22:f 13:web/sub/b.txt 1:B,2:17:F 9:web/a.txt 1:122:F 13:web/sub/b.txt 1:1
+bare_dir_skips_dot,web,3:20:f 11:web/.hidden 1:H19:f 10:web/_under 1:U17:f 9:web/a.txt 1:A,1:17:F 9:web/a.txt 1:1
+bare_dir_skips_dotdir,web,3:20:f 11:web/.cfg/rc 1:C17:f 9:web/_d2/x 1:X17:f 9:web/a.txt 1:A,1:17:F 9:web/a.txt 1:1
+bare_dir_only_dotfile,web,1:20:f 12:web/.gitkeep 0:,E69:pattern web: cannot embed directory web: contains no embeddable files
+bare_dir_only_underscore,web,1:17:f 9:web/_keep 1:K,E69:pattern web: cannot embed directory web: contains no embeddable files
+wild_only_dotfile,web/**,1:20:f 12:web/.gitkeep 0:,1:21:F 12:web/.gitkeep 1:0
+star_only_dotfile,web/*,1:20:f 12:web/.gitkeep 0:,1:21:F 12:web/.gitkeep 1:0
+explicit_dotfile,web/.gitkeep,1:20:f 12:web/.gitkeep 0:,1:21:F 12:web/.gitkeep 1:0
+explicit_underscore,web/_keep,1:17:f 9:web/_keep 1:K,1:17:F 9:web/_keep 1:1
+recursion_excludes_inner_dot,web/**,2:19:f 10:web/a/.hid 1:H17:f 9:web/a/vis 1:V,1:17:F 9:web/a/vis 1:1
+recursion_excludes_inner_underscore,web/**,2:19:f 10:web/a/_und 1:U17:f 9:web/a/vis 1:V,1:17:F 9:web/a/vis 1:1
+recursion_two_levels,web/**,3:23:f 14:web/a/.g/h.txt 1:H25:f 16:web/a/b/.e/f.txt 1:F24:f 15:web/a/b/c/d.txt 1:D,1:24:F 15:web/a/b/c/d.txt 1:1
+dotdir_matched_directly,web/**,2:21:f 12:web/.d1/.hid 1:H20:f 11:web/.d1/vis 1:V,1:20:F 11:web/.d1/vis 1:1
+underdir_matched_directly,web/**,2:19:f 10:web/_d2/.y 1:Y17:f 9:web/_d2/x 1:X,1:17:F 9:web/_d2/x 1:1
+star_equals_starstar,web/*,3:20:f 11:web/.d1/vis 1:V17:f 9:web/a/vis 1:V15:f 7:web/top 1:T,3:20:F 11:web/.d1/vis 1:117:F 9:web/a/vis 1:115:F 7:web/top 1:1
+subtree_pattern,web/a/**,4:19:f 10:web/a/.hid 1:H19:f 10:web/a/b/.q 1:Q17:f 9:web/a/b/p 1:P17:f 9:web/a/vis 1:V,3:19:F 10:web/a/.hid 1:117:F 9:web/a/b/p 1:117:F 9:web/a/vis 1:1
+dot_subtree_pattern,web/.d1/**,2:27:f 18:web/.d1/nest/.deep 1:D20:f 11:web/.d1/vis 1:V,E85:pattern web/.d1/**: cannot embed directory web/.d1/nest: contains no embeddable files
+empty_dir_in_tree,web/**,2:17:f 9:web/a.txt 1:A16:d 9:web/empty 0:,E78:pattern web/**: cannot embed directory web/empty: contains no embeddable files
+empty_subdir_deep,web/**,2:20:f 11:web/a/b.txt 1:B18:d 10:web/a/nada 0:,1:20:F 11:web/a/b.txt 1:1
+symlink_matched,web/**,2:17:f 9:web/a.txt 1:A19:l 7:web/lnk 5:a.txt,E51:pattern web/**: cannot embed irregular file web/lnk
+symlink_unmatched,web/a.txt,2:17:f 9:web/a.txt 1:A19:l 7:web/lnk 5:a.txt,1:17:F 9:web/a.txt 1:1
+symlink_dir_matched,web/**,2:17:l 7:web/lnk 3:sub22:f 13:web/sub/b.txt 1:B,E51:pattern web/**: cannot embed irregular file web/lnk
+dir_no_embeddable_under_wildcard,web/keep/**,1:23:f 14:web/keep/.only 1:Z,1:23:F 14:web/keep/.only 1:1
+bad_dir_and_file_order,web/**,3:17:f 9:web/a.txt 1:A20:l 8:web/mldk 5:a.txt18:d 10:web/zempty 0:,E52:pattern web/**: cannot embed irregular file web/mldk
+bad_dir_vs_file_order,web/**,2:20:l 11:web/aa-link 1:x20:d 12:web/zz-empty 0:,E55:pattern web/**: cannot embed irregular file web/aa-link
+empty_dir_wild,web/**,2:17:f 9:web/a.txt 1:A18:d 10:web/empty2 0:,E79:pattern web/**: cannot embed directory web/empty2: contains no embeddable files
+empty_dir_star,web/*,2:17:f 9:web/a.txt 1:A18:d 10:web/empty2 0:,E78:pattern web/*: cannot embed directory web/empty2: contains no embeddable files
+empty_dir_bare,web,2:17:f 9:web/a.txt 1:A18:d 10:web/empty2 0:,1:17:F 9:web/a.txt 1:1
+empty_dir_sub_pattern,web/sub/*,2:22:f 13:web/sub/a.txt 1:A22:d 14:web/sub/empty2 0:,E86:pattern web/sub/*: cannot embed directory web/sub/empty2: contains no embeddable files
+empty_root_wild,web/**,1:10:d 3:web 0:,E39:pattern web/**: no matching files found
+empty_root_bare,web,1:10:d 3:web 0:,E69:pattern web: cannot embed directory web: contains no embeddable files
+all_wild_empty,all:web/**,2:17:f 9:web/a.txt 1:A18:d 10:web/empty2 0:,E83:pattern all:web/**: cannot embed directory web/empty2: contains no embeddable files
+empty_dir_before_link,web/**,2:20:d 12:web/aa-empty 0:24:l 11:web/zz-link 5:a.txt,E81:pattern web/**: cannot embed directory web/aa-empty: contains no embeddable files
+link_before_empty_dir,web/**,2:24:l 11:web/aa-link 5:a.txt20:d 12:web/zz-empty 0:,E55:pattern web/**: cannot embed irregular file web/aa-link
+dotdir_holding_only_dotfile,web/**,2:13:d 6:web/.d 0:17:f 9:web/.d/.x 1:Y,E75:pattern web/**: cannot embed directory web/.d: contains no embeddable files
+all_recursion_includes_inner_dot,all:web/**,2:19:f 10:web/a/.hid 1:H17:f 9:web/a/vis 1:V,2:19:F 10:web/a/.hid 1:117:F 9:web/a/vis 1:1
+all_bare_recursion,all:web,3:16:f 8:web/_d/x 1:X17:f 9:web/a.txt 1:A21:f 12:web/sub/.hid 1:H,3:16:F 8:web/_d/x 1:117:F 9:web/a.txt 1:121:F 12:web/sub/.hid 1:1
+css_with_colon,web/**,1:35:f 11:web/app.css 15:body{color:red},1:21:F 11:web/app.css 2:15
+space_in_name,web/**,1:20:f 11:web/a b.txt 1:X,1:20:F 11:web/a b.txt 1:1
+missing_dir,nope,1:17:f 9:web/a.txt 1:A,E37:pattern nope: no matching files found
+missing_file,web/zz.txt,1:17:f 9:web/a.txt 1:A,E43:pattern web/zz.txt: no matching files found
+abs_pattern,/web/a.txt,1:17:f 9:web/a.txt 1:A,E42:pattern /web/a.txt: invalid pattern syntax
+parent_escape,web/../web/a.txt,1:17:f 9:web/a.txt 1:A,E48:pattern web/../web/a.txt: invalid pattern syntax
+bad_glob,web/[],1:17:f 9:web/a.txt 1:A,E38:pattern web/[]: invalid pattern syntax
+all_prefix,all:web/a.txt,1:17:f 9:web/a.txt 1:A,1:17:F 9:web/a.txt 1:1
+all_prefix_dot,all:web/.hid,1:16:f 8:web/.hid 1:H,1:16:F 8:web/.hid 1:1
+all_bare_dotdir,all:web,1:20:f 12:web/.gitkeep 0:,1:21:F 12:web/.gitkeep 1:0
+glob_prefix,web/*.html,3:19:f 10:web/app.js 1:J28:f 14:web/index.html 6:<html>26:f 17:web/sub/deep.html 1:D,1:23:F 14:web/index.html 1:6
+glob_mid,web/*/app.js,2:21:f 12:web/a/app.js 1:A23:f 14:web/b/c/app.js 1:C,1:21:F 12:web/a/app.js 1:1
+glob_question,web/a?.txt,3:21:f 10:web/a1.txt 3:one24:f 11:web/a12.txt 5:three21:f 10:web/ab.txt 3:two,2:19:F 10:web/a1.txt 1:319:F 10:web/ab.txt 1:3
+glob_dotted_name,web/.*,3:14:f 6:web/.a 1:A14:f 6:web/.b 1:B13:f 5:web/c 1:C,2:14:F 6:web/.a 1:114:F 6:web/.b 1:1
+glob_underscore_name,web/_*,3:14:f 6:web/_a 1:A16:f 8:web/_d/x 1:X13:f 5:web/b 1:B,2:14:F 6:web/_a 1:116:F 8:web/_d/x 1:1
+glob_inside_dotdir,web/.cfg/*,2:25:f 16:web/.cfg/.secret 1:S20:f 11:web/.cfg/rc 1:R,2:25:F 16:web/.cfg/.secret 1:120:F 11:web/.cfg/rc 1:1
+nested_glob_star_only,web/**/x.txt,2:20:f 11:web/a/x.txt 1:A17:f 9:web/x.txt 1:B,1:20:F 11:web/a/x.txt 1:1
+dangling_symlink,web/**,2:17:f 9:web/a.txt 1:A21:l 7:web/lnk 7:nowhere,E51:pattern web/**: cannot embed irregular file web/lnk
+dir_named_index,web/**,2:17:f 9:web/a.txt 1:A24:f 15:web/index/inner 1:I,2:17:F 9:web/a.txt 1:124:F 15:web/index/inner 1:1
+uppercase_names,web/**,2:14:f 6:web/.A 1:y19:f 10:web/A.HTML 1:X,2:14:F 6:web/.A 1:119:F 10:web/A.HTML 1:1
+double_star_deep,web/a/**,2:25:f 16:web/a/b/.c/f.txt 1:F26:f 17:web/a/b/c/d/e.txt 1:E,1:26:F 17:web/a/b/c/d/e.txt 1:1
+star_in_dir_only,web/*/x.txt,3:22:f 13:web/a/b/x.txt 1:B20:f 11:web/a/x.txt 1:A17:f 9:web/x.txt 1:C,1:20:F 11:web/a/x.txt 1:1
+link_inside_recursion,web/**,2:20:f 11:web/a/b.txt 1:B21:l 9:web/a/lnk 5:b.txt,1:20:F 11:web/a/b.txt 1:1
+link_under_all_prefix,all:web/**,2:17:f 9:web/a.txt 1:A19:l 7:web/lnk 5:a.txt,E55:pattern all:web/**: cannot embed irregular file web/lnk
+link_in_subtree_pattern,web/a/**,2:21:l 9:web/a/lnk 5:x.txt20:f 11:web/a/x.txt 1:X,E55:pattern web/a/**: cannot embed irregular file web/a/lnk
+dot_element,web/./a.txt,1:17:f 9:web/a.txt 1:A,E43:pattern web/./a.txt: invalid pattern syntax
+double_slash,web//a.txt,1:17:f 9:web/a.txt 1:A,E42:pattern web//a.txt: invalid pattern syntax
+parent_element_mid,web/a/../a/x.txt,1:20:f 11:web/a/x.txt 1:X,E48:pattern web/a/../a/x.txt: invalid pattern syntax
+relative_dot_prefix,./web,2:16:f 8:web/.hid 1:H17:f 9:web/a.txt 1:A,E37:pattern ./web: invalid pattern syntax
+trailing_slash_dir,web/,1:17:f 9:web/a.txt 1:A,E36:pattern web/: invalid pattern syntax
+trailing_slash_wild,web/**/,1:17:f 9:web/a.txt 1:A,E39:pattern web/**/: invalid pattern syntax
+leading_double_star,**/x.txt,2:20:f 11:web/a/x.txt 1:A17:f 9:web/x.txt 1:B,1:17:F 9:web/x.txt 1:1
+backslash_is_not_an_escape,web/a\b.txt,2:21:f 11:web/a\b.txt 2:BS20:f 10:web/ab.txt 2:AB,1:19:F 10:web/ab.txt 1:2
+open_char_class,web/[a-],2:18:f 9:web/-.txt 2:DS17:f 9:web/a.txt 1:A,E40:pattern web/[a-]: invalid pattern syntax
+negated_char_class,web/[^a],3:14:f 6:web/.c 1:C17:f 9:web/a.txt 1:A17:f 9:web/b.txt 1:B,E41:pattern web/[^a]: no matching files found
+glob_is_case_sensitive,web/*.HTML,2:19:f 10:web/a.html 1:l19:f 10:web/b.HTML 1:u,1:19:F 10:web/b.HTML 1:1
+glob_matches_nothing,web/*/x.txt,1:20:f 11:web/a/y.txt 1:Y,E44:pattern web/*/x.txt: no matching files found

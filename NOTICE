@@ -1348,7 +1348,7 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (74 corpus files, 29,598 lines, counted 2026-12-24).
+  eyves-impl/refbackend (75 corpus files, 29,676 lines, counted 2026-12-24).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1508,6 +1508,31 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                       and nonce injection, the 401 re-check, the v2 envelope
                       typing, the WS subprotocol echo), not against a rendered
                       DOM diff of the React original.
+    internal/server   the *static embedding* half only. `embed_select.csv`
+                      (77 rows) records what `go build` does with a `//go:embed`
+                      pattern - which files it selects and the exact text of the
+                      four build errors - measured by compiling one throwaway
+                      module per pattern, because `cmd/go/internal/load` resolves
+                      directives at build time and exposes nothing a test can
+                      call. Nothing under crates/ replays it yet: the Rust
+                      counterpart (`eyves-http/src/embedtree.rs` plus a std-only
+                      `build.rs`) is the card in progress, so until that replay
+                      exists the file is an oracle with no port, not evidence of
+                      equivalence (RT-24). Two facts the harness settled that a
+                      reasonable reading of the Go docs would have got wrong: a
+                      wildcard that hits a name directly keeps `.`- and
+                      `_`-prefixed entries - which is why upstream's
+                      `//go:embed web/**` compiles against a directory holding
+                      only `.gitkeep` - while the recursion into a matched
+                      *directory* drops them again; and `**` does not cross a
+                      path separator, so `web/**` is `web/*`. RD-10 named
+                      `rust-embed`; it and `include_dir` are absent from the
+                      offline registry, so the decision is corrected to
+                      `build.rs` + `include_bytes!`. `whmcs`'s
+                      `//go:embed module` stays out of scope with the rest of
+                      billing (§4), and `mime.TypeByExtension` / the
+                      `Content-Type` half of `serveSPAIndex` is the next card
+                      (RS-07f), also unpinned until then.
 
   Gaps that no corpus can close on this machine, recorded rather than hidden
     RT-1   the generated schema has never been executed against a real
