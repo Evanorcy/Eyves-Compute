@@ -1,0 +1,30 @@
+input,err,addr,bits,is4,masked,zone,is4in6,contains,masked_contains,valid
+10.0.0.0/8,,10.0.0.0,8,1,10.0.0.0/8,,0,"1,0,0,0,0,0,0","1,0,0,0,0,0,0",1
+10.0.0.7/8,,10.0.0.7,8,1,10.0.0.0/8,,0,"1,0,0,0,0,0,0","1,0,0,0,0,0,0",1
+10.0.0.7/33,"netip.ParsePrefix(""10.0.0.7/33""): prefix length out of range",,,,,,,,,
+0.0.0.0/0,,0.0.0.0,0,1,0.0.0.0/0,,0,"1,1,0,0,1,1,0","1,1,0,0,1,1,0",1
+::/0,,::,0,0,::/0,,0,"0,0,1,1,0,0,1","0,0,1,1,0,0,1",1
+2001:db8::/32,,2001:db8::,32,0,2001:db8::/32,,0,"0,0,1,0,0,0,0","0,0,1,0,0,0,0",1
+::ffff:1.2.3.4/120,,::ffff:1.2.3.4,120,0,::ffff:1.2.3.0/120,,1,"0,0,0,0,0,0,0","0,0,0,0,0,0,0",1
+::ffff:1.2.3.4/128,,::ffff:1.2.3.4,128,0,::ffff:1.2.3.4/128,,1,"0,0,0,0,0,0,0","0,0,0,0,0,0,0",1
+1.2.3.4,"netip.ParsePrefix(""1.2.3.4""): no '/'",,,,,,,,,
+/8,"netip.ParsePrefix(""/8""): ParseAddr(""""): unable to parse IP",,,,,,,,,
+1.2.3.4/,"netip.ParsePrefix(""1.2.3.4/""): bad bits after slash: """"",,,,,,,,,
+1.2.3.4/abc,"netip.ParsePrefix(""1.2.3.4/abc""): bad bits after slash: ""abc""",,,,,,,,,
+1.2.3.4/ 8,"netip.ParsePrefix(""1.2.3.4/ 8""): bad bits after slash: "" 8""",,,,,,,,,
+1.2.3.400/24,"netip.ParsePrefix(""1.2.3.400/24""): ParseAddr(""1.2.3.400""): IPv4 field has value >255",,,,,,,,,
+2001:db8::1/129,"netip.ParsePrefix(""2001:db8::1/129""): prefix length out of range",,,,,,,,,
+fe80::1%eth0/64,"netip.ParsePrefix(""fe80::1%eth0/64""): IPv6 zones cannot be present in a prefix",,,,,,,,,
+10.0.0.0/08,"netip.ParsePrefix(""10.0.0.0/08""): bad bits after slash: ""08""",,,,,,,,,
+010.0.0.0/8,"netip.ParsePrefix(""010.0.0.0/8""): ParseAddr(""010.0.0.0""): IPv4 field has octet with leading zero",,,,,,,,,
+::1/128,,::1,128,0,::1/128,,0,"0,0,0,0,0,0,0","0,0,0,0,0,0,0",1
+127.0.0.1/32,,127.0.0.1,32,1,127.0.0.1/32,,0,"0,0,0,0,0,0,0","0,0,0,0,0,0,0",1
+2001:0db8:0000::/48,,2001:db8::,48,0,2001:db8::/48,,0,"0,0,1,0,0,0,0","0,0,1,0,0,0,0",1
+::ffff:0:0/96,,::ffff:0.0.0.0,96,0,::ffff:0.0.0.0/96,,1,"0,0,0,1,0,0,0","0,0,0,1,0,0,0",1
+255.255.255.255/32,,255.255.255.255,32,1,255.255.255.255/32,,0,"0,0,0,0,0,0,0","0,0,0,0,0,0,0",1
+-1.0.0.0/8,"netip.ParsePrefix(""-1.0.0.0/8""): ParseAddr(""-1.0.0.0""): unexpected character (at ""-1.0.0.0"")",,,,,,,,,
+1.2.3.4/8/8,"netip.ParsePrefix(""1.2.3.4/8/8""): ParseAddr(""1.2.3.4/8""): unexpected character (at ""/8"")",,,,,,,,,
+2001:db8::%/32,"netip.ParsePrefix(""2001:db8::%/32""): ParseAddr(""2001:db8::%""): zone must be a non-empty string",,,,,,,,,
+[::1]/128,"netip.ParsePrefix(""[::1]/128""): ParseAddr(""[::1]""): each colon-separated field must have at least one digit (at ""[::1]"")",,,,,,,,,
+10.0.0.0/8 ,"netip.ParsePrefix(""10.0.0.0/8 ""): bad bits after slash: ""8 """,,,,,,,,,
+" 10.0.0.0/8","netip.ParsePrefix("" 10.0.0.0/8""): ParseAddr("" 10.0.0.0""): unexpected character (at "" 10.0.0.0"")",,,,,,,,,

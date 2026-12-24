@@ -1,0 +1,147 @@
+op,in,out,err
+roundtrip,null,null,
+roundtrip,true,true,
+roundtrip,false,false,
+roundtrip,0,0,
+roundtrip,-0,-0,
+roundtrip,0.0,0,
+roundtrip,-0.0,-0,
+roundtrip,1,1,
+roundtrip,-1,-1,
+roundtrip,1.5,1.5,
+roundtrip,-1.5,-1.5,
+roundtrip,0e0,0,
+roundtrip,0E+0,0,
+roundtrip,1e1,10,
+roundtrip,1E2,100,
+roundtrip,1e+2,100,
+roundtrip,100,100,
+roundtrip,1000000,1000000,
+roundtrip,3.0,3,
+roundtrip,2.50,2.5,
+roundtrip,-0.0000001,-1e-7,
+roundtrip,1e-7,1e-7,
+roundtrip,1e-6,0.000001,
+roundtrip,0.000001,0.000001,
+roundtrip,9.999999999999998e-7,9.999999999999997e-7,
+roundtrip,1.7e-8,1.7e-8,
+roundtrip,1e-22,1e-22,
+roundtrip,1e-21,1e-21,
+roundtrip,1e-20,1e-20,
+roundtrip,1e20,100000000000000000000,
+roundtrip,999999999999999868928,999999999999999900000,
+roundtrip,1e21,1e+21,
+roundtrip,999999999999999983222784,1e+24,
+roundtrip,1e22,1e+22,
+roundtrip,1e23,1e+23,
+roundtrip,1e100,1e+100,
+roundtrip,1e308,1e+308,
+roundtrip,1.7976931348623157e308,1.7976931348623157e+308,
+roundtrip,-1.7976931348623157e308,-1.7976931348623157e+308,
+roundtrip,5e-324,5e-324,
+roundtrip,2.2250738585072014e-308,2.2250738585072014e-308,
+roundtrip,9007199254740993,9007199254740992,
+roundtrip,123456789012345678901234567890,1.2345678901234568e+29,
+roundtrip,1e400,null,json: cannot unmarshal number 1e400 into Go value of type float64
+roundtrip,1e-400,0,
+roundtrip,-1e400,null,json: cannot unmarshal number -1e400 into Go value of type float64
+roundtrip,1e-310,1e-310,
+roundtrip,1e-323,1e-323,
+roundtrip,7.1e-322,7.1e-322,
+roundtrip,1.0000000000000002e-323,1e-323,
+roundtrip,"""""","""""",
+roundtrip,"""a""","""a""",
+roundtrip,""" """,""" """,
+roundtrip,"""\\t""","""\\t""",
+roundtrip,"""\\n""","""\\n""",
+roundtrip,"""\\r""","""\\r""",
+roundtrip,"""\\b""","""\\b""",
+roundtrip,"""\\f""","""\\f""",
+roundtrip,"""\\\\""","""\\\\""",
+roundtrip,"""\\""""","""\\""""",
+roundtrip,"""\\/""","""/""",
+roundtrip,"""\\u005c""","""\\\\""",
+roundtrip,"""\\u005ct""","""\\\\t""",
+roundtrip,"""\\u0022""","""\\""""",
+roundtrip,"""\\u005cn""","""\\\\n""",
+roundtrip,"""a<b>c&d""","""a\\u003cb\\u003ec\\u0026d""",
+roundtrip,"""<script>alert(1)</script>""","""\\u003cscript\\u003ealert(1)\\u003c/script\\u003e""",
+roundtrip,"""x\\u005c\\u0022y""","""x\\\\\\""y""",
+roundtrip,"""\\u0000\\u0001\\u001f""","""\\u0000\\u0001\\u001f""",
+roundtrip,"""\\u0020\\u007e""",""" ~""",
+roundtrip,"""\\u007f""","""\x7F""",
+roundtrip,"""\\u0080""","""""",
+roundtrip,"""\\u00a0""",""" """,
+roundtrip,"""\\u2028\\u2029""","""\\u2028\\u2029""",
+roundtrip,"""\\ud800""","""�""",
+roundtrip,"""\\udfff""","""�""",
+roundtrip,"""\\ud83d\\ude00""","""😀""",
+roundtrip,"""\\u00e9""","""é""",
+roundtrip,"""\\u6f22""","""漢""",
+roundtrip,"""caf\\u00e9""","""café""",
+roundtrip,"""\\ufffd""","""�""",
+roundtrip,"""a\x7Fb""","""a\x7Fb""",
+roundtrip,"{""k"":""\xC0\x80""}","{""k"":""��""}",
+roundtrip,"{""k"":""\xE0\x80\x80""}","{""k"":""���""}",
+roundtrip,"{""k"":""\xED\xA0\x80""}","{""k"":""���""}",
+roundtrip,"{""k"":""\xF4\x90\x80\x80""}","{""k"":""����""}",
+roundtrip,"{""k"":""\xFF""}","{""k"":""�""}",
+roundtrip,"{""k"":""A\xC0""}","{""k"":""A�""}",
+roundtrip,"{""\xC0\x80"":""v""}","{""��"":""v""}",
+roundtrip,"{""k"":""\xC3""}","{""k"":""�""}",
+roundtrip,{},{},
+roundtrip,"{""b"":1,""a"":2}","{""a"":2,""b"":1}",
+roundtrip,"{""z"":1,""y"":2,""x"":3}","{""x"":3,""y"":2,""z"":1}",
+roundtrip,"{""B"":1,""a"":2,""A"":3,""b"":4}","{""A"":3,""B"":1,""a"":2,""b"":4}",
+roundtrip,"{"""":1,""~"":2,"" "":3}","{"""":1,"" "":3,""~"":2}",
+roundtrip,"{""\\u005c\\u0022"":1,""a"":2,""é"":3,""漢"":4,""0"":5}","{""0"":5,""\\\\\\"""":1,""a"":2,""é"":3,""漢"":4}",
+roundtrip,"{""<k>"":1,""&k2"":2,""k\\""3"":4}","{""\\u0026k2"":2,""\\u003ck\\u003e"":1,""k\\""3"":4}",
+roundtrip,"{""\\u0001"":1,""!"":2,""~"":3,""\\"""":4}","{""\\u0001"":1,""!"":2,""\\"""":4,""~"":3}",
+roundtrip,"{""a"":1,""a"":2,""a"":3}","{""a"":3}",
+roundtrip,"{""a"":{""b"":{""c"":{""d"":[1,[2,[3,{""e"":""f""}]]]}}}}","{""a"":{""b"":{""c"":{""d"":[1,[2,[3,{""e"":""f""}]]]}}}}",
+roundtrip,"{""arr"":[],""obj"":{},""nul"":null,""t"":true}","{""arr"":[],""nul"":null,""obj"":{},""t"":true}",
+roundtrip,"[1,2,3]","[1,2,3]",
+roundtrip,[],[],
+roundtrip,[[[]]],[[[]]],
+roundtrip,"{""n"":1.0,""s"":""1.0"",""b"":true,""z"":null}","{""b"":true,""n"":1,""s"":""1.0"",""z"":null}",
+roundtrip," { ""spaced"" : [ 1 , 2 ] , ""key"" : ""value"" } ","{""key"":""value"",""spaced"":[1,2]}",
+roundtrip,"{""tab"":1,\n""nl"":2\r,""cr"":3}\t","{""cr"":3,""nl"":2,""tab"":1}",
+roundtrip,"{""dup"":""x"",""dup"":""y""}","{""dup"":""y""}",
+roundtrip,"{""a"":""b"",""a"":""c""}","{""a"":""c""}",
+roundtrip,,null,unexpected end of JSON input
+roundtrip,{,null,unexpected end of JSON input
+roundtrip,"{""a""}",null,invalid character '}' after object key
+roundtrip,"{""a"":}",null,invalid character '}' looking for beginning of value
+roundtrip,nan,null,invalid character 'a' in literal null (expecting 'u')
+roundtrip,NaN,null,invalid character 'N' looking for beginning of value
+roundtrip,Infinity,null,invalid character 'I' looking for beginning of value
+roundtrip,01,null,invalid character '1' after top-level value
+roundtrip,1.,null,invalid character ' ' after decimal point in numeric literal
+roundtrip,.5,null,invalid character '.' looking for beginning of value
+roundtrip,+1,null,invalid character '+' looking for beginning of value
+roundtrip,"{""a"":1}{""b"":2}",null,invalid character '{' after top-level value
+roundtrip,"{""a"":1,}",null,invalid character '}' looking for beginning of object key string
+roundtrip,"[1,]",null,invalid character ']' looking for beginning of value
+roundtrip,'a',null,invalid character '\\'' looking for beginning of value
+roundtrip,"{""a"":""\\y""}",null,invalid character 'y' in string escape code
+roundtrip,"{""a"":""\\u12""}",null,"invalid character '""' in \\u hexadecimal character escape"
+roundtrip,"{""a"":""\\uzzzz""}",null,invalid character 'z' in \\u hexadecimal character escape
+roundtrip,"{""n"":1e400}","{""n"":null}",json: cannot unmarshal number 1e400 into Go value of type float64
+roundtrip,"{""n"":[1e400,2]}","{""n"":[null,2]}",json: cannot unmarshal number 1e400 into Go value of type float64
+roundtrip,"""unterminated",null,unexpected end of JSON input
+roundtrip,"{""a"":1e-400}","{""a"":0}",
+roundtrip,tru,null,invalid character ' ' in literal true (expecting 'e')
+roundtrip,nulll,null,invalid character 'l' after top-level value
+value,NaN,,json: unsupported value: NaN
+value,+Inf,,json: unsupported value: +Inf
+value,-Inf,,json: unsupported value: -Inf
+value,negzero,"{""x"":-0}",
+rawstring,\xFF,"{""x"":""\\ufffd""}",
+rawstring,a\xFF,"{""x"":""a\\ufffd""}",
+rawstring,\xFF\xFE,"{""x"":""\\ufffd\\ufffd""}",
+rawstring,\xC0\x80,"{""x"":""\\ufffd\\ufffd""}",
+rawstring,\xE0\x80\x80,"{""x"":""\\ufffd\\ufffd\\ufffd""}",
+rawstring,\xED\xA0\x80,"{""x"":""\\ufffd\\ufffd\\ufffd""}",
+rawstring,\xF4\x90\x80\x80,"{""x"":""\\ufffd\\ufffd\\ufffd\\ufffd""}",
+rawstring,\xC3,"{""x"":""\\ufffd""}",
+rawstring,é,"{""x"":""é""}",
