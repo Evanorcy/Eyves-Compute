@@ -1059,7 +1059,7 @@ enum Job<'a> {
 /// the real decoder accepts it. Go can recurse 10000 frames deep because the runtime grows goroutine
 /// stacks; a Rust test thread has 2 MiB and a debug-build frame for this dump is far larger than
 /// Go's. A recursive `rs_dump` overflowed the stack the moment that row was added. The shipped
-/// decoder has the same exposure and is iterative too (`gojson::Parser` keeps its own `Vec` of open
+/// decoder has the same exposure and is iterative too (gojson's parser keeps its own `Vec` of open
 /// containers, and `Value`'s `Drop` drains children through a heap worklist), so the only recursive
 /// path left on a 10000-deep value is `Clone` — which is why the library never clones a decoded
 /// claim tree.
@@ -1090,7 +1090,7 @@ impl<'a> RsDump<'a> {
                         if *b { "true" } else { "false" }
                     )),
                     Value::Number(f) => {
-                        self.emit(format!("{}f64:{:x}", key.unwrap_or_default(), f.to_bits()))
+                        self.emit(format!("{}f64:{:x}", key.unwrap_or_default(), f.value.to_bits()))
                     }
                     Value::Str(s) => {
                         self.emit(format!("{}str:{}", key.unwrap_or_default(), rs_escape(s)))

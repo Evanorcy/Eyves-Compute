@@ -1317,9 +1317,9 @@ fn u8_flag(on: bool) -> Vec<u8> {
 /// document decoded by the same [`gojson::unmarshal_any`] the load path uses.
 fn keys_value(raw: &[u8], row: usize) -> gojson::Value {
     match raw {
-        b"!NaN" => gojson::Value::Number(f64::NAN),
-        b"!+Inf" => gojson::Value::Number(f64::INFINITY),
-        b"!-Inf" => gojson::Value::Number(f64::NEG_INFINITY),
+        b"!NaN" => gojson::Value::Number(gojson::Number::of(f64::NAN)),
+        b"!+Inf" => gojson::Value::Number(gojson::Number::of(f64::INFINITY)),
+        b"!-Inf" => gojson::Value::Number(gojson::Number::of(f64::NEG_INFINITY)),
         _ => {
             let (value, err) = gojson::unmarshal_any(raw);
             assert!(err.is_none(), "row {row}: an input cell must be a decodable document: {err:?}");

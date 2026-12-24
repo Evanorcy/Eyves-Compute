@@ -7,7 +7,9 @@ License   : Apache License 2.0, Version 2.0, January 2004
 Copyright : EyvesCloud (EyvesCloud v3.6.37), github.com/fenhaolost/eyves-vm-panel
 Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 types, 943
             fields, `cfg_model/` plus `goenc.rs` — generated from the AST inventory, and
-            `panel_access.rs` moved out of eyves-configstore into eyves-core;
+            `panel_access.rs` moved out of eyves-configstore into eyves-core; the same batch then
+            split `gojson.rs` into `gojson/{mod,scan,write}.rs` for RD-18 and gave
+            `Value::Number` its scanned literal text, because RS-04b-2b's struct decoder needs it;
             RS-05b-3: store_db.go's four key constructors and the EncryptNodeToken
             seam behind them, plus the rbac.rs `\b` escape branch that an interrupted injection
             sweep had deleted and a commit had then carried; RS-05b-2: secrets_at_rest.go, encoding/json encode.go and
@@ -117,7 +119,8 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
       (IsSpace), unicode/utf8 (DecodeRune, DecodeLastRune, EncodeRune),
       crypto/hmac, crypto/subtle (ConstantTimeCompare), crypto.SHA512_256
       availability
-      -> crates/eyves-core/src/gojson.rs and crates/eyves-auth/src/{gojwt,session}.rs
+      -> crates/eyves-core/src/gojson/{mod,scan,write}.rs
+         and crates/eyves-auth/src/{gojwt,session}.rs
          (gojson moved out of eyves-auth in RS-05b-0 under RD-26, because the config
           store needs the same encoding/json grammar and eyves-configstore may depend on
           nothing but eyves-core; eyves_auth::gojson is the re-export it became, so the
@@ -201,7 +204,7 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
           json.Marshal output over a map: keys sorted by bytes, int64 decimal,
           < > & escaped as \u003c / \u003e / \u0026, U+2028 and U+2029 escaped,
           0x7f *not* escaped, control bytes as \u00xx, then base64-std.)
-      -> crates/eyves-core/src/gojson.rs
+      -> crates/eyves-core/src/gojson/write.rs
          (RS-05b-2 added the encoding half of this module, which RS-06b had deliberately left out:
           appendString (encode.go:999-1064) with both the safeSet and htmlSafeSet gates, the
           map-key sort over **raw** key bytes that happens *before* escaping (encode.go:794), the
@@ -749,6 +752,42 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
           stayed untested; the anchor is now three blocks wide. Ledger stayed at 467; the widened run
           is `/tmp/inj/run36b-targeted.log`: 19 red / 0 green / 0 skip / 0 build-fail, `tree == backups`
           for all five touched files, seven members restored rc=0.)
+      -> crates/eyves-core/src/gojson.rs split into gojson/{mod,scan,write}.rs
+         (RS-04b-2a closed one gate and opened another: `gojson.rs` had grown to 1,210 lines, past the
+          1,200-line ceiling RD-18 puts on a single file, so the module is now a directory — 314 lines of
+          value model and error type in `mod.rs`, 726 lines of scanner and decoder in `scan.rs`, 239
+          lines of encoder in `write.rs`. Nothing moved between the three except visibility: the split
+          is a `mod` nesting of exactly one level (RD-18's `-> <domain>/{mod,…}.rs`, allowed here because
+          the domain passed 800 lines), `Parser` stayed private to the module, and the four re-exports in
+          `mod.rs` name the same functions they did before. The 40 `gojson` injection entries were
+          re-pointed to the file that now holds their anchor — 25 to `write.rs`, 14 to `scan.rs`, 1 to
+          `mod.rs` — so the ledger stays at 467 entries, now across 37 files rather than 35; two of them
+          then had to move again for the reason below. `/tmp/inj/verify_anchors.py` reports 0 problems.)
+         (`gojson::Value::Number` now carries the literal it was scanned from, as `Number { value: f64,
+          text: Box<[u8]> }`, because Go keeps both: decode.go stores `float64` for `any` but the error
+          half of `d.literalStore` prints `item`, the raw text, and an integer overflow in a struct field
+          says `cannot unmarshal number 18446744073709551616 into Go struct field …`, not the rounded
+          float. Scanned numbers get `Number::scanned(v, d.data[start:end])`; `Number::of(v)` is for the
+          three values no document can hold (NaN, ±Inf, built by the corpora) and spells them the way
+          `append_json_number` writes them, which is what `*UnsupportedValueError` prints. `PartialEq`
+          compares `value` only, so the 304-row encode grid and every existing corpus row still compare
+          as they did; six call sites outside the module switched to the named constructor.)
+         (The measured reason RS-04b-2b cannot reuse this tree: a `Value` is a *result*, and Go's
+          `json.Unmarshal` into a struct never builds one. Three differences are observable in upstream
+          behaviour rather than arguable — decode.go:551-557 grows and zero-extends the slice *before*
+          decoding elements, so `[t` leaves one zero element behind; `object()` calls `MakeMap` and
+          `indirect` allocates pointers before the first value is stored, so `{"kms_key":{` leaves a
+          non-nil field; and a scanner panic still returns the partially stored value with the syntax
+          error winning over `d.savedError`, which `internal/config/iam.go:167-171` then uses as if the
+          error were absent. A port that decodes to a tree and converts afterwards cannot produce any of
+          those three, so the struct path gets its own `godecode.rs` over a shared token scanner rather
+          than a `Value` (RD-20: one answer to one question, and the two questions here are different).)
+         (RS-04b-2a follow-up acceptance: workspace 361 passed / 0 failed / 0 warning, gates 7 passed,
+          `cargo doc --no-deps` 0 warning — the two new broken intra-doc links the split created
+          (`[unmarshal_any]` needing `super::`, and a public doc linking to the crate-private
+          `append_json_number`) are fixed rather than allowed — and `/tmp/inj/run36c-targeted.log`:
+          40 red / 0 green / 0 skip / 0 build-fail across the three re-pointed files, `tree == backups`
+          for each of them, seven members restored rc=0.)
     backend/internal/config/store_cells.go (defaultCellID, parseCellDSNs, rowKey,
       rowKeyStore, cellStoreIDIn, containerStoreIDIn)
     backend/internal/config/store_batch.go (deferredFlushInterval, deferredMaxRows,
@@ -1226,7 +1265,11 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
     internal/lxc      15,037 / 15. Retained for differential work, not started.
     internal/config   roughly 10,000 of its 21,214 lines are still unported, and
                       within the ported part several files are pinned only for
-                      the functions the panel's call sites use.
+                      the functions the panel's call sites use. The 76-struct closure
+                      is pinned on the *write* side only — the bytes Go produces for a
+                      built value — and the 304-row corpus carries no `json.Unmarshal`
+                      row, so `godecode.rs` / RS-04b-2b ships its own read corpus
+                      (`cfg_model_read.csv`) alongside it.
     other packages    cli 4,215 / 6, storage 3,550 / 13, netbackend 2,449 / 7,
                       s3 1,507 / 4, agent 1,499 / 3, metering 979 / 3,
                       secgroup 708 / 2, and ~8,600 lines spread over 35 smaller

@@ -533,8 +533,8 @@ fn validate(claims: &Object, now_us: i64, v: &Validation<'_>) -> Option<JwtError
 fn numeric_date(claims: &Object, key: &[u8]) -> Result<Option<i128>, Sentinel> {
     match claims.get(key) {
         None => Ok(None),
-        Some(Value::Number(f)) if *f == 0.0 => Ok(None),
-        Some(Value::Number(f)) => Ok(Some(numeric_date_us(*f))),
+        Some(Value::Number(f)) if f.value == 0.0 => Ok(None),
+        Some(Value::Number(f)) => Ok(Some(numeric_date_us(f.value))),
         Some(_) => Err(Sentinel::InvalidType),
     }
 }

@@ -565,7 +565,7 @@ mod tests {
         assert!(entry.stored_sane().is_none());
 
         // The refusal is Go's wrapped sentence, key name included, because an operator reads it.
-        let nan = json_key("k", || gojson::Value::Number(f64::NAN));
+        let nan = json_key("k", || gojson::Value::Number(gojson::Number::of(f64::NAN)));
         assert_eq!(
             nan.build().unwrap_err(),
             "序列化 app_meta[k] 失败: json: unsupported value: NaN"
@@ -615,7 +615,7 @@ mod tests {
         let none = json_secret_key("smtp", move || source.clone(), Vec::new(), keys);
         assert_eq!(none.build().unwrap(), r#"{"password":"p","url":"u"}"#);
         assert_eq!(
-            json_secret_key("smtp", || gojson::Value::Number(f64::NAN), fields, keys)
+            json_secret_key("smtp", || gojson::Value::Number(gojson::Number::of(f64::NAN)), fields, keys)
                 .build()
                 .unwrap_err(),
             "json: unsupported value: NaN"

@@ -318,7 +318,7 @@ fn json_marshal_rows_match_go() {
                     other => panic!("row {i}: unknown value probe {other:?}"),
                 };
                 let mut object = gojson::Object::new();
-                object.insert(b"x".to_vec(), gojson::Value::Number(number));
+                object.insert(b"x".to_vec(), gojson::Value::Number(gojson::Number::of(number)));
                 match gojson::marshal(&gojson::Value::Object(object)) {
                     Ok(text) => (text, Vec::new()),
                     Err(e) => (Vec::new(), e.to_string().into_bytes()),
