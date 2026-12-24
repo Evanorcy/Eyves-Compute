@@ -1295,7 +1295,7 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (68 corpus files, 19,537 lines, counted 2026-12-24).
+  eyves-impl/refbackend (69 corpus files, 23,483 lines, counted 2026-12-24).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1305,9 +1305,12 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        ssl_paths, secrets_at_rest, nodetoken_crypto, token,
                        auth_secret, keyhash, sanitized, and the whole
                        `EyvescloudConfig` struct closure — 76 types, 943 fields —
-                       as the JSON bytes Go writes for them
+                       as the JSON bytes Go writes for them **and** the field
+                       values, left-untouched targets and error texts Go produces
+                       when the same bytes are read back with `json.Unmarshal`
                        (3,946 corpus lines in eyves-configstore, 456 in eyves-db,
-                       plus the document model's 305 in eyves-core)
+                       plus the document model's 380 write rows and 3,800 read rows
+                       in eyves-core)
     internal/api       origins.go, session_cookie.go, rbac.go, the JWT/session
                        claims path of auth.go, ratelimit.go   (9,696 lines in
                        eyves-auth)
@@ -1342,11 +1345,15 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
     internal/lxc      15,037 / 15. Retained for differential work, not started.
     internal/config   roughly 10,000 of its 21,214 lines are still unported, and
                       within the ported part several files are pinned only for
-                      the functions the panel's call sites use. The 76-struct closure
-                      is pinned on the *write* side only — the bytes Go produces for a
-                      built value — and the 304-row corpus carries no `json.Unmarshal`
-                      row, so `godecode.rs` / RS-04b-2b ships its own read corpus
-                      (`cfg_model_read.csv`) alongside it.
+                      the functions the panel's call sites use. The 76-struct
+                      closure is now pinned on both sides: the bytes Go produces for a
+                      built value (`cfg_model.csv`) and what Go does when those bytes
+                      are unmarshalled back (`cfg_model_read.csv`, 3,800 rows over 228
+                      (struct, seed) pairs, RS-04b-2b-2). What is *not* pinned is
+                      everything the panel does with the decoded struct — the
+                      normalisation, validation and default-filling upstream runs
+                      after `Unmarshal` returns (`store_db.go:101` calls
+                      `normalizeSavedTaskConfigLimits` on a document it just read).
     other packages    cli 4,215 / 6, storage 3,550 / 13, netbackend 2,449 / 7,
                       s3 1,507 / 4, agent 1,499 / 3, metering 979 / 3,
                       secgroup 708 / 2, and ~8,600 lines spread over 35 smaller
@@ -1388,6 +1395,24 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
            through `append_json_string` itself, which json_marshal.csv pins; the
            second only through a `write_json` call on a normalized policy, which
            no upstream path makes.
+    RT-43  `godecode.rs` diverges from `encoding/json` in two measured places,
+           and both are deliberately absent from `cfg_model_read.csv` rather
+           than approximated. (a) Go grows a slice with `v.Grow(1)` /
+           `v.SetLen(i+1)`, which exposes spare capacity **without zeroing** it,
+           so a target whose capacity still holds an old element hands the
+           decoder a value it never wrote — measured, `["a","b","c"]` truncated
+           to one element and re-decoded as `[1,2]` yields `["a","b"]`, where
+           this port yields `["a",""]` because `Vec::truncate` drops. No panel
+           path reaches it: composite literals and `Default` give `cap == len`,
+           and no stored document repeats a key with a longer array after a
+           shorter one. (b) Go strings hold arbitrary bytes; Rust holds UTF-8,
+           so map keys and string values go through `from_utf8_lossy`. The
+           *text* agrees — Go's own encoder writes U+FFFD for an ill-formed
+           subsequence, with the same maximal-subpart rule — but two distinct
+           Go keys that lossy-convert to one Rust key collapse into one entry.
+           Both limits are written into the module documentation, and neither
+           can appear in a document the panel actually stores unless upstream
+           starts writing invalid UTF-8 into `app_meta`.
     RS-16  that domain needs operator authorisation before it can be ported.
 
   What an operator should conclude: a green workspace here means "the pinned

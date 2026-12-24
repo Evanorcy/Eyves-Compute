@@ -4,12 +4,12 @@
 // Do not edit a field, a JSON key or an omitempty flag here: rerun the generator, which is
 // what `--check` compares this file against.
 //
-// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same four shapes the Go
+// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same shapes the Go
 // oracle builds in refbackend/internal/config/rustoracle_model_build_*.go, from the same
 // baked literals — gen_cfg_model.py emits both halves out of one table, so a fixture that
 // disagreed with itself would have to disagree inside the generator first.
 
-//! `compute.rs`'s structs in the three shapes that need one.
+//! `compute.rs`'s structs in every shape that needs a named constructor.
 
 use eyves_core::cfg_model::*;
 
@@ -142,6 +142,63 @@ pub fn omit_node() -> Node {
     }
 }
 
+/// `Node` as `cfg_model.csv`'s `lit` row describes it (`config.go:2090`).
+pub fn lit_node() -> Node {
+    Node {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        address: "address\x7f\x01<>&\"\\\té\n".to_string(),
+        public_host: "public_host\x7f\x01<>&\"\\\té\n".to_string(),
+        token: "token\x7f\x01<>&\"\\\té\n".to_string(),
+        install_key: "install_key\x7f\x01<>&\"\\\té\n".to_string(),
+        install_key_created_at: "install_key_created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        install_key_ip: "install_key_ip\x7f\x01<>&\"\\\té\n".to_string(),
+        status: "status\x7f\x01<>&\"\\\té\n".to_string(),
+        last_seen: "last_seen\x7f\x01<>&\"\\\té\n".to_string(),
+        version: "version\x7f\x01<>&\"\\\té\n".to_string(),
+        os_name: "os_name\x7f\x01<>&\"\\\té\n".to_string(),
+        kernel: "kernel\x7f\x01<>&\"\\\té\n".to_string(),
+        qemu_version: "qemu_version\x7f\x01<>&\"\\\té\n".to_string(),
+        uptime_seconds: 21,
+        load1: 1e21,
+        load5: 1.5,
+        load15: -1.25,
+        swap_total_mb: 25,
+        swap_used_mb: -20,
+        ksm_sharing_mb: 27,
+        io_await_ms: -1.25,
+        io_util_pct: -0.0,
+        rates_known: false,
+        cpu_used_pct: 1.5,
+        net_rx_bps: 32,
+        net_tx_bps: 33,
+        disk_read_bps: -28,
+        disk_write_bps: 35,
+        cpu_count: 36,
+        ram_total_mb: 37,
+        ram_used_mb: -32,
+        disk_total_gb: 1.5,
+        disk_used_gb: -1.25,
+        container_count: 41,
+        region_id: "region_id\x7f\x01<>&\"\\\té\n".to_string(),
+        node_group_id: "node_group_id\x7f\x01<>&\"\\\té\n".to_string(),
+        cluster_id: "cluster_id\x7f\x01<>&\"\\\té\n".to_string(),
+        cell_id: "cell_id\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        maintenance_mode: true,
+        maintenance_since: "maintenance_since\x7f\x01<>&\"\\\té\n".to_string(),
+        disabled: false,
+        disabled_since: "disabled_since\x7f\x01<>&\"\\\té\n".to_string(),
+        no_migrate_out: true,
+        max_alloc_ram_mb: -48,
+        max_alloc_vcpu: 1.5,
+        default_storage_pool_id: "default_storage_pool_id\x7f\x01<>&\"\\\té\n".to_string(),
+        tls_skip_verify: false,
+        allow_private_addr: true,
+        ..Default::default()
+    }
+}
+
 /// `NodeGroup` as `cfg_model.csv`'s `empty` row describes it (`config.go:2183`).
 pub fn empty_node_group() -> NodeGroup {
     NodeGroup::default()
@@ -162,6 +219,18 @@ pub fn full_node_group() -> NodeGroup {
 /// `NodeGroup` as `cfg_model.csv`'s `omit` row describes it (`config.go:2183`).
 pub fn omit_node_group() -> NodeGroup {
     NodeGroup {
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        region_id: "region_id\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
+/// `NodeGroup` as `cfg_model.csv`'s `lit` row describes it (`config.go:2183`).
+pub fn lit_node_group() -> NodeGroup {
+    NodeGroup {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
         description: "description\x7f\x01<>&\"\\\té\n".to_string(),
         region_id: "region_id\x7f\x01<>&\"\\\té\n".to_string(),
         created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
@@ -199,6 +268,17 @@ pub fn omit_cluster() -> Cluster {
     }
 }
 
+/// `Cluster` as `cfg_model.csv`'s `lit` row describes it (`config.go:2194`).
+pub fn lit_cluster() -> Cluster {
+    Cluster {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
 /// `Cell` as `cfg_model.csv`'s `empty` row describes it (`config.go:2208`).
 pub fn empty_cell() -> Cell {
     Cell::default()
@@ -218,6 +298,17 @@ pub fn full_cell() -> Cell {
 /// `Cell` as `cfg_model.csv`'s `omit` row describes it (`config.go:2208`).
 pub fn omit_cell() -> Cell {
     Cell {
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
+/// `Cell` as `cfg_model.csv`'s `lit` row describes it (`config.go:2208`).
+pub fn lit_cell() -> Cell {
+    Cell {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
         description: "description\x7f\x01<>&\"\\\té\n".to_string(),
         created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
         ..Default::default()
@@ -257,6 +348,21 @@ pub fn omit_region() -> Region {
     }
 }
 
+/// `Region` as `cfg_model.csv`'s `lit` row describes it (`config.go:2216`).
+pub fn lit_region() -> Region {
+    Region {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        location: "location\x7f\x01<>&\"\\\té\n".to_string(),
+        country: "country\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        max_instances: 12,
+        max_ram_mb: 13,
+        max_disk_gb: 1e21,
+        ..Default::default()
+    }
+}
+
 /// `PlacementGroup` as `cfg_model.csv`'s `empty` row describes it (`placement.go:14`).
 pub fn empty_placement_group() -> PlacementGroup {
     PlacementGroup {
@@ -281,6 +387,17 @@ pub fn full_placement_group() -> PlacementGroup {
 pub fn omit_placement_group() -> PlacementGroup {
     PlacementGroup {
         members: Some(vec!["members\x7f\x01<>&\"\\\té\n".to_string(), "members2\x7f\x01<>&\"\\\té\n".to_string(), "members3\x7f\x01<>&\"\\\té\n".to_string()]),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
+/// `PlacementGroup` as `cfg_model.csv`'s `lit` row describes it (`placement.go:14`).
+pub fn lit_placement_group() -> PlacementGroup {
+    PlacementGroup {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        strategy: "strategy\x7f\x01<>&\"\\\té\n".to_string(),
         created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
         ..Default::default()
     }
@@ -318,6 +435,23 @@ pub fn omit_flavor() -> Flavor {
     }
 }
 
+/// `Flavor` as `cfg_model.csv`'s `lit` row describes it (`flavor.go:28`).
+pub fn lit_flavor() -> Flavor {
+    Flavor {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        category: "category\x7f\x01<>&\"\\\té\n".to_string(),
+        vcpu: 1e21,
+        memory_mb: 11,
+        disk_gb: -1.25,
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        enabled: true,
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        updated_at: "updated_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
 /// `ISOFile` as `cfg_model.csv`'s `empty` row describes it (`config.go:2366`).
 pub fn empty_iso_file() -> ISOFile {
     ISOFile::default()
@@ -339,6 +473,19 @@ pub fn full_iso_file() -> ISOFile {
 /// `ISOFile` as `cfg_model.csv`'s `omit` row describes it (`config.go:2366`).
 pub fn omit_iso_file() -> ISOFile {
     ISOFile {
+        path: "path\x7f\x01<>&\"\\\té\n".to_string(),
+        size_bytes: -4,
+        os: "os\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
+/// `ISOFile` as `cfg_model.csv`'s `lit` row describes it (`config.go:2366`).
+pub fn lit_iso_file() -> ISOFile {
+    ISOFile {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
         path: "path\x7f\x01<>&\"\\\té\n".to_string(),
         size_bytes: -4,
         os: "os\x7f\x01<>&\"\\\té\n".to_string(),
@@ -381,6 +528,25 @@ pub fn omit_custom_kvm_image() -> CustomKVMImage {
     }
 }
 
+/// `CustomKVMImage` as `cfg_model.csv`'s `lit` row describes it (`config.go:2880`).
+pub fn lit_custom_kvm_image() -> CustomKVMImage {
+    CustomKVMImage {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        distro: "distro\x7f\x01<>&\"\\\té\n".to_string(),
+        release: "release\x7f\x01<>&\"\\\té\n".to_string(),
+        arch: "arch\x7f\x01<>&\"\\\té\n".to_string(),
+        url: "url\x7f\x01<>&\"\\\té\n".to_string(),
+        provisioner: "provisioner\x7f\x01<>&\"\\\té\n".to_string(),
+        sha256: "sha256\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        local_path: "local_path\x7f\x01<>&\"\\\té\n".to_string(),
+        size_bytes: -12,
+        ..Default::default()
+    }
+}
+
 /// `CustomLXCImage` as `cfg_model.csv`'s `empty` row describes it (`config.go:2898`).
 pub fn empty_custom_lxc_image() -> CustomLXCImage {
     CustomLXCImage::default()
@@ -409,6 +575,25 @@ pub fn full_custom_lxc_image() -> CustomLXCImage {
 pub fn omit_custom_lxc_image() -> CustomLXCImage {
     CustomLXCImage {
         sha256: "sha256\x7f\x01<>&\"\\\té\n".to_string(),
+        local: true,
+        local_path: "local_path\x7f\x01<>&\"\\\té\n".to_string(),
+        size_bytes: -12,
+        ..Default::default()
+    }
+}
+
+/// `CustomLXCImage` as `cfg_model.csv`'s `lit` row describes it (`config.go:2898`).
+pub fn lit_custom_lxc_image() -> CustomLXCImage {
+    CustomLXCImage {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        distro: "distro\x7f\x01<>&\"\\\té\n".to_string(),
+        release: "release\x7f\x01<>&\"\\\té\n".to_string(),
+        arch: "arch\x7f\x01<>&\"\\\té\n".to_string(),
+        url: "url\x7f\x01<>&\"\\\té\n".to_string(),
+        sha256: "sha256\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
         local: true,
         local_path: "local_path\x7f\x01<>&\"\\\té\n".to_string(),
         size_bytes: -12,
@@ -455,6 +640,22 @@ pub fn omit_storage_pool() -> StoragePool {
         watermark_warn: 16,
         watermark_critical: 17,
         config: Some(BTreeMap::from([("a".to_string(), "config\x7f\x01<>&\"\\\té\n".to_string()), ("Z".to_string(), "config\x7f\x01<>&\"\\\té\n".to_string()), ("<b>".to_string(), "config\x7f\x01<>&\"\\\té\n".to_string())])),
+        ..Default::default()
+    }
+}
+
+/// `StoragePool` as `cfg_model.csv`'s `lit` row describes it (`config.go:1694`).
+pub fn lit_storage_pool() -> StoragePool {
+    StoragePool {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        path: "path\x7f\x01<>&\"\\\té\n".to_string(),
+        mount_point: "mount_point\x7f\x01<>&\"\\\té\n".to_string(),
+        enabled: true,
+        backend: "backend\x7f\x01<>&\"\\\té\n".to_string(),
+        shared: false,
+        watermark_warn: 16,
+        watermark_critical: 17,
         ..Default::default()
     }
 }

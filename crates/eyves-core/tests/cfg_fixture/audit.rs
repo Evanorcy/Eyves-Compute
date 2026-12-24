@@ -4,12 +4,12 @@
 // Do not edit a field, a JSON key or an omitempty flag here: rerun the generator, which is
 // what `--check` compares this file against.
 //
-// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same four shapes the Go
+// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same shapes the Go
 // oracle builds in refbackend/internal/config/rustoracle_model_build_*.go, from the same
 // baked literals — gen_cfg_model.py emits both halves out of one table, so a fixture that
 // disagreed with itself would have to disagree inside the generator first.
 
-//! `audit.rs`'s structs in the three shapes that need one.
+//! `audit.rs`'s structs in every shape that needs a named constructor.
 
 use eyves_core::cfg_model::*;
 
@@ -46,6 +46,23 @@ pub fn omit_audit_log() -> AuditLog {
         ip: "ip\x7f\x01<>&\"\\\té\n".to_string(),
         user_agent: "user_agent\x7f\x01<>&\"\\\té\n".to_string(),
         success: Some(Box::new(true)),
+        error: "error\x7f\x01<>&\"\\\té\n".to_string(),
+        prev_hash: "prev_hash\x7f\x01<>&\"\\\té\n".to_string(),
+        hash: "hash\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
+/// `AuditLog` as `cfg_model.csv`'s `lit` row describes it (`config.go:114`).
+pub fn lit_audit_log() -> AuditLog {
+    AuditLog {
+        time: "time\x7f\x01<>&\"\\\té\n".to_string(),
+        action: "action\x7f\x01<>&\"\\\té\n".to_string(),
+        target: "target\x7f\x01<>&\"\\\té\n".to_string(),
+        detail: "detail\x7f\x01<>&\"\\\té\n".to_string(),
+        user: "user\x7f\x01<>&\"\\\té\n".to_string(),
+        ip: "ip\x7f\x01<>&\"\\\té\n".to_string(),
+        user_agent: "user_agent\x7f\x01<>&\"\\\té\n".to_string(),
         error: "error\x7f\x01<>&\"\\\té\n".to_string(),
         prev_hash: "prev_hash\x7f\x01<>&\"\\\té\n".to_string(),
         hash: "hash\x7f\x01<>&\"\\\té\n".to_string(),
@@ -92,6 +109,26 @@ pub fn omit_saved_task() -> SavedTask {
     }
 }
 
+/// `SavedTask` as `cfg_model.csv`'s `lit` row describes it (`config.go:85`).
+pub fn lit_saved_task() -> SavedTask {
+    SavedTask {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        type_: "type\x7f\x01<>&\"\\\té\n".to_string(),
+        container_id: 9,
+        container_name: "container_name\x7f\x01<>&\"\\\té\n".to_string(),
+        status: "status\x7f\x01<>&\"\\\té\n".to_string(),
+        error: "error\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        template_id: "template_id\x7f\x01<>&\"\\\té\n".to_string(),
+        config: "config\x7f\x01<>&\"\\\té\n".to_string(),
+        user: "user\x7f\x01<>&\"\\\té\n".to_string(),
+        ip: "ip\x7f\x01<>&\"\\\té\n".to_string(),
+        user_agent: "user_agent\x7f\x01<>&\"\\\té\n".to_string(),
+        node_id: "node_id\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
 /// `SavedLoginLog` as `cfg_model.csv`'s `empty` row describes it (`config.go:105`).
 pub fn empty_saved_login_log() -> SavedLoginLog {
     SavedLoginLog::default()
@@ -114,6 +151,18 @@ pub fn omit_saved_login_log() -> SavedLoginLog {
     SavedLoginLog::default()
 }
 
+/// `SavedLoginLog` as `cfg_model.csv`'s `lit` row describes it (`config.go:105`).
+pub fn lit_saved_login_log() -> SavedLoginLog {
+    SavedLoginLog {
+        time: "time\x7f\x01<>&\"\\\té\n".to_string(),
+        username: "username\x7f\x01<>&\"\\\té\n".to_string(),
+        ip: "ip\x7f\x01<>&\"\\\té\n".to_string(),
+        user_agent: "user_agent\x7f\x01<>&\"\\\té\n".to_string(),
+        success: true,
+        ..Default::default()
+    }
+}
+
 /// `PolicyCondition` as `cfg_model.csv`'s `empty` row describes it (`policy.go:13`).
 pub fn empty_policy_condition() -> PolicyCondition {
     PolicyCondition::default()
@@ -132,6 +181,16 @@ pub fn full_policy_condition() -> PolicyCondition {
 /// `PolicyCondition` as `cfg_model.csv`'s `omit` row describes it (`policy.go:13`).
 pub fn omit_policy_condition() -> PolicyCondition {
     PolicyCondition::default()
+}
+
+/// `PolicyCondition` as `cfg_model.csv`'s `lit` row describes it (`policy.go:13`).
+pub fn lit_policy_condition() -> PolicyCondition {
+    PolicyCondition {
+        metric: "metric\x7f\x01<>&\"\\\té\n".to_string(),
+        operator: "operator\x7f\x01<>&\"\\\té\n".to_string(),
+        threshold: -0.0,
+        ..Default::default()
+    }
 }
 
 /// `PolicyRule` as `cfg_model.csv`'s `empty` row describes it (`policy.go:22`).
@@ -190,6 +249,32 @@ pub fn omit_policy_rule() -> PolicyRule {
     }
 }
 
+/// `PolicyRule` as `cfg_model.csv`'s `lit` row describes it (`policy.go:22`).
+pub fn lit_policy_rule() -> PolicyRule {
+    PolicyRule {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        enabled: false,
+        metric: "metric\x7f\x01<>&\"\\\té\n".to_string(),
+        operator: "operator\x7f\x01<>&\"\\\té\n".to_string(),
+        threshold: -1.25,
+        action: "action\x7f\x01<>&\"\\\té\n".to_string(),
+        adjust_vcpu: -1.25,
+        adjust_ram_mb: 17,
+        adjust_bw_mbps: -12,
+        duration_minutes: 19,
+        throttle_cpu_percent: 20,
+        throttle_bw_mbps: 21,
+        throttle_hold_minutes: -16,
+        cooldown_minutes: 23,
+        target_scope: "target_scope\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        last_triggered: "last_triggered\x7f\x01<>&\"\\\té\n".to_string(),
+        triggered_count: 27,
+        ..Default::default()
+    }
+}
+
 /// `PolicyTriggerRecord` as `cfg_model.csv`'s `empty` row describes it (`policy.go:57`).
 pub fn empty_policy_trigger_record() -> PolicyTriggerRecord {
     PolicyTriggerRecord::default()
@@ -213,6 +298,21 @@ pub fn full_policy_trigger_record() -> PolicyTriggerRecord {
 /// `PolicyTriggerRecord` as `cfg_model.csv`'s `omit` row describes it (`policy.go:57`).
 pub fn omit_policy_trigger_record() -> PolicyTriggerRecord {
     PolicyTriggerRecord::default()
+}
+
+/// `PolicyTriggerRecord` as `cfg_model.csv`'s `lit` row describes it (`policy.go:57`).
+pub fn lit_policy_trigger_record() -> PolicyTriggerRecord {
+    PolicyTriggerRecord {
+        time: "time\x7f\x01<>&\"\\\té\n".to_string(),
+        rule_id: "rule_id\x7f\x01<>&\"\\\té\n".to_string(),
+        rule_name: "rule_name\x7f\x01<>&\"\\\té\n".to_string(),
+        container: "container\x7f\x01<>&\"\\\té\n".to_string(),
+        metric: "metric\x7f\x01<>&\"\\\té\n".to_string(),
+        value: -1.25,
+        action: "action\x7f\x01<>&\"\\\té\n".to_string(),
+        detail: "detail\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
 }
 
 /// `Recipe` as `cfg_model.csv`'s `empty` row describes it (`config.go:344`).
@@ -239,4 +339,20 @@ pub fn full_recipe() -> Recipe {
 /// `Recipe` as `cfg_model.csv`'s `omit` row describes it (`config.go:344`).
 pub fn omit_recipe() -> Recipe {
     Recipe::default()
+}
+
+/// `Recipe` as `cfg_model.csv`'s `lit` row describes it (`config.go:344`).
+pub fn lit_recipe() -> Recipe {
+    Recipe {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        script: "script\x7f\x01<>&\"\\\té\n".to_string(),
+        owner_id: "owner_id\x7f\x01<>&\"\\\té\n".to_string(),
+        owner_type: "owner_type\x7f\x01<>&\"\\\té\n".to_string(),
+        scope: "scope\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        updated_at: "updated_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
 }

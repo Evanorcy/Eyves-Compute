@@ -4,12 +4,12 @@
 // Do not edit a field, a JSON key or an omitempty flag here: rerun the generator, which is
 // what `--check` compares this file against.
 //
-// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same four shapes the Go
+// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same shapes the Go
 // oracle builds in refbackend/internal/config/rustoracle_model_build_*.go, from the same
 // baked literals — gen_cfg_model.py emits both halves out of one table, so a fixture that
 // disagreed with itself would have to disagree inside the generator first.
 
-//! `document.rs`'s structs in the three shapes that need one.
+//! `document.rs`'s structs in every shape that needs a named constructor.
 
 use eyves_core::cfg_model::*;
 
@@ -273,6 +273,89 @@ pub fn omit_eyvescloud_config() -> EyvescloudConfig {
     }
 }
 
+/// `EyvescloudConfig` as `cfg_model.csv`'s `lit` row describes it (`config.go:2471`).
+pub fn lit_eyvescloud_config() -> EyvescloudConfig {
+    EyvescloudConfig {
+        admin_user: "admin_user\x7f\x01<>&\"\\\té\n".to_string(),
+        admin_pass_hash: "admin_pass_hash\x7f\x01<>&\"\\\té\n".to_string(),
+        admin_token_version: 9,
+        admin_totp_secret: "admin_totp_secret\x7f\x01<>&\"\\\té\n".to_string(),
+        admin_totp_enabled: true,
+        admin_totp_last_counter: 13,
+        admin_path: "admin_path\x7f\x01<>&\"\\\té\n".to_string(),
+        panel_domain: "panel_domain\x7f\x01<>&\"\\\té\n".to_string(),
+        turnstile_site_key: "turnstile_site_key\x7f\x01<>&\"\\\té\n".to_string(),
+        turnstile_secret_key: "turnstile_secret_key\x7f\x01<>&\"\\\té\n".to_string(),
+        turnstile_admin_login: false,
+        turnstile_user_login: true,
+        jwt_secret: "jwt_secret\x7f\x01<>&\"\\\té\n".to_string(),
+        port: 21,
+        data_dir: "data_dir\x7f\x01<>&\"\\\té\n".to_string(),
+        autostart_default_migrated: false,
+        tenant_ip_quota_migrated: true,
+        next_container_id: -20,
+        next_vnc_port: 27,
+        next_ssh_port: 28,
+        nat_port_start: 29,
+        nat_port_end: -24,
+        lxc_nat_subnet: "lxc_nat_subnet\x7f\x01<>&\"\\\té\n".to_string(),
+        kvm_nat_subnet: "kvm_nat_subnet\x7f\x01<>&\"\\\té\n".to_string(),
+        setup_complete: false,
+        panel_access_policy: super::auth::lit_panel_access_policy(),
+        security_auto_shutdown: false,
+        arp_protection_enabled: true,
+        imds_disabled: false,
+        imds_require_token: true,
+        backup_encryption_enabled: true,
+        backup_encryption_key: "backup_encryption_key\x7f\x01<>&\"\\\té\n".to_string(),
+        backup_retention_days: 55,
+        host_auto_start_mode: "host_auto_start_mode\x7f\x01<>&\"\\\té\n".to_string(),
+        ip_anti_spoof_enabled: false,
+        abuse_detection_enabled: true,
+        abuse_auto_open_cases: true,
+        abuse_auto_dispose: false,
+        notifications: super::observe::lit_notification_config(),
+        task_concurrency: -56,
+        task_queue_max_pending: 63,
+        language: "language\x7f\x01<>&\"\\\té\n".to_string(),
+        ssl: super::network::lit_ssl_config(),
+        agent_pairing_key: "agent_pairing_key\x7f\x01<>&\"\\\té\n".to_string(),
+        agent_pairing_key_expiry: "agent_pairing_key_expiry\x7f\x01<>&\"\\\té\n".to_string(),
+        update_source: super::document::lit_update_source(),
+        migration_policy: super::observe::lit_migration_policy(),
+        security_group_enforced: false,
+        metric_retention_days: -88,
+        audit_retention_days: 95,
+        recycle_retention_days: 96,
+        recycle_retention_hours: 97,
+        backup_settings: super::backup::lit_backup_settings(),
+        instance_backup_settings: super::backup::lit_instance_backup_settings(),
+        remote_backup_settings: super::backup::lit_remote_backup_settings(),
+        api_rate_limit: super::document::lit_api_rate_limit_config(),
+        smtp_settings: super::observe::lit_smtp_settings(),
+        ddns_settings: super::observe::lit_ddns_settings(),
+        rdns_settings: super::observe::lit_rdns_settings(),
+        memory_overcommit_ratio: 1e21,
+        memory_overcommit_enabled: false,
+        ksm_tuning: super::document::lit_ksm_tuning_config(),
+        ovn_external: super::network::lit_ovn_external_config(),
+        nat_subnet_oversubscription: true,
+        disk_overcommit_ratio: -0.0,
+        default_disk_read_mbps: -112,
+        default_disk_write_mbps: 119,
+        default_cpu_percent: 120,
+        kvm_default_cpu_mode: "kvm_default_cpu_mode\x7f\x01<>&\"\\\té\n".to_string(),
+        login_footer_text: "login_footer_text\x7f\x01<>&\"\\\té\n".to_string(),
+        login_footer_hidden: true,
+        brand_name: "brand_name\x7f\x01<>&\"\\\té\n".to_string(),
+        brand_logo: "brand_logo\x7f\x01<>&\"\\\té\n".to_string(),
+        brand_favicon: "brand_favicon\x7f\x01<>&\"\\\té\n".to_string(),
+        brand_login_title: "brand_login_title\x7f\x01<>&\"\\\té\n".to_string(),
+        brand_powered_hidden: false,
+        ..Default::default()
+    }
+}
+
 /// `UpdateSource` as `cfg_model.csv`'s `empty` row describes it (`config.go:2387`).
 pub fn empty_update_source() -> UpdateSource {
     UpdateSource::default()
@@ -301,6 +384,19 @@ pub fn omit_update_source() -> UpdateSource {
     }
 }
 
+/// `UpdateSource` as `cfg_model.csv`'s `lit` row describes it (`config.go:2387`).
+pub fn lit_update_source() -> UpdateSource {
+    UpdateSource {
+        platform: "platform\x7f\x01<>&\"\\\té\n".to_string(),
+        owner: "owner\x7f\x01<>&\"\\\té\n".to_string(),
+        repo: "repo\x7f\x01<>&\"\\\té\n".to_string(),
+        branch: "branch\x7f\x01<>&\"\\\té\n".to_string(),
+        token: "token\x7f\x01<>&\"\\\té\n".to_string(),
+        asset_prefix: "asset_prefix\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
 /// `APIRateLimitConfig` as `cfg_model.csv`'s `empty` row describes it (`config.go:1957`).
 pub fn empty_api_rate_limit_config() -> APIRateLimitConfig {
     APIRateLimitConfig::default()
@@ -318,6 +414,15 @@ pub fn full_api_rate_limit_config() -> APIRateLimitConfig {
 /// `APIRateLimitConfig` as `cfg_model.csv`'s `omit` row describes it (`config.go:1957`).
 pub fn omit_api_rate_limit_config() -> APIRateLimitConfig {
     APIRateLimitConfig::default()
+}
+
+/// `APIRateLimitConfig` as `cfg_model.csv`'s `lit` row describes it (`config.go:1957`).
+pub fn lit_api_rate_limit_config() -> APIRateLimitConfig {
+    APIRateLimitConfig {
+        enabled: true,
+        per_minute: 8,
+        ..Default::default()
+    }
 }
 
 /// `ScheduledAction` as `cfg_model.csv`'s `empty` row describes it (`config.go:2720`).
@@ -348,6 +453,23 @@ pub fn omit_scheduled_action() -> ScheduledAction {
         container_name: "container_name\x7f\x01<>&\"\\\té\n".to_string(),
         repeat: "repeat\x7f\x01<>&\"\\\té\n".to_string(),
         last_run_at: "last_run_at\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        created_by: "created_by\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
+/// `ScheduledAction` as `cfg_model.csv`'s `lit` row describes it (`config.go:2720`).
+pub fn lit_scheduled_action() -> ScheduledAction {
+    ScheduledAction {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        container_id: 8,
+        container_name: "container_name\x7f\x01<>&\"\\\té\n".to_string(),
+        type_: "type\x7f\x01<>&\"\\\té\n".to_string(),
+        repeat: "repeat\x7f\x01<>&\"\\\té\n".to_string(),
+        execute_at: "execute_at\x7f\x01<>&\"\\\té\n".to_string(),
+        last_run_at: "last_run_at\x7f\x01<>&\"\\\té\n".to_string(),
+        enabled: true,
         created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
         created_by: "created_by\x7f\x01<>&\"\\\té\n".to_string(),
         ..Default::default()
@@ -397,6 +519,25 @@ pub fn omit_webhook_subscription() -> WebhookSubscription {
     }
 }
 
+/// `WebhookSubscription` as `cfg_model.csv`'s `lit` row describes it (`config.go:2743`).
+pub fn lit_webhook_subscription() -> WebhookSubscription {
+    WebhookSubscription {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        url: "url\x7f\x01<>&\"\\\té\n".to_string(),
+        secret: "secret\x7f\x01<>&\"\\\té\n".to_string(),
+        enabled: false,
+        consecutive_failures: 13,
+        last_delivery_at: "last_delivery_at\x7f\x01<>&\"\\\té\n".to_string(),
+        last_delivery_status: "last_delivery_status\x7f\x01<>&\"\\\té\n".to_string(),
+        auto_disabled_reason: "auto_disabled_reason\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        owner_subject: "owner_subject\x7f\x01<>&\"\\\té\n".to_string(),
+        owner_type: "owner_type\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
 /// `KSMTuningConfig` as `cfg_model.csv`'s `empty` row describes it (`config.go:2851`).
 pub fn empty_ksm_tuning_config() -> KSMTuningConfig {
     KSMTuningConfig::default()
@@ -416,4 +557,15 @@ pub fn full_ksm_tuning_config() -> KSMTuningConfig {
 /// `KSMTuningConfig` as `cfg_model.csv`'s `omit` row describes it (`config.go:2851`).
 pub fn omit_ksm_tuning_config() -> KSMTuningConfig {
     KSMTuningConfig::default()
+}
+
+/// `KSMTuningConfig` as `cfg_model.csv`'s `lit` row describes it (`config.go:2851`).
+pub fn lit_ksm_tuning_config() -> KSMTuningConfig {
+    KSMTuningConfig {
+        enabled: true,
+        pages_to_scan: 8,
+        sleep_millisecs: 9,
+        use_tune_ksm: true,
+        ..Default::default()
+    }
 }

@@ -4,14 +4,14 @@
 // Do not edit a field, a JSON key or an omitempty flag here: rerun the generator, which is
 // what `--check` compares this file against.
 //
-// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same four shapes the Go
+// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same shapes the Go
 // oracle builds in refbackend/internal/config/rustoracle_model_build_*.go, from the same
 // baked literals — gen_cfg_model.py emits both halves out of one table, so a fixture that
 // disagreed with itself would have to disagree inside the generator first.
 
 //! `(struct, op) -> JSON bytes`, which is what `cfg_model.csv`'s two input columns mean.
 //!
-//! Four shapes per struct, because each one isolates a different `encoding/json` rule:
+//! Five shapes per struct, because each one isolates a different `encoding/json` rule:
 //!
 //! | op | built by | what it forces the writer to get right |
 //! |---|---|---|
@@ -23,21 +23,32 @@
 //! | `full` | every field a distinct baked literal | the key/value pairing across 943 fields,
 //! |        |              | exact integers, the HTML escaper, map keys sorted by raw bytes |
 //! | `omit` | only `omitempty` fields, baked | which fields carry the option and which do not |
+//! | `lit` | as `full`, but one element per container | a *seed* small enough that
+//! |       |              | cfg_model_read.csv can hold one document per (struct, seed, doc) |
 //!
-//! `full` and `omit` recurse, so one row exercises a whole subtree rather than one level of
+//! `full`, `omit` and `lit` recurse, so one row exercises a whole subtree rather than one level of
 //! it: `zero`/`full` on `EyvescloudConfig` alone reaches every struct in the closure.
 
 use eyves_core::cfg_model::*;
 use eyves_core::gojson;
 
 mod document;
+mod document_seed;
 mod container;
+mod container_seed;
 mod network;
+mod network_seed;
 mod compute;
+mod compute_seed;
 mod backup;
+mod backup_seed;
 mod auth;
+mod auth_seed;
 mod audit;
+mod audit_seed;
 mod observe;
+mod observe_seed;
+mod seed;
 
 use self::document::*;
 use self::container::*;
@@ -47,6 +58,7 @@ use self::backup::*;
 use self::auth::*;
 use self::audit::*;
 use self::observe::*;
+pub use self::seed::read;
 
 /// Every struct in the closure, in the order the generator walked it — `cfg_model.csv`'s
 /// `struct` column has to name exactly these.
@@ -140,6 +152,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_eyvescloud_config().write_json(&mut out),
             "full" => full_eyvescloud_config().write_json(&mut out),
             "omit" => omit_eyvescloud_config().write_json(&mut out),
+            "lit" => lit_eyvescloud_config().write_json(&mut out),
             _ => return None,
         },
         "UpdateSource" => match op {
@@ -147,6 +160,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_update_source().write_json(&mut out),
             "full" => full_update_source().write_json(&mut out),
             "omit" => omit_update_source().write_json(&mut out),
+            "lit" => lit_update_source().write_json(&mut out),
             _ => return None,
         },
         "APIRateLimitConfig" => match op {
@@ -154,6 +168,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_api_rate_limit_config().write_json(&mut out),
             "full" => full_api_rate_limit_config().write_json(&mut out),
             "omit" => omit_api_rate_limit_config().write_json(&mut out),
+            "lit" => lit_api_rate_limit_config().write_json(&mut out),
             _ => return None,
         },
         "ScheduledAction" => match op {
@@ -161,6 +176,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_scheduled_action().write_json(&mut out),
             "full" => full_scheduled_action().write_json(&mut out),
             "omit" => omit_scheduled_action().write_json(&mut out),
+            "lit" => lit_scheduled_action().write_json(&mut out),
             _ => return None,
         },
         "WebhookSubscription" => match op {
@@ -168,6 +184,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_webhook_subscription().write_json(&mut out),
             "full" => full_webhook_subscription().write_json(&mut out),
             "omit" => omit_webhook_subscription().write_json(&mut out),
+            "lit" => lit_webhook_subscription().write_json(&mut out),
             _ => return None,
         },
         "KSMTuningConfig" => match op {
@@ -175,6 +192,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ksm_tuning_config().write_json(&mut out),
             "full" => full_ksm_tuning_config().write_json(&mut out),
             "omit" => omit_ksm_tuning_config().write_json(&mut out),
+            "lit" => lit_ksm_tuning_config().write_json(&mut out),
             _ => return None,
         },
         "Container" => match op {
@@ -182,6 +200,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_container().write_json(&mut out),
             "full" => full_container().write_json(&mut out),
             "omit" => omit_container().write_json(&mut out),
+            "lit" => lit_container().write_json(&mut out),
             _ => return None,
         },
         "PortMapping" => match op {
@@ -189,6 +208,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_port_mapping().write_json(&mut out),
             "full" => full_port_mapping().write_json(&mut out),
             "omit" => omit_port_mapping().write_json(&mut out),
+            "lit" => lit_port_mapping().write_json(&mut out),
             _ => return None,
         },
         "FirewallRule" => match op {
@@ -196,6 +216,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_firewall_rule().write_json(&mut out),
             "full" => full_firewall_rule().write_json(&mut out),
             "omit" => omit_firewall_rule().write_json(&mut out),
+            "lit" => lit_firewall_rule().write_json(&mut out),
             _ => return None,
         },
         "PublicIPv4Assignment" => match op {
@@ -203,6 +224,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_public_i_pv4_assignment().write_json(&mut out),
             "full" => full_public_i_pv4_assignment().write_json(&mut out),
             "omit" => omit_public_i_pv4_assignment().write_json(&mut out),
+            "lit" => lit_public_i_pv4_assignment().write_json(&mut out),
             _ => return None,
         },
         "IPv6Assignment" => match op {
@@ -210,6 +232,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_i_pv6_assignment().write_json(&mut out),
             "full" => full_i_pv6_assignment().write_json(&mut out),
             "omit" => omit_i_pv6_assignment().write_json(&mut out),
+            "lit" => lit_i_pv6_assignment().write_json(&mut out),
             _ => return None,
         },
         "PublicIPv6Prefix" => match op {
@@ -217,6 +240,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_public_i_pv6_prefix().write_json(&mut out),
             "full" => full_public_i_pv6_prefix().write_json(&mut out),
             "omit" => omit_public_i_pv6_prefix().write_json(&mut out),
+            "lit" => lit_public_i_pv6_prefix().write_json(&mut out),
             _ => return None,
         },
         "DiskOptions" => match op {
@@ -224,6 +248,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_disk_options().write_json(&mut out),
             "full" => full_disk_options().write_json(&mut out),
             "omit" => omit_disk_options().write_json(&mut out),
+            "lit" => lit_disk_options().write_json(&mut out),
             _ => return None,
         },
         "Snapshot" => match op {
@@ -231,6 +256,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_snapshot().write_json(&mut out),
             "full" => full_snapshot().write_json(&mut out),
             "omit" => omit_snapshot().write_json(&mut out),
+            "lit" => lit_snapshot().write_json(&mut out),
             _ => return None,
         },
         "SnapshotVolumeRef" => match op {
@@ -238,6 +264,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_snapshot_volume_ref().write_json(&mut out),
             "full" => full_snapshot_volume_ref().write_json(&mut out),
             "omit" => omit_snapshot_volume_ref().write_json(&mut out),
+            "lit" => lit_snapshot_volume_ref().write_json(&mut out),
             _ => return None,
         },
         "ContainerVPCNIC" => match op {
@@ -245,6 +272,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_container_vpcnic().write_json(&mut out),
             "full" => full_container_vpcnic().write_json(&mut out),
             "omit" => omit_container_vpcnic().write_json(&mut out),
+            "lit" => lit_container_vpcnic().write_json(&mut out),
             _ => return None,
         },
         "VPC" => match op {
@@ -252,6 +280,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_vpc().write_json(&mut out),
             "full" => full_vpc().write_json(&mut out),
             "omit" => omit_vpc().write_json(&mut out),
+            "lit" => lit_vpc().write_json(&mut out),
             _ => return None,
         },
         "VPCHostStatus" => match op {
@@ -259,6 +288,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_vpc_host_status().write_json(&mut out),
             "full" => full_vpc_host_status().write_json(&mut out),
             "omit" => omit_vpc_host_status().write_json(&mut out),
+            "lit" => lit_vpc_host_status().write_json(&mut out),
             _ => return None,
         },
         "VPCHostOverlay" => match op {
@@ -266,6 +296,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_vpc_host_overlay().write_json(&mut out),
             "full" => full_vpc_host_overlay().write_json(&mut out),
             "omit" => omit_vpc_host_overlay().write_json(&mut out),
+            "lit" => lit_vpc_host_overlay().write_json(&mut out),
             _ => return None,
         },
         "VPCSubnet" => match op {
@@ -273,6 +304,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_vpc_subnet().write_json(&mut out),
             "full" => full_vpc_subnet().write_json(&mut out),
             "omit" => omit_vpc_subnet().write_json(&mut out),
+            "lit" => lit_vpc_subnet().write_json(&mut out),
             _ => return None,
         },
         "IPGroup" => match op {
@@ -280,6 +312,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ip_group().write_json(&mut out),
             "full" => full_ip_group().write_json(&mut out),
             "omit" => omit_ip_group().write_json(&mut out),
+            "lit" => lit_ip_group().write_json(&mut out),
             _ => return None,
         },
         "IPSegment" => match op {
@@ -287,6 +320,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ip_segment().write_json(&mut out),
             "full" => full_ip_segment().write_json(&mut out),
             "omit" => omit_ip_segment().write_json(&mut out),
+            "lit" => lit_ip_segment().write_json(&mut out),
             _ => return None,
         },
         "IPPoolGroup" => match op {
@@ -294,6 +328,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ip_pool_group().write_json(&mut out),
             "full" => full_ip_pool_group().write_json(&mut out),
             "omit" => omit_ip_pool_group().write_json(&mut out),
+            "lit" => lit_ip_pool_group().write_json(&mut out),
             _ => return None,
         },
         "SSLConfig" => match op {
@@ -301,6 +336,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ssl_config().write_json(&mut out),
             "full" => full_ssl_config().write_json(&mut out),
             "omit" => omit_ssl_config().write_json(&mut out),
+            "lit" => lit_ssl_config().write_json(&mut out),
             _ => return None,
         },
         "OVNExternalConfig" => match op {
@@ -308,6 +344,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ovn_external_config().write_json(&mut out),
             "full" => full_ovn_external_config().write_json(&mut out),
             "omit" => omit_ovn_external_config().write_json(&mut out),
+            "lit" => lit_ovn_external_config().write_json(&mut out),
             _ => return None,
         },
         "OVNExternalHostSpec" => match op {
@@ -315,6 +352,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ovn_external_host_spec().write_json(&mut out),
             "full" => full_ovn_external_host_spec().write_json(&mut out),
             "omit" => omit_ovn_external_host_spec().write_json(&mut out),
+            "lit" => lit_ovn_external_host_spec().write_json(&mut out),
             _ => return None,
         },
         "OVNExternalHostRoute" => match op {
@@ -322,6 +360,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ovn_external_host_route().write_json(&mut out),
             "full" => full_ovn_external_host_route().write_json(&mut out),
             "omit" => omit_ovn_external_host_route().write_json(&mut out),
+            "lit" => lit_ovn_external_host_route().write_json(&mut out),
             _ => return None,
         },
         "SecGroup" => match op {
@@ -329,6 +368,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_sec_group().write_json(&mut out),
             "full" => full_sec_group().write_json(&mut out),
             "omit" => omit_sec_group().write_json(&mut out),
+            "lit" => lit_sec_group().write_json(&mut out),
             _ => return None,
         },
         "SecGroupRule" => match op {
@@ -336,6 +376,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_sec_group_rule().write_json(&mut out),
             "full" => full_sec_group_rule().write_json(&mut out),
             "omit" => omit_sec_group_rule().write_json(&mut out),
+            "lit" => lit_sec_group_rule().write_json(&mut out),
             _ => return None,
         },
         "Node" => match op {
@@ -343,6 +384,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_node().write_json(&mut out),
             "full" => full_node().write_json(&mut out),
             "omit" => omit_node().write_json(&mut out),
+            "lit" => lit_node().write_json(&mut out),
             _ => return None,
         },
         "NodeGroup" => match op {
@@ -350,6 +392,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_node_group().write_json(&mut out),
             "full" => full_node_group().write_json(&mut out),
             "omit" => omit_node_group().write_json(&mut out),
+            "lit" => lit_node_group().write_json(&mut out),
             _ => return None,
         },
         "Cluster" => match op {
@@ -357,6 +400,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_cluster().write_json(&mut out),
             "full" => full_cluster().write_json(&mut out),
             "omit" => omit_cluster().write_json(&mut out),
+            "lit" => lit_cluster().write_json(&mut out),
             _ => return None,
         },
         "Cell" => match op {
@@ -364,6 +408,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_cell().write_json(&mut out),
             "full" => full_cell().write_json(&mut out),
             "omit" => omit_cell().write_json(&mut out),
+            "lit" => lit_cell().write_json(&mut out),
             _ => return None,
         },
         "Region" => match op {
@@ -371,6 +416,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_region().write_json(&mut out),
             "full" => full_region().write_json(&mut out),
             "omit" => omit_region().write_json(&mut out),
+            "lit" => lit_region().write_json(&mut out),
             _ => return None,
         },
         "PlacementGroup" => match op {
@@ -378,6 +424,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_placement_group().write_json(&mut out),
             "full" => full_placement_group().write_json(&mut out),
             "omit" => omit_placement_group().write_json(&mut out),
+            "lit" => lit_placement_group().write_json(&mut out),
             _ => return None,
         },
         "Flavor" => match op {
@@ -385,6 +432,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_flavor().write_json(&mut out),
             "full" => full_flavor().write_json(&mut out),
             "omit" => omit_flavor().write_json(&mut out),
+            "lit" => lit_flavor().write_json(&mut out),
             _ => return None,
         },
         "ISOFile" => match op {
@@ -392,6 +440,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_iso_file().write_json(&mut out),
             "full" => full_iso_file().write_json(&mut out),
             "omit" => omit_iso_file().write_json(&mut out),
+            "lit" => lit_iso_file().write_json(&mut out),
             _ => return None,
         },
         "CustomKVMImage" => match op {
@@ -399,6 +448,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_custom_kvm_image().write_json(&mut out),
             "full" => full_custom_kvm_image().write_json(&mut out),
             "omit" => omit_custom_kvm_image().write_json(&mut out),
+            "lit" => lit_custom_kvm_image().write_json(&mut out),
             _ => return None,
         },
         "CustomLXCImage" => match op {
@@ -406,6 +456,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_custom_lxc_image().write_json(&mut out),
             "full" => full_custom_lxc_image().write_json(&mut out),
             "omit" => omit_custom_lxc_image().write_json(&mut out),
+            "lit" => lit_custom_lxc_image().write_json(&mut out),
             _ => return None,
         },
         "StoragePool" => match op {
@@ -413,6 +464,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_storage_pool().write_json(&mut out),
             "full" => full_storage_pool().write_json(&mut out),
             "omit" => omit_storage_pool().write_json(&mut out),
+            "lit" => lit_storage_pool().write_json(&mut out),
             _ => return None,
         },
         "BackupSettings" => match op {
@@ -420,6 +472,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_backup_settings().write_json(&mut out),
             "full" => full_backup_settings().write_json(&mut out),
             "omit" => omit_backup_settings().write_json(&mut out),
+            "lit" => lit_backup_settings().write_json(&mut out),
             _ => return None,
         },
         "InstanceBackupSettings" => match op {
@@ -427,6 +480,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_instance_backup_settings().write_json(&mut out),
             "full" => full_instance_backup_settings().write_json(&mut out),
             "omit" => omit_instance_backup_settings().write_json(&mut out),
+            "lit" => lit_instance_backup_settings().write_json(&mut out),
             _ => return None,
         },
         "RemoteBackupSettings" => match op {
@@ -434,6 +488,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_remote_backup_settings().write_json(&mut out),
             "full" => full_remote_backup_settings().write_json(&mut out),
             "omit" => omit_remote_backup_settings().write_json(&mut out),
+            "lit" => lit_remote_backup_settings().write_json(&mut out),
             _ => return None,
         },
         "BackupRecord" => match op {
@@ -441,6 +496,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_backup_record().write_json(&mut out),
             "full" => full_backup_record().write_json(&mut out),
             "omit" => omit_backup_record().write_json(&mut out),
+            "lit" => lit_backup_record().write_json(&mut out),
             _ => return None,
         },
         "InstanceBackup" => match op {
@@ -448,6 +504,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_instance_backup().write_json(&mut out),
             "full" => full_instance_backup().write_json(&mut out),
             "omit" => omit_instance_backup().write_json(&mut out),
+            "lit" => lit_instance_backup().write_json(&mut out),
             _ => return None,
         },
         "BackupPlan" => match op {
@@ -455,6 +512,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_backup_plan().write_json(&mut out),
             "full" => full_backup_plan().write_json(&mut out),
             "omit" => omit_backup_plan().write_json(&mut out),
+            "lit" => lit_backup_plan().write_json(&mut out),
             _ => return None,
         },
         "BackupPlanRun" => match op {
@@ -462,6 +520,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_backup_plan_run().write_json(&mut out),
             "full" => full_backup_plan_run().write_json(&mut out),
             "omit" => omit_backup_plan_run().write_json(&mut out),
+            "lit" => lit_backup_plan_run().write_json(&mut out),
             _ => return None,
         },
         "KMSKey" => match op {
@@ -469,6 +528,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_kms_key().write_json(&mut out),
             "full" => full_kms_key().write_json(&mut out),
             "omit" => omit_kms_key().write_json(&mut out),
+            "lit" => lit_kms_key().write_json(&mut out),
             _ => return None,
         },
         "KMSKeyVersion" => match op {
@@ -476,6 +536,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_kms_key_version().write_json(&mut out),
             "full" => full_kms_key_version().write_json(&mut out),
             "omit" => omit_kms_key_version().write_json(&mut out),
+            "lit" => lit_kms_key_version().write_json(&mut out),
             _ => return None,
         },
         "AdminAccount" => match op {
@@ -483,6 +544,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_admin_account().write_json(&mut out),
             "full" => full_admin_account().write_json(&mut out),
             "omit" => omit_admin_account().write_json(&mut out),
+            "lit" => lit_admin_account().write_json(&mut out),
             _ => return None,
         },
         "SubUser" => match op {
@@ -490,6 +552,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_sub_user().write_json(&mut out),
             "full" => full_sub_user().write_json(&mut out),
             "omit" => omit_sub_user().write_json(&mut out),
+            "lit" => lit_sub_user().write_json(&mut out),
             _ => return None,
         },
         "ApiKeyConfig" => match op {
@@ -497,6 +560,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_api_key_config().write_json(&mut out),
             "full" => full_api_key_config().write_json(&mut out),
             "omit" => omit_api_key_config().write_json(&mut out),
+            "lit" => lit_api_key_config().write_json(&mut out),
             _ => return None,
         },
         "SSHKey" => match op {
@@ -504,6 +568,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ssh_key().write_json(&mut out),
             "full" => full_ssh_key().write_json(&mut out),
             "omit" => omit_ssh_key().write_json(&mut out),
+            "lit" => lit_ssh_key().write_json(&mut out),
             _ => return None,
         },
         "PanelAccessPolicy" => match op {
@@ -511,6 +576,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_panel_access_policy().write_json(&mut out),
             "full" => full_panel_access_policy().write_json(&mut out),
             "omit" => omit_panel_access_policy().write_json(&mut out),
+            "lit" => lit_panel_access_policy().write_json(&mut out),
             _ => return None,
         },
         "Tenant" => match op {
@@ -518,6 +584,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_tenant().write_json(&mut out),
             "full" => full_tenant().write_json(&mut out),
             "omit" => omit_tenant().write_json(&mut out),
+            "lit" => lit_tenant().write_json(&mut out),
             _ => return None,
         },
         "ResourcePackage" => match op {
@@ -525,6 +592,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_resource_package().write_json(&mut out),
             "full" => full_resource_package().write_json(&mut out),
             "omit" => omit_resource_package().write_json(&mut out),
+            "lit" => lit_resource_package().write_json(&mut out),
             _ => return None,
         },
         "AuditLog" => match op {
@@ -532,6 +600,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_audit_log().write_json(&mut out),
             "full" => full_audit_log().write_json(&mut out),
             "omit" => omit_audit_log().write_json(&mut out),
+            "lit" => lit_audit_log().write_json(&mut out),
             _ => return None,
         },
         "SavedTask" => match op {
@@ -539,6 +608,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_saved_task().write_json(&mut out),
             "full" => full_saved_task().write_json(&mut out),
             "omit" => omit_saved_task().write_json(&mut out),
+            "lit" => lit_saved_task().write_json(&mut out),
             _ => return None,
         },
         "SavedLoginLog" => match op {
@@ -546,6 +616,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_saved_login_log().write_json(&mut out),
             "full" => full_saved_login_log().write_json(&mut out),
             "omit" => omit_saved_login_log().write_json(&mut out),
+            "lit" => lit_saved_login_log().write_json(&mut out),
             _ => return None,
         },
         "PolicyCondition" => match op {
@@ -553,6 +624,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_policy_condition().write_json(&mut out),
             "full" => full_policy_condition().write_json(&mut out),
             "omit" => omit_policy_condition().write_json(&mut out),
+            "lit" => lit_policy_condition().write_json(&mut out),
             _ => return None,
         },
         "PolicyRule" => match op {
@@ -560,6 +632,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_policy_rule().write_json(&mut out),
             "full" => full_policy_rule().write_json(&mut out),
             "omit" => omit_policy_rule().write_json(&mut out),
+            "lit" => lit_policy_rule().write_json(&mut out),
             _ => return None,
         },
         "PolicyTriggerRecord" => match op {
@@ -567,6 +640,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_policy_trigger_record().write_json(&mut out),
             "full" => full_policy_trigger_record().write_json(&mut out),
             "omit" => omit_policy_trigger_record().write_json(&mut out),
+            "lit" => lit_policy_trigger_record().write_json(&mut out),
             _ => return None,
         },
         "Recipe" => match op {
@@ -574,6 +648,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_recipe().write_json(&mut out),
             "full" => full_recipe().write_json(&mut out),
             "omit" => omit_recipe().write_json(&mut out),
+            "lit" => lit_recipe().write_json(&mut out),
             _ => return None,
         },
         "AlertCondition" => match op {
@@ -581,6 +656,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_alert_condition().write_json(&mut out),
             "full" => full_alert_condition().write_json(&mut out),
             "omit" => omit_alert_condition().write_json(&mut out),
+            "lit" => lit_alert_condition().write_json(&mut out),
             _ => return None,
         },
         "AlertConditionReading" => match op {
@@ -588,6 +664,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_alert_condition_reading().write_json(&mut out),
             "full" => full_alert_condition_reading().write_json(&mut out),
             "omit" => omit_alert_condition_reading().write_json(&mut out),
+            "lit" => lit_alert_condition_reading().write_json(&mut out),
             _ => return None,
         },
         "AlertRule" => match op {
@@ -595,6 +672,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_alert_rule().write_json(&mut out),
             "full" => full_alert_rule().write_json(&mut out),
             "omit" => omit_alert_rule().write_json(&mut out),
+            "lit" => lit_alert_rule().write_json(&mut out),
             _ => return None,
         },
         "AlertEvent" => match op {
@@ -602,6 +680,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_alert_event().write_json(&mut out),
             "full" => full_alert_event().write_json(&mut out),
             "omit" => omit_alert_event().write_json(&mut out),
+            "lit" => lit_alert_event().write_json(&mut out),
             _ => return None,
         },
         "LoadBalancer" => match op {
@@ -609,6 +688,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_load_balancer().write_json(&mut out),
             "full" => full_load_balancer().write_json(&mut out),
             "omit" => omit_load_balancer().write_json(&mut out),
+            "lit" => lit_load_balancer().write_json(&mut out),
             _ => return None,
         },
         "LBBackend" => match op {
@@ -616,6 +696,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_lb_backend().write_json(&mut out),
             "full" => full_lb_backend().write_json(&mut out),
             "omit" => omit_lb_backend().write_json(&mut out),
+            "lit" => lit_lb_backend().write_json(&mut out),
             _ => return None,
         },
         "LBHealthCheck" => match op {
@@ -623,6 +704,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_lb_health_check().write_json(&mut out),
             "full" => full_lb_health_check().write_json(&mut out),
             "omit" => omit_lb_health_check().write_json(&mut out),
+            "lit" => lit_lb_health_check().write_json(&mut out),
             _ => return None,
         },
         "NotificationConfig" => match op {
@@ -630,6 +712,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_notification_config().write_json(&mut out),
             "full" => full_notification_config().write_json(&mut out),
             "omit" => omit_notification_config().write_json(&mut out),
+            "lit" => lit_notification_config().write_json(&mut out),
             _ => return None,
         },
         "SMTPSettings" => match op {
@@ -637,6 +720,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_smtp_settings().write_json(&mut out),
             "full" => full_smtp_settings().write_json(&mut out),
             "omit" => omit_smtp_settings().write_json(&mut out),
+            "lit" => lit_smtp_settings().write_json(&mut out),
             _ => return None,
         },
         "DDNSSettings" => match op {
@@ -644,6 +728,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_ddns_settings().write_json(&mut out),
             "full" => full_ddns_settings().write_json(&mut out),
             "omit" => omit_ddns_settings().write_json(&mut out),
+            "lit" => lit_ddns_settings().write_json(&mut out),
             _ => return None,
         },
         "RDNSSettings" => match op {
@@ -651,6 +736,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_rdns_settings().write_json(&mut out),
             "full" => full_rdns_settings().write_json(&mut out),
             "omit" => omit_rdns_settings().write_json(&mut out),
+            "lit" => lit_rdns_settings().write_json(&mut out),
             _ => return None,
         },
         "MigrationPolicy" => match op {
@@ -658,6 +744,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_migration_policy().write_json(&mut out),
             "full" => full_migration_policy().write_json(&mut out),
             "omit" => omit_migration_policy().write_json(&mut out),
+            "lit" => lit_migration_policy().write_json(&mut out),
             _ => return None,
         },
         "MigrationRecord" => match op {
@@ -665,6 +752,7 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
             "empty" => empty_migration_record().write_json(&mut out),
             "full" => full_migration_record().write_json(&mut out),
             "omit" => omit_migration_record().write_json(&mut out),
+            "lit" => lit_migration_record().write_json(&mut out),
             _ => return None,
         },
         _ => return None,

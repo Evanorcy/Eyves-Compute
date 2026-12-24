@@ -4,12 +4,12 @@
 // Do not edit a field, a JSON key or an omitempty flag here: rerun the generator, which is
 // what `--check` compares this file against.
 //
-// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same four shapes the Go
+// Fixture builders behind crates/eyves-core/tests/cfg_model.csv. The same shapes the Go
 // oracle builds in refbackend/internal/config/rustoracle_model_build_*.go, from the same
 // baked literals — gen_cfg_model.py emits both halves out of one table, so a fixture that
 // disagreed with itself would have to disagree inside the generator first.
 
-//! `auth.rs`'s structs in the three shapes that need one.
+//! `auth.rs`'s structs in every shape that needs a named constructor.
 
 use eyves_core::cfg_model::*;
 
@@ -49,6 +49,24 @@ pub fn omit_admin_account() -> AdminAccount {
         totp_secret: "totp_secret\x7f\x01<>&\"\\\té\n".to_string(),
         totp_enabled: true,
         backup_codes: Some(vec!["backup_codes\x7f\x01<>&\"\\\té\n".to_string(), "backup_codes2\x7f\x01<>&\"\\\té\n".to_string(), "backup_codes3\x7f\x01<>&\"\\\té\n".to_string()]),
+        totp_last_counter: 19,
+        ..Default::default()
+    }
+}
+
+/// `AdminAccount` as `cfg_model.csv`'s `lit` row describes it (`config.go:1418`).
+pub fn lit_admin_account() -> AdminAccount {
+    AdminAccount {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        username: "username\x7f\x01<>&\"\\\té\n".to_string(),
+        pass_hash: "pass_hash\x7f\x01<>&\"\\\té\n".to_string(),
+        role: "role\x7f\x01<>&\"\\\té\n".to_string(),
+        token_version: 11,
+        disabled: false,
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        last_login_at: "last_login_at\x7f\x01<>&\"\\\té\n".to_string(),
+        totp_secret: "totp_secret\x7f\x01<>&\"\\\té\n".to_string(),
+        totp_enabled: true,
         totp_last_counter: 19,
         ..Default::default()
     }
@@ -111,6 +129,29 @@ pub fn omit_sub_user() -> SubUser {
     }
 }
 
+/// `SubUser` as `cfg_model.csv`'s `lit` row describes it (`config.go:1510`).
+pub fn lit_sub_user() -> SubUser {
+    SubUser {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        username: "username\x7f\x01<>&\"\\\té\n".to_string(),
+        email: "email\x7f\x01<>&\"\\\té\n".to_string(),
+        password: "password\x7f\x01<>&\"\\\té\n".to_string(),
+        pass_hash: "pass_hash\x7f\x01<>&\"\\\té\n".to_string(),
+        role: "role\x7f\x01<>&\"\\\té\n".to_string(),
+        tenant: "tenant\x7f\x01<>&\"\\\té\n".to_string(),
+        image_limit_configured: true,
+        access_code: "access_code\x7f\x01<>&\"\\\té\n".to_string(),
+        access_code_password: "access_code_password\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        token_version: -16,
+        totp_required: true,
+        totp_secret: "totp_secret\x7f\x01<>&\"\\\té\n".to_string(),
+        totp_enabled: true,
+        totp_last_counter: 28,
+        ..Default::default()
+    }
+}
+
 /// `ApiKeyConfig` as `cfg_model.csv`'s `empty` row describes it (`config.go:1243`).
 pub fn empty_api_key_config() -> ApiKeyConfig {
     ApiKeyConfig {
@@ -159,6 +200,27 @@ pub fn omit_api_key_config() -> ApiKeyConfig {
     }
 }
 
+/// `ApiKeyConfig` as `cfg_model.csv`'s `lit` row describes it (`config.go:1243`).
+pub fn lit_api_key_config() -> ApiKeyConfig {
+    ApiKeyConfig {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        key_hash: "key_hash\x7f\x01<>&\"\\\té\n".to_string(),
+        key_fingerprint: "key_fingerprint\x7f\x01<>&\"\\\té\n".to_string(),
+        prefix: "prefix\x7f\x01<>&\"\\\té\n".to_string(),
+        ip_whitelist: "ip_whitelist\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        last_used: "last_used\x7f\x01<>&\"\\\té\n".to_string(),
+        expires_at: "expires_at\x7f\x01<>&\"\\\té\n".to_string(),
+        disabled: true,
+        last_used_ip: "last_used_ip\x7f\x01<>&\"\\\té\n".to_string(),
+        rate_limit_per_minute: 20,
+        revoked_at: "revoked_at\x7f\x01<>&\"\\\té\n".to_string(),
+        owner_sub_user_id: "owner_sub_user_id\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
 /// `SSHKey` as `cfg_model.csv`'s `empty` row describes it (`config.go:330`).
 pub fn empty_ssh_key() -> SSHKey {
     SSHKey::default()
@@ -182,6 +244,21 @@ pub fn full_ssh_key() -> SSHKey {
 /// `SSHKey` as `cfg_model.csv`'s `omit` row describes it (`config.go:330`).
 pub fn omit_ssh_key() -> SSHKey {
     SSHKey {
+        last_used_at: "last_used_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
+/// `SSHKey` as `cfg_model.csv`'s `lit` row describes it (`config.go:330`).
+pub fn lit_ssh_key() -> SSHKey {
+    SSHKey {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        public_key: "public_key\x7f\x01<>&\"\\\té\n".to_string(),
+        fingerprint: "fingerprint\x7f\x01<>&\"\\\té\n".to_string(),
+        type_: "type\x7f\x01<>&\"\\\té\n".to_string(),
+        owner_id: "owner_id\x7f\x01<>&\"\\\té\n".to_string(),
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
         last_used_at: "last_used_at\x7f\x01<>&\"\\\té\n".to_string(),
         ..Default::default()
     }
@@ -211,6 +288,14 @@ pub fn full_panel_access_policy() -> PanelAccessPolicy {
 /// `PanelAccessPolicy` as `cfg_model.csv`'s `omit` row describes it (`panel_access.go:12`).
 pub fn omit_panel_access_policy() -> PanelAccessPolicy {
     PanelAccessPolicy::default()
+}
+
+/// `PanelAccessPolicy` as `cfg_model.csv`'s `lit` row describes it (`panel_access.go:12`).
+pub fn lit_panel_access_policy() -> PanelAccessPolicy {
+    PanelAccessPolicy {
+        enabled: true,
+        ..Default::default()
+    }
 }
 
 /// `Tenant` as `cfg_model.csv`'s `empty` row describes it (`config.go:2029`).
@@ -247,6 +332,27 @@ pub fn omit_tenant() -> Tenant {
     }
 }
 
+/// `Tenant` as `cfg_model.csv`'s `lit` row describes it (`config.go:2029`).
+pub fn lit_tenant() -> Tenant {
+    Tenant {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        container_quota: -4,
+        vcpu_quota: 11,
+        ram_quota_mb: 12,
+        disk_quota_gb: 13,
+        bandwidth_down_mbps: -8,
+        bandwidth_up_mbps: 15,
+        sub_user_quota: 16,
+        public_ipv4_quota: 17,
+        ipv6_quota: -12,
+        enabled: true,
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
 /// `ResourcePackage` as `cfg_model.csv`'s `empty` row describes it (`config.go:2053`).
 pub fn empty_resource_package() -> ResourcePackage {
     ResourcePackage::default()
@@ -277,6 +383,27 @@ pub fn full_resource_package() -> ResourcePackage {
 pub fn omit_resource_package() -> ResourcePackage {
     ResourcePackage {
         description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        ..Default::default()
+    }
+}
+
+/// `ResourcePackage` as `cfg_model.csv`'s `lit` row describes it (`config.go:2053`).
+pub fn lit_resource_package() -> ResourcePackage {
+    ResourcePackage {
+        id: "id\x7f\x01<>&\"\\\té\n".to_string(),
+        name: "name\x7f\x01<>&\"\\\té\n".to_string(),
+        description: "description\x7f\x01<>&\"\\\té\n".to_string(),
+        container_quota: -4,
+        vcpu_quota: 11,
+        ram_quota_mb: 12,
+        disk_quota_gb: 13,
+        bandwidth_down_mbps: -8,
+        bandwidth_up_mbps: 15,
+        sub_user_quota: 16,
+        public_ipv4_quota: 17,
+        ipv6_quota: -12,
+        enabled: true,
+        created_at: "created_at\x7f\x01<>&\"\\\té\n".to_string(),
         ..Default::default()
     }
 }

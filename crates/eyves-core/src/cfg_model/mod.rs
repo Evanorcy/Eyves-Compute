@@ -52,6 +52,14 @@ mod backup;
 mod auth;
 mod audit;
 mod observe;
+mod document_read;
+mod container_read;
+mod network_read;
+mod compute_read;
+mod backup_read;
+mod auth_read;
+mod audit_read;
+mod observe_read;
 
 pub use self::document::*;
 pub use self::container::*;

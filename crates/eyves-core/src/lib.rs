@@ -22,6 +22,8 @@
 //! | [`gohex`] | does Go's `encoding/hex` take this operator-supplied key, and how does it spell it back? |
 //! | [`gojson`] | does Go's `encoding/json` accept this document, and what type did each value
 //! | end up as — `float64`, raw bytes, or `nil` after a failed conversion? |
+//! | [`godecode`] | when the same document is read into a **struct** instead of a `Value`, which field does
+//! | each key land in, what does a mismatched one leave behind, and how does Go word the error? |
 //! | [`gostr`] | what does Go's `strconv` make of this stored string, and with which value when it fails? |
 //! | [`gostrings`] | does Go see this string as blank, as `true`, or as `ACCEPT`? |
 //! | [`gourl`] | what does Go 1.26's `net/url` make of this string, and with which error text? |
@@ -61,6 +63,12 @@
 //! store needs JWT parsing; writing a second encoder would have made it say that one document has
 //! two byte sequences. Both halves now live here, and `eyves_auth::gojson` resolves as a re-export.
 //!
+//! [`godecode`] is RS-04b-2b-2's half of the same standard library. [`gojson`] answers "what *was* this
+//! document" — it produces a `Value`, so it has no opinion about struct fields; `app_meta` is read through
+//! `json.Unmarshal` into `EyvescloudConfig`, which needs Go's key folding, its per-kind merge rules, and the
+//! exact text of the `UnmarshalTypeError` the panel logs. Those are different questions with different code,
+//! so [`godecode`] sits beside [`gojson`] rather than inside it, and shares its tokenizer.
+//!
 //! [`gostrings`] is a move too, in the same direction and for the same reason: `eyves-auth` had grown
 //! its own `trim_space` for cookie and JSON attribute parsing, and the config store needs Go's
 //! `TrimSpace` for the *same* question — is this stored value blank. The helpers went to
@@ -76,6 +84,7 @@ pub mod clock;
 pub mod error;
 pub mod goenc;
 pub mod gob64;
+pub mod godecode;
 pub mod gofilepath;
 pub mod gohex;
 pub mod gojson;

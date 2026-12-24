@@ -105,11 +105,12 @@
 //! | `scan` | the tree over that grammar: [`unmarshal_map`], [`unmarshal_any`], [`parse_for_struct`], `convertNumber` |
 //! | [`write`] | [`marshal`], [`append_json_string`], [`json_string`] , `append_json_number` |
 //!
-//! `token`, `scan` and `write` are private modules; every item keeps being reached as `gojson::<item>`, so
-//! the three call sites in other crates (`eyves_auth::gojson`, `eyves_configstore`, `eyves_http`) did not
-//! change and no dependency edge moved (RA-1, RA-2). `token` is `pub(crate)` rather than `pub` because its
-//! only consumer is a decoder: the grammar is not a public surface, it is the reason the two decoders
-//! cannot drift apart (RD-20).
+//! `token`, `scan` and `write` are internal modules — `token` is `pub(crate)`, the other two private — and
+//! every item keeps being reached as `gojson::<item>`, so the three call sites in other crates
+//! (`eyves_auth::gojson`, `eyves_configstore`, `eyves_http`) did not change and no dependency edge moved
+//! (RA-1, RA-2). `token` is `pub(crate)` rather than `pub` because its only consumer outside this directory
+//! is a decoder: [`crate::godecode`] walks the same token stream this crate's `unmarshal_*` walks, and the
+//! grammar is not a public surface — it is the reason the two decoders cannot drift apart (RD-20).
 
 use std::fmt;
 
@@ -327,7 +328,7 @@ impl fmt::Display for Error {
 
 impl std::error::Error for Error {}
 mod scan;
-mod token;
+pub(crate) mod token;
 mod write;
 
 pub use scan::{kind_name, parse_for_struct, unmarshal_any, unmarshal_map};
