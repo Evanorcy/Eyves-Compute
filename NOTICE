@@ -772,16 +772,24 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
           `append_json_number` writes them, which is what `*UnsupportedValueError` prints. `PartialEq`
           compares `value` only, so the 304-row encode grid and every existing corpus row still compare
           as they did; six call sites outside the module switched to the named constructor.)
-         (The measured reason RS-04b-2b cannot reuse this tree: a `Value` is a *result*, and Go's
-          `json.Unmarshal` into a struct never builds one. Three differences are observable in upstream
-          behaviour rather than arguable — decode.go:551-557 grows and zero-extends the slice *before*
-          decoding elements, so `[t` leaves one zero element behind; `object()` calls `MakeMap` and
-          `indirect` allocates pointers before the first value is stored, so `{"kms_key":{` leaves a
-          non-nil field; and a scanner panic still returns the partially stored value with the syntax
-          error winning over `d.savedError`, which `internal/config/iam.go:167-171` then uses as if the
-          error were absent. A port that decodes to a tree and converts afterwards cannot produce any of
-          those three, so the struct path gets its own `godecode.rs` over a shared token scanner rather
-          than a `Value` (RD-20: one answer to one question, and the two questions here are different).)
+         (The measured reason RS-04b-2b cannot reuse this tree — measured against Go 1.26.11 in /tmp/probe,
+          which also **falsified the reason this note originally gave**. `json.Unmarshal` runs `checkValid`
+          over the whole document first (decode.go:102-112: "Avoids filling out half a data structure
+          before discovering a JSON syntax error"), so a syntax error stores *nothing*: `[t` into a
+          `[]bool` of three `true` leaves all three and reports `invalid character ' ' in literal true
+          (expecting 'r')`. Partial stores were never the argument. What is: Go stores **into what the
+          caller already has**, and a tree is built from nothing —
+          `[{"A":9}]` into `[]S{{1,"keep"},{3,"x"}}` yields `[{"A":9,"B":"keep"}]` (element 0 merged with the
+          value that was there, the rest truncated by the document's length, not by the target's), `{}`
+          into a populated struct changes nothing, `{"Ptr":{}}` allocates a non-nil pointer to a zero struct
+          while `{"Ptr":null}` zeroes it and `null` into `int`/`string`/`bool` is ignored, and the first type
+          error carries `errorContext` — `{"Ptr":{"A":"y"}}` on an `Outer` reads
+          `cannot unmarshal string into Go struct field S.Ptr.A of type int`, i.e. `Struct` = innermost type
+          name but `Field` = the whole JSON-name path, neither of which a tree can reconstruct. Upstream
+          depends on the merge: `internal/config/iam.go:167-171` unmarshals into fields that may already
+          hold values and ignores the error outright. So the struct path gets its own `godecode.rs` over the
+          shared grammar rather than a `Value` (RD-20: one answer to one question, and the two questions here
+          are different), and the buffered two-pass shape — validate, then store — is Go's own, not a shortcut.)
       -> crates/eyves-core/src/gojson/token.rs (extracted from gojson/scan.rs)
          (RS-04b-2b-1: the grammar, lifted out of the tree decoder so the struct decoder can share it.
           Go splits the same way — `scanner.go` decides what is legal and where each token ends,
@@ -818,6 +826,28 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
           `/tmp/inj/run36d-targeted.log` — the four `gojson` files swept again as one set:
           **40 red / 0 green / 0 skip / 0 build-fail**, `tree == backups` after each of the four runs, and
           all four files byte-identical to a pre-sweep snapshot taken at `/tmp/inj/snap-run36d`.)
+         (RS-04b-2b-1 follow-up, doc-only plus one harness fix. The paragraph giving *why* the tree cannot
+          carry a struct decode was rewritten after `/tmp/probe` measured Go: the "a partial store survives
+          the syntax error" reason is **false for `json.Unmarshal`**, which runs `checkValid` over the whole
+          document first (decode.go:102-112), so the four surviving reasons are the merge / allocation /
+          `errorContext` ones spelled out at `gojson/mod.rs`. Prose rewrites pay the same gates as code
+          rewrites: the new `[token]` link named a crate-private module and `cargo doc` went to 1 warning,
+          so it is a plain code span. Counts after the rewrite — mod 335 / scan 259 / token 644 / write 239, 1,477 lines.
+          The other half is a test-harness race, found by a sweep that refused to start: `fixture_tree()`
+          rebuilt the shared `/tmp/eyves-rs-fixture-data/ssl` from three corpus tests on three threads, so
+          `stat` could catch `secret.pem` mid-rewrite, or catch `loop-a.pem` while it was still a *dangling*
+          symlink — demonstrated with `os.stat`: `ENOENT` before the partner link exists, `ELOOP` after, and
+          `ssl_stat.csv` records the `ELOOP` sentence. It now builds once per process via
+          `OnceLock::get_or_init`, and `build_fixture_tree` stays idempotent so the Go oracle and this binary
+          can still run in either order.
+         (Acceptance on the final tree: workspace **361 passed / 0 failed / 0 warning**, gates **7 passed**,
+          `cargo doc --no-deps` **0 warning**, `verify_anchors.py` **467 entries / 38 files / 0 problems**,
+          and `/tmp/inj/run36g-targeted.log` — four sections with green baselines, **40 red / 0 green /
+          0 skip / 0 build-fail**, `tree == backups` after each run, all four files byte-identical to
+          `/tmp/inj/snap-run36g`. The sweep was run twice because the last src change was a comment re-wrap:
+          `/tmp/inj/run36f-targeted.log` is the same 40 red on the pre-wrap tree, and
+          `/tmp/inj/run36e-targeted.log` is kept as the record of the three refusals plus the red baseline
+          that `OnceLock` removes.)
     backend/internal/config/store_cells.go (defaultCellID, parseCellDSNs, rowKey,
       rowKeyStore, cellStoreIDIn, containerStoreIDIn)
     backend/internal/config/store_batch.go (deferredFlushInterval, deferredMaxRows,

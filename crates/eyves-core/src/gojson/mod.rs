@@ -52,21 +52,37 @@
 //! two answers (RD-20), so [`append_json_string`] is the copy both of them call.
 //!
 //! Also out, and RS-04b-2b measured why it has to stay out: **a [`Value`] tree cannot carry a struct
-//! decode**. Reading `decode.go:507-838` field by field against this parser turned up three places where
-//! Go stores *before* a value finishes, so no tree — however faithful — describes the same result:
+//! decode**. `decode.go:102-112` runs `checkValid` over the whole document before storing anything — its
+//! own comment says "Avoids filling out half a data structure before discovering a JSON syntax error" —
+//! so a syntax error is *not* the reason; measured, `[t` into a `[]bool` of three `true` leaves all three
+//! behind and returns `invalid character ' ' in literal true (expecting 'r')`, exactly as [`unmarshal_map`]
+//! already documents. The reason is that Go stores **into whatever is already there**, which a tree
+//! built from nothing cannot reproduce:
 //!
-//! * `array()` grows the slice (`v.Grow(1)`; `v.SetLen(i+1)`, decode.go:551-557) **before** it decodes the
-//!   element, so `[t` truncated by an error leaves one zero element behind while a tree would hold zero.
-//! * `object()` calls `reflect.MakeMap` for a nil map field and `indirect` **allocates** a pointer field
-//!   before the first member is read, so `{"kms_key":{` followed by an error yields a non-nil empty key
-//!   and a `{}` where re-encoding, not a `null`.
-//! * `d.savedError` is *not* what `Unmarshal` returns when the scanner panics: the syntax error wins and
-//!   the partially-decoded target survives — and `internal/config/iam.go:167-171` ignores the error and
-//!   keeps using that target, so the survives-partly state reaches behaviour, not just a log line.
+//! * `array()` decodes into `v.Index(i)` of the slice it was handed (`v.Grow(1)` / `v.SetLen(i+1)`,
+//!   decode.go:545-560) and truncates at the end. Measured against Go 1.26.11: `[{"A":9}]` into a
+//!   `[]S{{1,"keep"},{3,"x"}}` yields `[{"A":9,"B":"keep"}]` — field `B` survived from the element that was
+//!   already there, and the second element was dropped by truncation rather than by the document.
+//! * `object()` writes each member into the field it finds, so a repeated or partial object merges:
+//!   `{}` into `S{1,"keep"}` changes nothing at all.
+//! * `indirect()` allocates a nil pointer field and `MakeMap` a nil map field *before* the members are
+//!   read, which is observable for `{}` / `null`: measured, `{"Ptr":{}}` gives a non-nil pointer to a zero
+//!   struct, `{"M":{}}` a non-nil empty map, and `{"Ptr":null}` back to nil — while `null` into `int`,
+//!   `string` or `bool` is **ignored** and the previous value survives.
+//! * `d.savedError` keeps only the *first* type error and qualifies it with `errorContext`: `Struct` is the
+//!   innermost struct type name while `Field` is the whole JSON-name path from the root, so
+//!   `{"Ptr":{"A":"y"}}` on an `Outer` reads `cannot unmarshal string into Go struct field S.Ptr.A of type int`.
+//!   A tree cannot rebuild either half: it has no field path, and it never sees the target type.
 //!
-//! `godecode` therefore walks the document the way Go does — token by token, with the literal span in
-//! hand, storing as it goes — instead of re-using this tree. What the tree does contribute is the
-//! grammar, which RS-04b-2b lifted out of the tree decoder into `token`: one state machine, one
+//! Those four are what the panel's own load path leans on — `internal/config/iam.go:167-171` hands
+//! `json.Unmarshal` a field that already holds a value and then ignores the error, so the merge behaviour
+//! is the observed behaviour, not a corner case.
+//!
+//! `godecode` therefore decodes the way Go does: `checkValid` first (the same grammar, `token`), then a
+//! second pass that stores into the caller's value, token by token, with the literal span in hand.
+//! Buffering the token stream between the two passes is faithful *by construction* rather than a shortcut,
+//! because Go itself refuses to store anything unless the first pass is clean. What the tree contributes is
+//! the grammar, which RS-04b-2b lifted out of the tree decoder into `token`: one state machine, one
 //! `unquote_bytes`, one number grammar, and a `token::Sink` event stream each decoder interprets for its own
 //! target. [`Number`] carries the same literal bytes `literalStore` parses ints from and quotes into its
 //! error (decode.go:856-1034), which is the one thing a `float64` could not tell RS-04b-2b apart.

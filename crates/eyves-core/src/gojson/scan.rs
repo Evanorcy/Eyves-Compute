@@ -18,6 +18,11 @@
 //!   document order, which is what lets `eyves_auth::sts` merge two values for one key the way Go's
 //!   `object()` does;
 //! * `d.savedError` — the first type error, recorded while decoding continues.
+//!
+//! None of that belongs in the grammar, and the struct decoder in `crate::godecode` reads the same
+//! events and makes the opposite choices: a number too big for `int64` is an error there rather than a
+//! `nil`, `null` zeroes a pointer field but is *ignored* for a scalar, and a repeated key merges into the
+//! field the document names instead of overwriting an entry.
 
 use super::{Error, Number, Object, Value};
 use super::token::{walk, Lit, Sink};

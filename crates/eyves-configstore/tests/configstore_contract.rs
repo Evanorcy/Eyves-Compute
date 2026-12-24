@@ -241,7 +241,19 @@ fn want_bytes(
 /// `sslTree` in the Go harness, rebuilt here so both sides stat the same bytes.
 ///
 /// Idempotent by design: the Go oracle and this test run against the same absolute paths, in any order.
+///
+/// Built **once per process**. Three corpus tests call this from three threads and the fixture is a single
+/// shared absolute path, so a second builder truncates `secret.pem` and rewrites it while the first is
+/// already stat-ing it, and `loop-a.pem` exists as a *dangling* symlink for the window before `loop-b.pem`
+/// is created — `stat` there answers `no such file or directory` where the corpus recorded
+/// `too many levels of symbolic links`. `get_or_init` closes both windows: one thread builds, the others
+/// wait for it. This is not theoretical — an injection sweep's baseline went red on `ssl_stat.csv` that way.
 fn fixture_tree() {
+    static BUILT: std::sync::OnceLock<()> = std::sync::OnceLock::new();
+    BUILT.get_or_init(build_fixture_tree);
+}
+
+fn build_fixture_tree() {
     let dirs = [
         format!("{FIXTURE_DATA_DIR}/ssl"),
         "/tmp/eyves-rs-fixture-etc/letsencrypt/live/api.example.test".to_string(),

@@ -9,10 +9,11 @@
 //! Go splits the same way: `scanner.go` decides what is legal and where each token ends, and
 //! `decode.go` decides what to *store*. This module is `scanner.go` — [`walk`] is the whole state machine,
 //! and a [`Sink`] receives one call per completed token. It exists because RS-04b-2b added a second
-//! consumer: the tree decoder in [`super::scan`] cannot serve a struct decode (a `Value` describes the
-//! result, while Go stores before the value finishes — see the module documentation of [`super`]), so a
-//! struct decoder needs the same document walked a second way. Two state machines over one grammar would
-//! be RD-20's two answers to one question, so the grammar is extracted once and both paths drive it.
+//! consumer: the tree decoder in [`super::scan`] cannot serve a struct decode (a `Value` is built from
+//! nothing, while Go stores into whatever the caller's field already holds — see the module documentation
+//! of [`super`]), so a struct decoder needs the same document walked a second way. Two state machines over
+//! one grammar would be RD-20's two answers to one question, so the grammar is extracted once and both
+//! paths drive it.
 //!
 //! What stays here, and only here:
 //!
@@ -105,9 +106,10 @@ enum Open {
 ///
 /// The only errors are [`Error::Syntax`]; a token the grammar accepts is always delivered, even when the
 /// sink rejects it on type grounds (that is the sink's own [`super::Error::Type`], recorded
-/// there and not here). On error, whatever was already delivered stays delivered — Go's scanner panic
-/// unwinds out of `object()`/`array()` with the target already mutated, which is the whole reason
-/// RS-04b-2b's struct decoder drives this instead of building a tree.
+/// there and not here). Deliveries made before the error are not withdrawn: for `json.Unmarshal` that is
+/// invisible, because Go validates the whole document first (`checkValid`, decode.go:102-112) and stores
+/// nothing until it passes — this walk *is* that validation. The tree sink still keeps what it built, which
+/// is what [`super::unmarshal_map`] needs to hand back the partial decode behind a *type* error.
 pub(crate) fn walk<'a, S: Sink<'a>>(data: &'a [u8], sink: S) -> Result<(), Error> {
     let mut machine = Walk { data, pos: 0, stack: Vec::new(), sink };
     machine.run()
