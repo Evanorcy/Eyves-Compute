@@ -1335,10 +1335,16 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (73 corpus files, 29,578 lines, counted 2026-12-24).
+  eyves-impl/refbackend (74 corpus files, 29,598 lines, counted 2026-12-24).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
+
+  One bookkeeping correction, recorded rather than rewritten: the message of
+  commit 607a3b0 says adding `meta_entries.csv` took eyves-configstore's corpus
+  from 493 to 944 lines. The file it replaced counted 637, so the move was
+  637 -> 944. Nothing in the tree derives from that number; the commit stays as
+  pushed and the correction lives here.
 
   Pinned by real Go answers
     internal/config    store_db, store_index, store_cells, panel_access,
@@ -1352,7 +1358,7 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        change detector that decides whether a save rewrites a row -
                        taken over each struct as a whole and over each of its 943
                        fields separately
-                       (4,804 corpus lines in eyves-configstore, 456 in eyves-db,
+                       (4,824 corpus lines in eyves-configstore, 456 in eyves-db,
                        plus the document model's 380 write rows, 3,800 read rows
                        and 5,095 fingerprint rows in eyves-core)
                        The two read-side normalisers `metaEntries` runs before it
@@ -1391,6 +1397,35 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        text a fixture cannot reproduce byte for byte, so the layout
                        carries the evidence and the key itself is pinned by
                        `same:19`; the zone question that stays open is RT-48.
+                       The save that consumes that table is pinned as
+                       RS-05b-3-sd: `seedMetaFingerprints` (store_meta.go:339-365)
+                       and `diffMeta` (:369-396) over `meta_diff.csv` - 19 rows,
+                       four ops. Go was driven through a recording
+                       `database/sql` driver, so the cells are the statements
+                       upstream itself issued: one `sql` row holds both raw
+                       string literals byte for byte (the 103-byte upsert with
+                       its newline and three tabs of source indentation, the
+                       34-byte delete), eight `seed` rows record which stored
+                       keys are seeded and which become the `!` force-rewrite
+                       sentinel, eight `diff` rows record verdict + statement log
+                       + resulting fingerprints, and two `difterr` rows have the
+                       driver refuse the 1st and 6th statement. The load-bearing
+                       cell is the quiet save: against the fingerprints of its own
+                       last save Go issues **exactly one** statement, the
+                       `updated_at` upsert, and writes nothing else. A port that
+                       hashes something other than what Go hashes produces 124
+                       statements there, a panel that still saves successfully,
+                       still answers 200, and rewrites the whole table on every
+                       heartbeat - nothing but this count sees it. Of the ten
+                       anchored defects on this card eight turn that replay red;
+                       the two that do not are the RT-45 `%v` fingerprint arm and
+                       `MetaStmt::sql`'s constant selection, both unreachable from
+                       a 124-key fixture and pinned by unit tests instead. The
+                       `torture` row's database keys hold a real U+1F, a tab, a
+                       newline, a backslash and a non-ASCII byte, which is why
+                       these cells are length-prefixed rather than separator-joined
+                       (RT-51), and `updated_at` is dropped from every input map
+                       and marked `ts` in every output map (RT-48 again).
     internal/api       origins.go, session_cookie.go, rbac.go, the JWT/session
                        claims path of auth.go, ratelimit.go   (9,696 lines in
                        eyves-auth)
@@ -1592,6 +1627,49 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
            the raw cell, and unescape both only when element semantics are
            wanted. Same root as RT-32(5): a corpus must be read under its own
            encoding rules, never by eye.
+    RT-50  one Go function can hold two different
+           ordering natures, and only reading it twice finds out.
+           `diffMeta` (store_meta.go:369-396) has two loops: the first ranges
+           over `entries`, so its upsert order is declaration order and *is* an
+           upstream fact - a save that dies halfway leaves that prefix, which is
+           why `meta_entries` keeps Go's order instead of a sorted one. The
+           second ranges over `persistedRows.meta`, a Go map, so its delete order
+           is deliberately not a fact. This was proven, not assumed: two
+           regenerations of `meta_diff.csv` were byte-identical except for a
+           permutation of the same four delete keys in the `torture` row. The
+           fixture therefore sorts delete keys (Go's `sort.Strings` and Rust's
+           byte-order `Ord` agree) and the port sorts them too, and neither side
+           may read that as a requirement - `store_diff`'s module note says so in
+           as many words. The failure mode of getting this backwards is silent in
+           both directions: a port that *invents* an ordering requirement will
+           fail a future regeneration for a reason nobody can justify, and a port
+           that throws the real one away - sorting the upserts, say - passes every
+           functional test while changing which rows a crash leaves behind. The
+           general rule from RS-05b-3-sd: when a corpus cell encodes a sequence,
+           generate it twice before you call that sequence pinned. A cell that
+           moves between runs is either an upstream fact you have not
+           identified or nondeterminism you have not removed, and the only way to
+           tell them apart is the second run.
+    RT-51  the corpus conventions are per-domain, not global, and this
+           card had to break one. `joinUnit` (a raw U+1F separator) is what every
+           earlier `internal/config` corpus uses, and it cannot represent an
+           element that contains U+1F - which is exactly what the `torture` row
+           holds, because `app_meta` keys are operator-visible text and the point
+           of that row is a database containing a key no test would invent. So
+           `meta_diff.csv` encodes its maps, logs and even its three-field output
+           cell as length-prefixed byte runs (`<count>:` then
+           `<len>:<bytes>` per item, no separators). Two consequences the replay
+           mirrors rather than fixes: a count column is needed because the encoding
+           has no end marker, and the decoder panics on trailing bytes rather than
+           ignoring them, so a mis-count cannot slide silently into the next item.
+           This is RT-49's lesson applied in the other direction - the question is
+           never "which convention is right" but "who escaped and joined *this*
+           column", and a new corpus is allowed to answer differently when the
+           domain's data demands it. Do not generalise it into a house style:
+           `meta_entries.csv` keeps `joinUnit`, and the two files are read by
+           different helpers on purpose. Same root as RT-47 (empty element vs
+           empty list), which this encoding also dissolves: `{}` and `{"": ""}`
+           cannot collapse because each item carries its own length.
     RS-16  that domain needs operator authorisation before it can be ported.
 
   What an operator should conclude: a green workspace here means "the pinned

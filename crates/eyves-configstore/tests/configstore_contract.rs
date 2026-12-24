@@ -4,7 +4,8 @@
 // refbackend/internal/rs04oracle (RS-04a, exported entry points) and
 // refbackend/internal/config/rustoracle_store_test.go + rustoracle_meta_test.go (RS-04b-1, RS-05a,
 // unexported ones reached from inside the package) + rustoracle_token_test.go (RS-05b-1) +
-// rustoracle_secrets_test.go (RS-05b-2) + rustoracle_keys_test.go (RS-05b-3).
+// rustoracle_secrets_test.go (RS-05b-2) + rustoracle_keys_test.go (RS-05b-3) +
+// rustoracle_metadiff_test.go (RS-05b-3-sd).
 //
 // Provenance: fixtures recorded from EyvesCloud v3.6.37 (Apache-2.0) running Go 1.26.11. See NOTICE.
 
@@ -30,6 +31,7 @@
 //! | `normalize.csv` | 164 | `NormalizeLanguage` / `NormalizeUpdateSource` / `DefaultUpdateSourceComponents` / `isRetiredDefaultUpdateSource` (config.go:2398-2443, :3714) |
 //! | `secret_registry.csv` | 60 | `secretFieldRegistry` / `SecretFieldPaths` / `AtRestJSONSecretFields` / `AtRestSecretMetaKeys` / `duplicateJSONFieldPairs` (secret_registry.go) |
 //! | `meta_entries.csv` | 631 | `metaEntries` (store_meta.go:150-332), all 124 keys, plus the `2006-01-02 15:04:05` layout |
+//! | `meta_diff.csv` | 19 | `seedMetaFingerprints` + `diffMeta` (store_meta.go:339-396) against a recording `database/sql` driver |
 //!
 //! Every row is compared cell by cell, and the row counts are asserted, so a corpus that silently
 //! shrinks (or an entry point that stops being reached) fails here rather than lowering the pass rate.
@@ -43,7 +45,7 @@ use eyves_configstore::panel_access::{self, ForwardedClientHeaders};
 use eyves_configstore::ssl_paths::{self as ssl, SslPathEnv};
 use eyves_configstore::{
     meta_entries, node_token, normalize, secret_registry, secrets_at_rest, store_batch, store_cells,
-    store_meta,
+    store_diff, store_meta,
 };
 use eyves_core::{cfg_model::PanelAccessPolicy, gofilepath, gohex, gojson, gostr};
 use eyves_core::gostrings::trim_space;
@@ -1872,4 +1874,363 @@ fn meta_entries_rows_match_go() {
         "meta_entries.csv op distribution changed shape"
     );
     assert_eq!(rows.len(), 631, "the recorded corpus moved; regenerate rather than adjust this count");
+}
+
+// ---------------------------------------------------------------------------
+// RS-05b-3-sd: store_meta.go:339-396 (the incremental save)
+// ---------------------------------------------------------------------------
+
+/// `metaEncItem`: a decimal **byte** length, a colon, and the item — with no terminator and no separator.
+fn md_enc_item(out: &mut Vec<u8>, s: &[u8]) {
+    out.extend_from_slice(s.len().to_string().as_bytes());
+    out.push(b':');
+    out.extend_from_slice(s);
+}
+
+/// `metaEncList`: `<count>:` then one [`md_enc_item`] per element.
+fn md_enc_list(items: &[&[u8]]) -> Vec<u8> {
+    let mut out = items.len().to_string().into_bytes();
+    out.push(b':');
+    for item in items {
+        md_enc_item(&mut out, item);
+    }
+    out
+}
+
+/// `metaEncMap`, whose keys Go sorts with `sort.Strings` because a Go map has no order. A `BTreeMap<String>`
+/// is already in that order — Rust compares `String` by bytes and Go compares UTF-8 strings by bytes, so
+/// "sorted by bytes" is the same relation on both sides.
+fn md_enc_map(map: &BTreeMap<String, String>) -> Vec<u8> {
+    md_enc_list(&map.iter().flat_map(|(k, v)| [k.as_bytes(), v.as_bytes()]).collect::<Vec<_>>())
+}
+
+/// `metaSplitItem`, returning the item and the unread tail. Panics on the same three corruptions Go panics
+/// on: a missing prefix, a non-numeric one, and a length that runs past the cell.
+fn md_split_item(s: &[u8]) -> (&[u8], &[u8]) {
+    let lossy = || String::from_utf8_lossy(s).into_owned();
+    let i = match s.iter().position(|&b| b == b':') {
+        None | Some(0) => panic!("meta_diff.csv: item length prefix is missing or empty: {:?}", lossy()),
+        Some(i) => i,
+    };
+    let n = std::str::from_utf8(&s[..i])
+        .ok()
+        .and_then(|t| t.parse::<usize>().ok())
+        .unwrap_or_else(|| panic!("meta_diff.csv: item length prefix is not a number: {:?}", lossy()));
+    if s.len() - i - 1 < n {
+        panic!("meta_diff.csv: truncated item: {:?}", lossy());
+    }
+    (&s[i + 1..i + 1 + n], &s[i + 1 + n..])
+}
+
+/// `metaSplitList`: the count is a bare decimal up to the first colon, *not* a length-prefixed item.
+fn md_split_list(s: &[u8]) -> Vec<&[u8]> {
+    let lossy = || String::from_utf8_lossy(s).into_owned();
+    let i = match s.iter().position(|&b| b == b':') {
+        None | Some(0) => panic!("meta_diff.csv: list count is missing or empty: {:?}", lossy()),
+        Some(i) => i,
+    };
+    let n = std::str::from_utf8(&s[..i])
+        .ok()
+        .and_then(|t| t.parse::<usize>().ok())
+        .unwrap_or_else(|| panic!("meta_diff.csv: list count is not a number: {:?}", lossy()));
+    let mut rest = &s[i + 1..];
+    let mut out = Vec::with_capacity(n);
+    for _ in 0..n {
+        let (item, tail) = md_split_item(rest);
+        out.push(item);
+        rest = tail;
+    }
+    if !rest.is_empty() {
+        panic!(
+            "meta_diff.csv: {} trailing bytes after {} items: {:?}",
+            rest.len(),
+            n,
+            String::from_utf8_lossy(rest)
+        );
+    }
+    out
+}
+
+/// `metaDecMap`: a flat list read as key, value, key, value…
+fn md_dec_map(s: &[u8]) -> BTreeMap<String, String> {
+    let items = md_split_list(s);
+    if items.len() % 2 != 0 {
+        panic!("meta_diff.csv: map list has {} items, want an even count", items.len());
+    }
+    (0..items.len() / 2)
+        .map(|k| {
+            (
+                utf8(items[2 * k].to_vec(), "map key"),
+                utf8(items[2 * k + 1].to_vec(), "map value"),
+            )
+        })
+        .collect()
+}
+
+/// One recorded statement, as `metaLogCells` wrote it: `u<len>:<key><len>:<value length>` or `d<len>:<key>`.
+#[derive(Debug)]
+enum MdStmt {
+    Upsert { key: String, value_len: usize },
+    Delete { key: String },
+}
+
+impl MdStmt {
+    fn key(&self) -> &str {
+        match self {
+            MdStmt::Upsert { key, .. } | MdStmt::Delete { key } => key,
+        }
+    }
+
+    /// The recorded value length. A delete has none, and a delete reaching this is already the failure —
+    /// said plainly rather than compared against a zero the fixture never wrote.
+    fn value_len(&self) -> usize {
+        match self {
+            MdStmt::Upsert { value_len, .. } => *value_len,
+            MdStmt::Delete { key } => panic!("meta_diff.csv: {key:?} was deleted, so it has no stored value"),
+        }
+    }
+}
+
+/// `metaLogCells`' inverse. The count cell is kept rather than dropped so the row can be checked against the
+/// statements actually listed — Go writes `n=` from `len(ups)+len(dels)`, so a disagreement means the port
+/// logged a statement it did not count.
+fn md_parse_log(cell: &[u8]) -> (usize, Vec<MdStmt>) {
+    let text = |b: &[u8]| utf8(b.to_vec(), "log field");
+    let items = md_split_list(cell);
+    let count = items
+        .first()
+        .copied()
+        .and_then(|b| std::str::from_utf8(b).ok())
+        .and_then(|t| t.strip_prefix("n="))
+        .and_then(|t| t.parse::<usize>().ok())
+        .unwrap_or_else(|| {
+            panic!("meta_diff.csv: log does not open with n=<count>, it opens with {:?}", items.first().copied().map(text))
+        });
+    let stmts = items[1..]
+        .iter()
+        .map(|item| {
+            let tag = match item.first() {
+                Some(b'u') | Some(b'd') => item[0],
+                other => panic!("meta_diff.csv: statement item is not a u/d record: {:?} in {:?}", other, text(item)),
+            };
+            let (key, rest) = md_split_item(&item[1..]);
+            let key = text(key);
+            if tag != b'u' {
+                assert!(rest.is_empty(), "meta_diff.csv: trailing bytes after delete {key:?}");
+                return MdStmt::Delete { key };
+            }
+            let (raw, rest) = md_split_item(rest);
+            // The value is recorded by length only — for the sealed keys its bytes are a fresh AES-GCM
+            // nonce, which is `meta_entries.csv`'s business. Parsing the number is what proves the cell is
+            // well-formed rather than a key that lost its second item.
+            let value_len = std::str::from_utf8(raw)
+                .ok()
+                .and_then(|t| t.parse::<usize>().ok())
+                .unwrap_or_else(|| panic!("meta_diff.csv: upsert {key:?} has a non-numeric value length {:?}", text(raw)));
+            assert!(rest.is_empty(), "meta_diff.csv: trailing bytes after upsert {key:?}");
+            MdStmt::Upsert { key, value_len }
+        })
+        .collect();
+    (count, stmts)
+}
+
+/// `metaDiffCells`' driver half: run the port's `diffMeta` with a recording, possibly refusing, executor.
+///
+/// `fail_at` is the 0-based statement index the recorder turns down, `None` for a save nobody interrupts —
+/// Go passes `-1` there. The refusal is recorded *before* it is answered, exactly as `metaExec` appends to
+/// `metaLog` and then compares `len(metaLog)-1` against the index, so a failed statement appears in the log.
+fn md_run_diff(
+    entries: &[store_meta::MetaEntry],
+    persisted: &BTreeMap<String, String>,
+    fail_at: Option<usize>,
+) -> (String, Vec<store_diff::MetaStmt>, BTreeMap<String, String>) {
+    let mut log = Vec::new();
+    let mut next = BTreeMap::new();
+    let mut n = 0usize;
+    let outcome = store_diff::diff_meta(entries, persisted, &mut next, &mut |stmt| {
+        let at = n;
+        n += 1;
+        log.push(stmt.clone());
+        if fail_at == Some(at) {
+            return Err(format!("recorder refuses statement {}", at + 1));
+        }
+        Ok(())
+    });
+    (
+        match outcome {
+            Ok(()) => "ok".to_string(),
+            Err(e) => format!("err:{e}"),
+        },
+        log,
+        next,
+    )
+}
+
+/// `metaLogCells`: the recorded statements as one cell.
+///
+/// The two phases are kept apart on purpose. Upserts stay in issue order because Go's first loop ranges over
+/// `entries`, so that order is an upstream fact; deletes are sorted because Go's second loop ranges over a
+/// map, so theirs is not — the corpus sorted for the same reason and the port must not read it as a
+/// requirement. Grouping still pins the one ordering that *is* real: every upsert precedes every delete.
+fn md_log_cell(log: &[store_diff::MetaStmt]) -> Vec<u8> {
+    let mut ups: Vec<Vec<u8>> = Vec::new();
+    let mut dels: Vec<&str> = Vec::new();
+    for stmt in log {
+        let mut item = Vec::new();
+        match stmt {
+            store_diff::MetaStmt::Upsert { key, value } => {
+                item.push(b'u');
+                md_enc_item(&mut item, key.as_bytes());
+                md_enc_item(&mut item, value.len().to_string().as_bytes());
+                ups.push(item);
+            }
+            store_diff::MetaStmt::Delete { key } => dels.push(key),
+        }
+    }
+    dels.sort();
+    let mut items: Vec<Vec<u8>> = vec![format!("n={}", log.len()).into_bytes()];
+    items.extend(ups);
+    for key in dels {
+        let mut item = vec![b'd'];
+        md_enc_item(&mut item, key.as_bytes());
+        items.push(item);
+    }
+    md_enc_list(&items.iter().map(Vec::as_slice).collect::<Vec<_>>())
+}
+
+/// RS-05b-3-sd: what a save actually sends, 19 rows of real Go's own statements against
+/// [`store_diff::seed_meta_fingerprints`] and [`store_diff::diff_meta`].
+///
+/// The cells are the point, but the shape checks underneath them are what make the row set worth its weight:
+/// a port that hashes the wrong thing produces a *longer* log rather than a wrong byte anywhere, and a port
+/// that forgets the force-rewrite sentinel produces a shorter one. So each `diff` row is also read back and
+/// asked: does the count cell match the statements listed, does any upsert follow a delete, does `next`
+/// carry a fingerprint per entry, and — on the abort path — is the refused statement's key still recorded,
+/// which is the difference between a row that gets rewritten on the next save and one that is lost.
+#[test]
+fn meta_diff_rows_match_go() {
+    let rows = records("meta_diff.csv");
+    let cfg = std::sync::Arc::new(cfg_fixture::full_eyvescloud_config());
+    // The same throwaway key as `meta_entries_rows_match_go`: nothing here compares blob bytes, only their
+    // lengths and the fingerprint decisions made over the plaintext.
+    let provider = {
+        let key = vec![0x5Au8; 32];
+        move || Ok(node_token::NodeTokenKeys { primary: key.clone(), previous: Vec::new() })
+    };
+    let entries = meta_entries::meta_entries(&cfg, "2026-12-24 00:00:00", provider);
+    assert_eq!(entries.len(), 124, "the table moved; every diff row was recorded against 124 entries");
+
+    let mut failures = Vec::new();
+    let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+    let mut quiet_saves = 0usize;
+    for (i, row) in rows.iter().enumerate() {
+        let input = format!("op={} a={}", row[0], row[1]);
+        let raw = unescape_cell(&row[1]);
+        let got: Vec<u8> = match row[0].as_str() {
+            // The two raw string literals. Nothing about the port is involved except the constants, which is
+            // the point: `storeRun` compares them against Go's own text.
+            "sql" => {
+                assert!(raw.is_empty(), "row {i}: the sql row takes no input");
+                md_enc_list(&[store_diff::META_UPSERT_SQL.as_bytes(), store_diff::META_DELETE_SQL.as_bytes()])
+            }
+            "seed" => {
+                let db = md_dec_map(&raw);
+                // Double-entry (RT-28): the decoded map re-encodes to the same bytes, so a codec that dropped
+                // or duplicated an item cannot corrupt the input and the output in step.
+                want(&mut failures, i, "a", esc(&utf8(md_enc_map(&db), "re-encoded input")), row[1].clone(), &input);
+                let mut out = store_diff::seed_meta_fingerprints(&entries, &db);
+                if let Some(held) = out.get_mut(META_TS_KEY) {
+                    // The oracle panics here rather than recording a state it cannot explain: `updated_at`
+                    // has no `storedSane`, so the sentinel can only reach it through a bug.
+                    assert_ne!(held.as_str(), store_meta::META_FORCE_REWRITE, "row {i}: {META_TS_KEY} has no storedSane, it can never be force-rewritten");
+                    *held = "ts".to_string();
+                }
+                md_enc_map(&out)
+            }
+            "diff" | "difterr" => {
+                let (persisted, fail_at) = if row[0] == "diff" {
+                    let persisted = md_dec_map(&raw);
+                    want(&mut failures, i, "a", esc(&utf8(md_enc_map(&persisted), "re-encoded input")), row[1].clone(), &input);
+                    (persisted, None)
+                } else {
+                    // `metaSplitList` on the cell, not `metaDecMap`: this input is a *pair* of map and index.
+                    let parts = md_split_list(&raw);
+                    assert_eq!(parts.len(), 2, "row {i}: difterr wants <map><index>, got {} items", parts.len());
+                    let n = std::str::from_utf8(parts[1])
+                        .ok()
+                        .and_then(|t| t.parse::<usize>().ok())
+                        .unwrap_or_else(|| panic!("row {i}: bad fail index {:?}", String::from_utf8_lossy(parts[1])));
+                    (md_dec_map(parts[0]), Some(n))
+                };
+                let (verdict, log, mut next) = md_run_diff(&entries, &persisted, fail_at);
+                let verdict = match &verdict {
+                    v if v == "ok" => "ok".to_string(),
+                    // The only error this fixture arranges is the recorder's. Anything else — a `build()`
+                    // that refuses — is reported in the cell and compared, not swallowed.
+                    e => {
+                        assert!(e[4..].contains("recorder refuses statement"), "row {i}: diff_meta failed for a reason the recorder did not arrange: {e}");
+                        "err".to_string()
+                    }
+                };
+                let log_cell = md_log_cell(&log);
+                let (count, stmts) = md_parse_log(&log_cell);
+                assert_eq!(count, stmts.len(), "row {i}: the log counts {count} statements but lists {}", stmts.len());
+                let first_delete = stmts.iter().position(|s| matches!(s, MdStmt::Delete { .. }));
+                if let Some(at) = first_delete {
+                    assert!(
+                        stmts[at..].iter().all(|s| matches!(s, MdStmt::Delete { .. })),
+                        "row {i}: an upsert followed a delete, so the two loops are interleaved"
+                    );
+                }
+                if verdict == "ok" {
+                    assert_eq!(next.len(), entries.len(), "row {i}: a completed save must record a fingerprint per entry");
+                    assert!(next.contains_key(META_TS_KEY), "row {i}: the clock key must be part of the next fingerprint table");
+                    if count == 1 {
+                        quiet_saves += 1;
+                        // This card's reason to exist, stated as a fact about the port rather than as a cell:
+                        // the only single-statement save here changes nothing, and the one thing it changes is
+                        // the clock — a 19-character `2006-01-02 15:04:05`, the layout `meta_entries.csv` pins.
+                        assert_eq!(stmts[0].key(), META_TS_KEY, "row {i}: the only single-statement save in the corpus must be the quiet one");
+                        assert_eq!(stmts[0].value_len(), 19, "row {i}: the timestamp this save wrote is not a second-resolution one");
+                    }
+                } else {
+                    // Go writes `next.meta[e.key] = fp` before `build` runs, so the key whose statement was
+                    // refused is already carried. A port that recorded only what it wrote leaves the row
+                    // looking up to date while the database still holds the old text.
+                    match stmts.last() {
+                        Some(last) => assert!(next.contains_key(last.key()), "row {i}: the refused statement's key is missing from next"),
+                        None => panic!("row {i}: an error verdict with no recorded statement"),
+                    }
+                }
+                // The sentinel is what `seed` writes for a row to rewrite; `diff` never carries one forward.
+                assert!(
+                    !next.values().any(|v| v == store_meta::META_FORCE_REWRITE),
+                    "row {i}: next holds a force-rewrite marker, so a fingerprint was copied from persisted"
+                );
+                if let Some(held) = next.get_mut(META_TS_KEY) {
+                    *held = "ts".to_string();
+                }
+                let next_cell = md_enc_map(&next);
+                md_enc_list(&[verdict.as_bytes(), log_cell.as_slice(), next_cell.as_slice()])
+            }
+            other => panic!("row {i}: unknown op {other:?}"),
+        };
+        want(&mut failures, i, "out", esc(&utf8(got, "port answer")), row[2].clone(), &input);
+        *seen.entry(row[0].clone()).or_default() += 1;
+    }
+    report("meta_diff.csv", &failures);
+    assert_eq!(
+        seen,
+        BTreeMap::from([
+            ("sql".to_string(), 1),
+            ("seed".to_string(), 8),
+            ("diff".to_string(), 8),
+            ("difterr".to_string(), 2),
+        ]),
+        "meta_diff.csv op distribution changed shape"
+    );
+    // Exactly one of the eight saved states is quiet. Zero means the port churns every row (the cost this
+    // design exists to remove); more than one means a fixture key went stale.
+    assert_eq!(quiet_saves, 1, "one of the eight diff rows is a save that changed nothing");
+    assert_eq!(rows.len(), 19, "the recorded corpus moved; regenerate rather than adjust this count");
 }
