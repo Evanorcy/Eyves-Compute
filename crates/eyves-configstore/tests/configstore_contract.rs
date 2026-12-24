@@ -38,7 +38,7 @@
 use csv::ReaderBuilder;
 use eyves_configstore::panel_access::{self, ForwardedClientHeaders};
 use eyves_configstore::ssl_paths::{self as ssl, SslPathEnv};
-use eyves_configstore::{node_token, secrets_at_rest, store_batch, store_cells, store_meta};
+use eyves_configstore::{node_token, normalize, secrets_at_rest, store_batch, store_cells, store_meta};
 use eyves_core::{cfg_model::PanelAccessPolicy, gofilepath, gohex, gojson, gostr};
 use eyves_core::gostrings::trim_space;
 use std::collections::BTreeMap;
@@ -1554,4 +1554,77 @@ fn key_constructors_rows_match_go() {
 /// `strconv.FormatBool`, for the arm whose Go cell is a bool rather than the harness's `1`/`0` flag.
 fn u8_string(on: bool) -> Vec<u8> {
     if on { b"true".to_vec() } else { b"false".to_vec() }
+}
+// ---------------------------------------------------------------------------
+// RS-05b-3-n: config.go's language / update-source normalisers (the metaEntries prerequisite)
+// ---------------------------------------------------------------------------
+
+/// The four functions `metaEntries` runs before a value reaches `fingerprint`: `NormalizeLanguage`,
+/// `DefaultUpdateSourceComponents`, `isRetiredDefaultUpdateSource`, `NormalizeUpdateSource`.
+///
+/// `version.Repo` is a Go package-level `var` that the oracle pins per row; the port has no process state,
+/// so the same text arrives as [`UpdateSourceDefaults::repo`] — the one deliberate shape difference in this
+/// replay, and the reason the `components` op takes an argument the Go one does not.
+///
+/// The corpus deliberately keeps `to_lower` inside its supported subset: no `version.Repo` row carries a
+/// *cased* non-ASCII letter, because materialising Go's `unicode.ToLower` on one needs `CaseRanges`, which
+/// RD-25④ forbids widening for. `İ:` and `ı:` are the two non-ASCII build constants that stay exact.
+#[test]
+fn normalize_rows_match_go() {
+    let rows = records("normalize.csv");
+    let mut failures = Vec::new();
+    let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+    for (i, row) in rows.iter().enumerate() {
+        let input = format!(
+            "op={} a={} b={} c={} d={} e={} f={}",
+            row[0], row[1], row[2], row[3], row[4], row[5], row[6]
+        );
+        let got = match row[0].as_str() {
+            "language" => esc(&normalize::normalize_language(&unescape_cell(&row[1]))),
+            "components" => {
+                let repo = cell(row, 1);
+                let (platform, owner, name) = normalize::default_update_source_components(
+                    &normalize::UpdateSourceDefaults { repo: &repo },
+                );
+                esc(&[platform, owner, name].join("\u{1f}"))
+            }
+            "retired" => num(normalize::is_retired_default_update_source(
+                &cell(row, 1),
+                &cell(row, 2),
+                &cell(row, 3),
+            )),
+            "usource" => {
+                let repo = cell(row, 1);
+                let source = eyves_core::cfg_model::UpdateSource {
+                    platform: cell(row, 2),
+                    owner: cell(row, 3),
+                    repo: cell(row, 4),
+                    branch: cell(row, 5),
+                    token: String::new(),
+                    asset_prefix: cell(row, 6),
+                };
+                let u = normalize::normalize_update_source(
+                    &source,
+                    &normalize::UpdateSourceDefaults { repo: &repo },
+                );
+                // Declaration order, with the token the caller never supplied — Go marshals the same six.
+                esc(&[u.platform, u.owner, u.repo, u.branch, u.token, u.asset_prefix].join("\u{1f}"))
+            }
+            other => panic!("row {i}: unknown op {other:?}"),
+        };
+        want(&mut failures, i, "out", got, row[7].clone(), &input);
+        *seen.entry(row[0].clone()).or_default() += 1;
+    }
+    report("normalize.csv", &failures);
+    assert_eq!(
+        seen,
+        BTreeMap::from([
+            ("language".to_string(), 31),
+            ("components".to_string(), 16),
+            ("retired".to_string(), 9),
+            ("usource".to_string(), 108),
+        ]),
+        "normalize.csv op distribution changed shape"
+    );
+    assert_eq!(rows.len(), 164, "the recorded corpus moved; regenerate rather than adjust this count");
 }

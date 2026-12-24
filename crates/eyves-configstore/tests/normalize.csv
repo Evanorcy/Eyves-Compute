@@ -1,0 +1,165 @@
+op,a,b,c,d,e,f,out
+language,,,,,,,zh
+language," ",,,,,,zh
+language,\t\n\x0B\x0C\r ,,,,,,zh
+language," ",,,,,,zh
+language,en,,,,,,en
+language,EN,,,,,,en
+language,En,,,,,,en
+language,eN,,,,,,en
+language,en-us,,,,,,en
+language,EN-US,,,,,,en
+language,En-US,,,,,,en
+language,en_us,,,,,,en
+language,EN_US,,,,,,en
+language,english,,,,,,en
+language,English,,,,,,en
+language,ENGLISH,,,,,,en
+language,zh,,,,,,zh
+language,ZH,,,,,,zh
+language,ja,,,,,,zh
+language,enx,,,,,,zh
+language,en ,,,,,,en
+language," en",,,,,,en
+language,"　en　",,,,,,en
+language,en​,,,,,,zh
+language,​en,,,,,,zh
+language,ＥＮ,,,,,,zh
+language,İ,,,,,,zh
+language,Ｅnglish,,,,,,zh
+language,enß,,,,,,zh
+language,\xFF,,,,,,zh
+language,e\xFFn,,,,,,zh
+components,codeberg:fenhaolost/eyves-vm-panel,,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel
+components,github:eyves86/eyves-vm-panel,,,,,,github\x1Feyves86\x1Feyves-vm-panel
+components,gitee:x/y,,,,,,gitee\x1Fx\x1Fy
+components,,,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel
+components,"   ",,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel
+components,:,,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel
+components,:owner/repo,,,,,,codeberg\x1F:owner\x1Frepo
+components,https://github.com/a/b,,,,,,codeberg\x1Fhttps:\x1F/github.com/a/b
+components,http:x,,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel
+components,gitlab:o,,,,,,gitlab\x1Ffenhaolost\x1Feyves-vm-panel
+components,no-slash,,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel
+components," GITLAB : Owner / Sub / Repo ",,,,,,gitlab\x1FOwner\x1FSub / Repo
+components,codeberg:/,,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel
+components,K:owner/repo,,,,,,k\x1Fowner\x1Frepo
+components,İ:owner/repo,,,,,,i\x1Fowner\x1Frepo
+components,ı:owner/repo,,,,,,ı\x1Fowner\x1Frepo
+retired,github,eyves86,eyves-vm-panel,,,,1
+retired,GitHub,eyves86,eyves-vm-panel,,,,0
+retired,github,eyves86,eyves-vm-panel ,,,,0
+retired," github",eyves86,eyves-vm-panel,,,,0
+retired,github," eyves86",eyves-vm-panel,,,,0
+retired,github,eyves86,other,,,,0
+retired,github,someone,eyves-vm-panel,,,,0
+retired,codeberg,fenhaolost,eyves-vm-panel,,,,0
+retired,,,,,,,0
+usource,codeberg:fenhaolost/eyves-vm-panel,,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,,someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel," ",,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel," ",someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,github,,,,,github\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,github,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,GitHub,,,,,github\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,GitHub,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,GITHub,,,,,github\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,GITHub,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,codeberg,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,codeberg,someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,gitee,,,,,gitee\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,gitee,someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,,,,,gitlab\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,someone,else,dev,pkg,gitlab\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,GİTHUB,,,,,github\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,GİTHUB,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,codeberｇ,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,codeberｇ,someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,gittea,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,gittea,someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,Ｇitｈub,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,Ｇitｈub,someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel," github ",,,,,github\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel," github ",someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,https://github.com,,,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,https://github.com,someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel," ",,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel," ",someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,github,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,github,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,GitHub,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,GitHub,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,GITHub,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,GITHub,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,codeberg,,,,,codeberg\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,codeberg,someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,gitee,,,,,gitee\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,gitee,someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,gitlab,,,,,gitlab\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,gitlab,someone,else,dev,pkg,gitlab\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,GİTHUB,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,GİTHUB,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,codeberｇ,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,codeberｇ,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,gittea,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,gittea,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,Ｇitｈub,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,Ｇitｈub,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel," github ",,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel," github ",someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,github:eyves86/eyves-vm-panel,https://github.com,,,,,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,github:eyves86/eyves-vm-panel,https://github.com,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,,,,,,gitee\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,,someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y," ",,,,,gitee\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y," ",someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,github,,,,,github\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,github,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,GitHub,,,,,github\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,GitHub,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,GITHub,,,,,github\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,GITHub,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,codeberg,,,,,codeberg\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,codeberg,someone,else,dev,pkg,codeberg\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,gitee,,,,,gitee\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,gitee,someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,gitlab,,,,,gitlab\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,gitlab,someone,else,dev,pkg,gitlab\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,GİTHUB,,,,,github\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,GİTHUB,someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,codeberｇ,,,,,gitee\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,codeberｇ,someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,gittea,,,,,gitee\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,gittea,someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,Ｇitｈub,,,,,gitee\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,Ｇitｈub,someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y," github ",,,,,github\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y," github ",someone,else,dev,pkg,github\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,gitee:x/y,https://github.com,,,,,gitee\x1Fx\x1Fy\x1Fmain\x1F\x1Feyvescloud
+usource,gitee:x/y,https://github.com,someone,else,dev,pkg,gitee\x1Fsomeone\x1Felse\x1Fdev\x1F\x1Fpkg
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,,z,b,p,gitlab\x1Ffenhaolost\x1Fz\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab," ",z,b,p,gitlab\x1Ffenhaolost\x1Fz\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,\t,z,b,p,gitlab\x1Ffenhaolost\x1Fz\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,someone,z,b,p,gitlab\x1Fsomeone\x1Fz\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab," x ",z,b,p,gitlab\x1F x \x1Fz\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,eyves86,z,b,p,gitlab\x1Feyves86\x1Fz\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,,b,p,gitlab\x1Fo\x1Feyves-vm-panel\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o," ",b,p,gitlab\x1Fo\x1Feyves-vm-panel\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,eyves-vm-panel,b,p,gitlab\x1Fo\x1Feyves-vm-panel\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o," other ",b,p,gitlab\x1Fo\x1F other \x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,a/b,b,p,gitlab\x1Fo\x1Fa/b\x1Fb\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r,,p,gitlab\x1Fo\x1Fr\x1Fmain\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r," ",p,gitlab\x1Fo\x1Fr\x1Fmain\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r," ",p,gitlab\x1Fo\x1Fr\x1Fmain\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r,main,p,gitlab\x1Fo\x1Fr\x1Fmain\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r,dev,p,gitlab\x1Fo\x1Fr\x1Fdev\x1F\x1Fp
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r,b,,gitlab\x1Fo\x1Fr\x1Fb\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r,b," ",gitlab\x1Fo\x1Fr\x1Fb\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r,b,eyvescloud,gitlab\x1Fo\x1Fr\x1Fb\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r,b," pkg ",gitlab\x1Fo\x1Fr\x1Fb\x1F\x1F pkg 
+usource,codeberg:fenhaolost/eyves-vm-panel,gitlab,o,r,b,"　",gitlab\x1Fo\x1Fr\x1Fb\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,github,eyves86,eyves-vm-panel,,,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud
+usource,codeberg:fenhaolost/eyves-vm-panel,GitHub,eyves86,eyves-vm-panel,x,y,codeberg\x1Ffenhaolost\x1Feyves-vm-panel\x1Fx\x1F\x1Fy
+usource,github:eyves86/eyves-vm-panel,github,eyves86,eyves-vm-panel,main,eyvescloud,github\x1Feyves86\x1Feyves-vm-panel\x1Fmain\x1F\x1Feyvescloud

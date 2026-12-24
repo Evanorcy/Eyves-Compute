@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from the Go 1.26.11 standard library: strings (TrimSpace, EqualFold, ToUpper), unicode
+// Ported from the Go 1.26.11 standard library: strings (TrimSpace, EqualFold, ToUpper, ToLower), unicode
 // (IsSpace, ToUpper, SimpleFold) and utf8 (DecodeRune, DecodeLastRune, RuneStart). The differential
 // fixture is crates/eyves-core/tests/gostrings.csv (711 rows), generated and replayed by
 // refbackend/internal/rs05oracle. See NOTICE.
 
 //! The `strings`/`unicode` slice the config store is written on, with Go's Unicode tables attached.
 //!
-//! This module exists because `internal/config` reaches for three Go string primitives and each one is
+//! This module exists because `internal/config` reaches for four Go string primitives and each one is
 //! a *security or correctness* decision rather than cosmetics:
 //!
 //! - **`strings.TrimSpace`** decides whether a stored value counts as blank. Go's set is the
@@ -15,14 +15,17 @@
 //!   ASCII-only trim would let a secret padded with a no-break space pass a "no secret set" check.
 //! - **`strings.EqualFold`** decides whether a meta value reads as `true`.
 //! - **`unicode.ToUpper`** decides whether a firewall default action reads as `ACCEPT`.
+//! - **`unicode.ToLower`** decides which of the four update platforms and the two UI languages a stored
+//!   value is read as ([`to_lower_is`]).
 //!
-//! The two fold/mapping functions are deliberately narrower than the Go originals, and the narrowness
+//! The three fold/mapping functions are deliberately narrower than the Go originals, and the narrowness
 //! is provable rather than convenient: an exhaustive sweep of U+0080..U+10FFFF against Go's own
-//! `unicode.SimpleFold` and `unicode.ToUpper` yields exactly **two** non-ASCII runes whose orbit or
-//! uppercase reaches into ASCII — U+017F (ſ, orbit of `s`/`S`) and U+212A (K, orbit of `k`/`K`) for
-//! folding, plus U+0131 (ı, uppercase `I`) for mapping. That is the whole table, so a comparison whose
-//! target is ASCII can be answered exactly with it. Anything wider belongs in a Unicode table crate,
-//! not in a hand port.
+//! `unicode.SimpleFold`, `unicode.ToUpper` and `unicode.ToLower` yields exactly **two** non-ASCII runes
+//! whose orbit or uppercase reaches into ASCII — U+017F (ſ, orbit of `s`/`S`) and U+212A (K, orbit of
+//! `k`/`K`) for folding, plus U+0131 (ı, uppercase `I`) for mapping — and exactly **two** whose lowercase
+//! does: U+0130 (İ → `i`) and U+212A (K → `k`). That is the whole table, so a comparison whose target is
+//! ASCII can be answered exactly with it. Anything wider belongs in a Unicode table crate, not in a hand
+//! port.
 
 /// `unicode.RuneError` / U+FFFD, the value Go substitutes for any invalid encoding.
 pub const REPLACEMENT: u32 = 0xFFFD;
@@ -297,6 +300,79 @@ fn to_upper_ascii(r: u32) -> u32 {
     }
 }
 
+/// `strings.ToLower(s)`.
+///
+/// The walk is Go's `Map(unicode.ToLower, s)` (`strings/strings.go:532-589`), including the part a
+/// `char::to_lowercase`-based port gets wrong in both directions: an invalid byte is *replaced* by
+/// U+FFFD (Go's `r == c && c != utf8.RuneError` guard at `:543` deliberately does not skip it, so
+/// `ToLower("\xff")` is `"\u{fffd}"`, measured in `/tmp/probe/lower2`), and a rune is mapped to at most
+/// one rune — `ß` stays `ß` and `ﬁ` stays `ﬁ`, where Rust's `to_lowercase` would write `ss`-like or
+/// multi-rune expansions for other inputs (see RD-25).
+///
+/// The mapping itself, `to_lower_ascii`, covers ASCII plus the two runes the sweep found to reach ASCII
+/// from outside it. A cased non-ASCII letter (`Å`, `Ǎ`, `А`) therefore survives here unchanged where Go
+/// would lower it: exact for ASCII input and for the case lists this crate compares against, and the
+/// boundary is RD-25④'s — a caller that needs the *lowered bytes* of arbitrary text needs Go's
+/// `CaseRanges` table, not a wider `debug_assert`.
+pub fn to_lower(s: &[u8]) -> Vec<u8> {
+    if s.iter().all(|&b| b < 0x80) {
+        // Go's ASCII fast path (`:738-761`): only `A..=Z` changes, and nothing is ever replaced.
+        return s.iter().map(|&b| b.to_ascii_lowercase()).collect();
+    }
+    let mut out = Vec::with_capacity(s.len());
+    let mut i = 0usize;
+    while i < s.len() {
+        let (r, w) = decode_rune(&s[i..]);
+        let lowered = to_lower_ascii(r);
+        push_rune(&mut out, lowered);
+        // A truncated or invalid sequence is one byte wide, and Go emits one U+FFFD for it.
+        i += w.max(1);
+    }
+    out
+}
+
+/// `utf8.EncodeRune`. An out-of-range rune (surrogate, > U+10FFFF) becomes U+FFFD, as Go's encoder does.
+fn push_rune(out: &mut Vec<u8>, r: u32) {
+    if let Some(c) = char::from_u32(r) {
+        let mut buf = [0u8; 4];
+        out.extend_from_slice(c.encode_utf8(&mut buf).as_bytes());
+    } else {
+        out.extend_from_slice("\u{fffd}".as_bytes());
+    }
+}
+
+/// `strings.ToLower(s) == lower`, for an ASCII `lower`.
+///
+/// Delegates to [`to_lower`] rather than re-walking `s`, because there is one lowering and it should
+/// answer once (RD-20). Same closed form as [`to_upper_is`]: exactly two runes leave ASCII to enter
+/// `a..=z` — U+0130 (İ) becomes `i` and U+212A (the Kelvin sign) becomes `k` — and every other non-ASCII
+/// rune lowers to a non-ASCII rune or stands, so it can never equal an ASCII target byte. The callers are
+/// the two switches that decide what the panel persists — `NormalizeLanguage`
+/// (`en`/`en-us`/`en_us`/`english` → English, everything else Chinese) and `NormalizeUpdateSource`
+/// (`github`/`codeberg`/`gitee`/`gitlab`) — both of which store a literal from the case list, so the
+/// comparison is all they need and the lowered text never has to be materialised.
+pub fn to_lower_is(s: &[u8], lower: &[u8]) -> bool {
+    debug_assert!(
+        lower.iter().all(u8::is_ascii) && lower.iter().all(|c| !c.is_ascii_uppercase()),
+        "to_lower_is compares against an already-lowercase ASCII literal"
+    );
+    to_lower(s) == lower
+}
+
+/// `unicode.ToLower`, restricted by [`to_lower`]'s documented boundary to the runes this crate can answer
+/// without Go's `CaseRanges` table.
+fn to_lower_ascii(r: u32) -> u32 {
+    if (0x41..=0x5A).contains(&r) {
+        return r + 32;
+    }
+    match r {
+        // The sweep's two answers, both real: `GİTHUB` lowers to `github` and `K` (Kelvin) to `k`.
+        0x01_30 => u32::from(b'i'),
+        0x21_2A => u32::from(b'k'),
+        _ => r,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -461,5 +537,53 @@ mod tests {
         assert!(!to_upper_is("\u{17f}k".as_bytes(), b"S"));
         assert!(!to_upper_is(b"ACCEP\xff", b"ACCEPT"));
         assert!(to_upper_is(b"", b""));
+    }
+
+    /// `ToLower` maps rune to rune, so nothing expands and nothing outside the sweep reaches ASCII. These
+    /// are the four arms the two `Normalize*` switches depend on.
+    #[test]
+    fn to_lower_is_does_not_expand_or_translate() {
+        assert!(to_lower_is(b"EN", b"en"));
+        assert!(to_lower_is(b"ENGLISH", b"english"));
+        assert!(to_lower_is(b"EN-US", b"en-us"));
+        assert!(to_lower_is(b"", b""));
+        assert!(!to_lower_is("ß".as_bytes(), b"ss"));
+        assert!(!to_lower_is("\u{fb01}".as_bytes(), b"fi"));
+        // Full-width letters lower to full-width letters, so they never read as an ASCII word.
+        assert!(!to_lower_is("\u{ff25}\u{ff2e}".as_bytes(), b"en"));
+        assert!(!to_lower_is(b"en ", b"en"));
+        assert!(!to_lower_is(b"en", b"en "));
+        assert!(!to_lower_is(b"EN", b""));
+    }
+
+    /// The sweep result, in both directions: the two runes that reach ASCII do, and the two that only
+    /// *uppercase* into ASCII deliberately do not.
+    #[test]
+    fn to_lower_is_accepts_only_the_sweep_runes() {
+        assert!(to_lower_is("G\u{130}THUB".as_bytes(), b"github"));
+        assert!(to_lower_is("\u{130}TE".as_bytes(), b"ite"));
+        assert!(to_lower_is("\u{212a}".as_bytes(), b"k"));
+        assert!(!to_lower_is("\u{212a}\u{212a}".as_bytes(), b"k"));
+        assert!(to_lower_is("K\u{212a}".as_bytes(), b"kk"));
+        assert!(!to_lower_is("\u{131}".as_bytes(), b"i"));
+        assert!(!to_lower_is("\u{17f}".as_bytes(), b"s"));
+        assert!(!to_lower_is("codeber\u{17f}".as_bytes(), b"codeberg"));
+        assert!(!to_lower_is(b"ACCEP\xff", b"accep"));
+    }
+
+    #[test]
+    fn to_lower_arms_are_exactly_the_sweep() {
+        assert_eq!(to_lower_ascii(u32::from(b'A')), u32::from(b'a'));
+        assert_eq!(to_lower_ascii(u32::from(b'Z')), u32::from(b'z'));
+        assert_eq!(to_lower_ascii(0x01_30), u32::from(b'i'));
+        assert_eq!(to_lower_ascii(0x21_2A), u32::from(b'k'));
+        // Uppercase ASCII is the only ASCII change; a lowercase rune and the replacement rune stand.
+        assert_eq!(to_lower_ascii(u32::from(b'a')), u32::from(b'a'));
+        assert_eq!(to_lower_ascii(REPLACEMENT), REPLACEMENT);
+        assert_eq!(to_lower_ascii(0x01_31), 0x01_31);
+        assert_eq!(to_lower_ascii(0x01_7F), 0x01_7F);
+        // ẞ really does lowercase to ß in Go; the port stops at the ASCII-target boundary (RD-25), so an
+        // out-of-ASCII rune stands unchanged and can only ever answer "not equal" against an ASCII target.
+        assert_eq!(to_lower_ascii(0x1_E9E), 0x1_E9E);
     }
 }

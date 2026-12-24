@@ -4,7 +4,8 @@
 //
 // Provenance: behaviour modelled on EyvesCloud v3.6.37 `backend/internal/config` —
 // `panel_access.go`, `ssl_paths.go`, `store_cells.go`, `store_batch.go`, `store_meta.go`,
-// `nodetoken_crypto.go`, `secrets_at_rest.go` (Apache-2.0). See NOTICE.
+// `nodetoken_crypto.go`, `secrets_at_rest.go`, plus the update-source / language normalisers in
+// `config.go` (Apache-2.0). See NOTICE.
 
 //! The configuration edge that decides *who*, *where*, and what a stored scalar *means* — no globals,
 //! and no I/O except the one key file [`node_token`] is allowed to read or create, on explicit call.
@@ -19,6 +20,7 @@
 //! | [`store_meta`] | what may `saveMeta` skip, and what must it rewrite once? |
 //! | [`node_token`] | does this stored `Node.Token` decrypt, with which key, and where did that key come from? |
 //! | [`secrets_at_rest`] | which fields *inside* a stored JSON value are credentials, and when must the row be rewritten because one is still plaintext? |
+//! | [`normalize`] | what does a stale stored value *mean* to this binary — which language, and which update source? |
 //!
 //! **Why a crate of its own.** `internal/config` is 21,214 non-test lines, and the files ported here are
 //! the only ones every other layer has to agree with before a request can be served: `eyves-http`'s edge
@@ -42,6 +44,7 @@
 //! `AppConfigMu.RLock`.
 
 pub mod node_token;
+pub mod normalize;
 pub mod secrets_at_rest;
 pub mod ssl_paths;
 pub mod store_batch;

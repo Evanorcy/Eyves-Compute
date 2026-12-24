@@ -13,7 +13,7 @@
 //! | `netip_prefix.csv` | 29 | `netip.ParsePrefix`/`Masked`/`Contains`/`Addr.String`/`Addr.Zone`/`Is4In6` |
 //! | `strconv.csv` | 317 | `strconv.Atoi`/`ParseInt`/`ParseUint`/`ParseFloat`/`Itoa`/`FormatFloat` in both `'f'` and `'e'` |
 //! | `json_marshal.csv` | 146 | `json.Unmarshal(data,&any)` then `json.Marshal(doc)`, the encoder's raw-byte string arm, and its non-finite refusal |
-//! | `gostrings.csv` | 711 | `strings.TrimSpace`/`EqualFold`, `strings.ToUpper(s) == UPPER`, `utf8.DecodeRune` |
+//! | `gostrings.csv` | 852 | `strings.TrimSpace`/`EqualFold`, `strings.ToUpper(s) == UPPER`, `strings.ToLower` both shapes, `utf8.DecodeRune` |
 //!
 //! These are the only RS-04/RS-05 files that belong in `eyves-core`: they test the *standard library*
 //! port, which is where `eyves-core` keeps it. The panel-specific behaviour is replayed where it is
@@ -246,7 +246,8 @@ fn strconv_rows_match_go() {
     assert_eq!(rows.len(), 317, "the recorded corpus moved; regenerate rather than adjust this count");
 }
 
-/// `gostrings.csv`: the three `strings`/`unicode` calls `internal/config` writes its meta keys with.
+/// `gostrings.csv`: the `strings`/`unicode` calls `internal/config` writes its meta keys and its
+/// normalised config values with — trim, fold, and both directions of the case-mapping comparison.
 ///
 /// Inputs go through [`unescape_cell`] rather than [`cell`] on purpose: the corpus deliberately carries
 /// invalid UTF-8 (`\xFF`, a lone `\xC2`, a surrogate encoding), which is exactly the input a stored
@@ -269,6 +270,8 @@ fn gostrings_rows_match_go() {
             }
             "equal_fold" => num(gostrings::equal_fold(&input, &target)).into_bytes(),
             "to_upper_is" => num(gostrings::to_upper_is(&input, &target)).into_bytes(),
+            "to_lower" => gostrings::to_lower(&input),
+            "to_lower_is" => num(gostrings::to_lower_is(&input, &target)).into_bytes(),
             other => panic!("row {i}: unknown strings op {other:?}"),
         };
         if got != want {
@@ -280,7 +283,7 @@ fn gostrings_rows_match_go() {
         }
     }
     report("gostrings.csv", &failures);
-    assert_eq!(rows.len(), 711, "the recorded corpus moved; regenerate rather than adjust this count");
+    assert_eq!(rows.len(), 852, "the recorded corpus moved; regenerate rather than adjust this count");
 }
 
 /// `json_marshal.csv`: what `json.Unmarshal(data, &any)` followed by `json.Marshal(doc)` produces, which
