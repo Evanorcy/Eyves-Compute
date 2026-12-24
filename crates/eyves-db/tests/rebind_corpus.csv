@@ -1,0 +1,456 @@
+file,line,raw,params,in_bytes,want_bytes,in_sha256,want_sha256,input,want
+internal/config/abuse_store.go,40,true,10,438,449,1d03db32223bdc68ad190b7eb6c5d929b27399dde86a0383d54ffbbe1563d0ae,8fc9ecc032444d00c0be80255c60a11665ccafbb8013327b33481a56f6d4ec0d,"INSERT INTO abuse_cases(id, status, severity, container_id, container_name, node_id, source_ip, created_at, updated_at, payload)
+		VALUES (?,?,?,?,?,?,?,?,?,?)
+		ON CONFLICT(id) DO UPDATE SET status=EXCLUDED.status, severity=EXCLUDED.severity, container_id=EXCLUDED.container_id,
+			container_name=EXCLUDED.container_name, node_id=EXCLUDED.node_id, source_ip=EXCLUDED.source_ip,
+			updated_at=EXCLUDED.updated_at, payload=EXCLUDED.payload","INSERT INTO abuse_cases(id, status, severity, container_id, container_name, node_id, source_ip, created_at, updated_at, payload)
+		VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+		ON CONFLICT(id) DO UPDATE SET status=EXCLUDED.status, severity=EXCLUDED.severity, container_id=EXCLUDED.container_id,
+			container_name=EXCLUDED.container_name, node_id=EXCLUDED.node_id, source_ip=EXCLUDED.source_ip,
+			updated_at=EXCLUDED.updated_at, payload=EXCLUDED.payload"
+internal/config/abuse_store.go,114,true,2,51,53,535ef393b747f409f8c15e09b3278e6effafd7e5f40ed194c060fa9504f26e44,5f4f63c4ab9ad1c687a4c4c4f453b700d47445fe9ac8862d95d362db95b1a945," ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?"," ORDER BY created_at DESC, id DESC LIMIT $1 OFFSET $2"
+internal/config/abuse_store.go,168,true,1,140,141,6b773ec3c376c68d79c0927fc2dcdd516c8c7c47892b840ecc380f68b77e372c,cecafbd10ef6ac1ee71a316c2c66744f9242a1510e3e7a270577912f447257b1,"SELECT id, status, severity, container_id, container_name, node_id, source_ip, created_at, updated_at, payload
+		FROM abuse_cases WHERE id=?","SELECT id, status, severity, container_id, container_name, node_id, source_ip, created_at, updated_at, payload
+		FROM abuse_cases WHERE id=$1"
+internal/config/abuse_store.go,188,true,1,34,35,f39da27cf972057cb557a6f7e05e558ddbbafc8eacb0ca7e4c16dbb53dbe29ea,d9a222ac15b33040f7885b481111f41d962b3694f1b0d588f5a83a5a4547c253,DELETE FROM abuse_cases WHERE id=?,DELETE FROM abuse_cases WHERE id=$1
+internal/config/audit_checkpoints.go,25,false,1,57,58,bba321a4cf6c4a0506a75e83ccb4bec3ce69286abe270892630487bbc54c1941,a9203a08f4b09b2169daf6400f2d52f1747ee2256814ba7ce91f674d57136717,SELECT COUNT(*) FROM audit_checkpoints WHERE sequence = ?,SELECT COUNT(*) FROM audit_checkpoints WHERE sequence = $1
+internal/config/audit_checkpoints.go,33,true,6,123,129,774747c167a5c15741ea58f1e733a05b8a4228e479d4340da224f163c297aaa1,d5768dec5642da93502e4cee687e58b2eb87f21cb0c70e1e100e51fab555aef2,"INSERT INTO audit_checkpoints (sequence, time, entry_hash, entry_index, signature, created_at)
+		 VALUES (?, ?, ?, ?, ?, ?)","INSERT INTO audit_checkpoints (sequence, time, entry_hash, entry_index, signature, created_at)
+		 VALUES ($1, $2, $3, $4, $5, $6)"
+internal/config/dns.go,45,true,8,132,140,389c0f498abdb2fcbe90c200553bed02b23246504aaa682f44416325c3b073e4,5e1948c0fe6bab78d2c273136298a8eccf0b22de9762572ad62a6c0ae4420d1a,"INSERT INTO dns_zones (id, name, type, description, vpc_ids, default_ttl, created_at, updated_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO dns_zones (id, name, type, description, vpc_ids, default_ttl, created_at, updated_at)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)"
+internal/config/dns.go,69,true,1,111,112,99d5427d8bd6b11fd881232398ca43a1970f089999fb567216c9414b8ceb288e,da8073a02242a3756755267cc8992fcb25fd1f4eefb35c08d81cb4ff4587cd7c,"SELECT id, name, type, description, vpc_ids, default_ttl, created_at, updated_at
+		 FROM dns_zones WHERE id = ?","SELECT id, name, type, description, vpc_ids, default_ttl, created_at, updated_at
+		 FROM dns_zones WHERE id = $1"
+internal/config/dns.go,143,true,7,121,128,d9329a89ffec6265c2694fa23d5cdf190e0ad6c1790f60ad488f81960f4893a5,38a768eb2827ef6147bad764e0195d91580080fc4151139464c4c36bea6840c1,"UPDATE dns_zones SET name = ?, type = ?, description = ?, vpc_ids = ?,
+			default_ttl = ?, updated_at = ?
+		 WHERE id = ?","UPDATE dns_zones SET name = $1, type = $2, description = $3, vpc_ids = $4,
+			default_ttl = $5, updated_at = $6
+		 WHERE id = $7"
+internal/config/dns.go,165,true,1,34,35,91c344ab4dcbce0f18bd6e678baa3673dfdaf34cbef7adc35d016983334456c0,a58a27a6fe4b83fbe6088f8884991240168089b7de44526d71e0b05fad83d9b4,DELETE FROM dns_zones WHERE id = ?,DELETE FROM dns_zones WHERE id = $1
+internal/config/dns.go,221,true,11,172,185,7e01b648adc1e044e02773df0283e24c3f76654a4afe1a1e604c5ebfc9759ae5,f8cc5af7d1d3b2fcffd5b26e5eb0ab6c33e182ac39e9cda236858abf8fd7f2ac,"INSERT INTO dns_records (id, zone_id, name, type, ttl, values, routing_policy, weights, health_check_id, created_at, updated_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO dns_records (id, zone_id, name, type, ttl, values, routing_policy, weights, health_check_id, created_at, updated_at)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)"
+internal/config/dns.go,246,true,1,142,143,01a4b605deaf8738f1f3f19efccae1a28f199fbe810d815b437b86f7bb1f6543,65d22c1511e0f942e231b15b6cbccc52c1dabd9b1c6163163119a1f68ff471f6,"SELECT id, zone_id, name, type, ttl, values, routing_policy, weights, health_check_id, created_at, updated_at
+		 FROM dns_records WHERE id = ?","SELECT id, zone_id, name, type, ttl, values, routing_policy, weights, health_check_id, created_at, updated_at
+		 FROM dns_records WHERE id = $1"
+internal/config/dns.go,280,true,1,172,173,e45832a4788867ea2fad17fe29781ece763471fde9606d406b3670896f9cdf42,dd8f2abea8d2166b054331343d33f9d3941944c04e0a455f53cec00626d7e13b,"SELECT id, zone_id, name, type, ttl, values, routing_policy, weights, health_check_id, created_at, updated_at
+		 FROM dns_records WHERE zone_id = ? ORDER BY created_at DESC","SELECT id, zone_id, name, type, ttl, values, routing_policy, weights, health_check_id, created_at, updated_at
+		 FROM dns_records WHERE zone_id = $1 ORDER BY created_at DESC"
+internal/config/dns.go,332,true,9,151,160,1beb18013cd580811c8f438723249851f564fb30f2e778f9d6d4522a3743e8da,dbaf453eedff097b6fc4f3eeff6990d54924a375448454604158393ce64d486c,"UPDATE dns_records SET name = ?, type = ?, ttl = ?, values = ?, routing_policy = ?,
+			weights = ?, health_check_id = ?, updated_at = ?
+		 WHERE id = ?","UPDATE dns_records SET name = $1, type = $2, ttl = $3, values = $4, routing_policy = $5,
+			weights = $6, health_check_id = $7, updated_at = $8
+		 WHERE id = $9"
+internal/config/dns.go,354,true,1,36,37,a13abf97447fdecd2d8f85dfd8ead6fa6f32f052f9aaa0011b0f9fcb86d52960,bf36edc1e1790e832dc6a36f20d784cf988d9b2033094602824c25c82ddb313c,DELETE FROM dns_records WHERE id = ?,DELETE FROM dns_records WHERE id = $1
+internal/config/dns.go,399,true,11,203,216,5075b70962248f6a0f410286b4c4dfb4a15c15ee4ad7b9bce03faf33cfedd514,11e43de7ee36219d4329c817c9e88bc778f74e2e53991d45b2912442ad6166aa,"INSERT INTO dns_health_checks (id, name, type, target, interval_seconds, timeout_seconds, failure_threshold, status, last_check, last_check_result, created_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO dns_health_checks (id, name, type, target, interval_seconds, timeout_seconds, failure_threshold, status, last_check, last_check_result, created_at)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)"
+internal/config/dns.go,455,true,1,42,43,0d25ce57cd19c2a07f00e9e93d20c7be9b4fae57b79a54a4b97a0cbf1767f1c0,12fbfc2cb189ef6e857e894e01723142f281313b56503b8a5cdb6f9d206170ad,DELETE FROM dns_health_checks WHERE id = ?,DELETE FROM dns_health_checks WHERE id = $1
+internal/config/iam.go,33,true,4,77,81,5acdb469bb9b784aff5851df7870aa780d43ae4293efca86c0edae01a756ab1c,8f967096eab204b7ae8482fa14ada642423cbec94e3e32c7be7135ac06a2ca07,"INSERT INTO iam_accounts (id, name, email, created_at)
+		 VALUES (?, ?, ?, ?)","INSERT INTO iam_accounts (id, name, email, created_at)
+		 VALUES ($1, $2, $3, $4)"
+internal/config/iam.go,53,true,2,132,134,dc15c5e3d9afc6d64e5921d8c13ab61f1e2c3156a51850657e556c9d96b9dabe,85c245428784b4a7913b4651bdd27e19f22602705ba874c5bd5427485a387250,"INSERT INTO iam_accounts (id, name, email, created_at)
+		VALUES (?, 'Default', 'default@iam.invalid', ?) ON CONFLICT (id) DO NOTHING","INSERT INTO iam_accounts (id, name, email, created_at)
+		VALUES ($1, 'Default', 'default@iam.invalid', $2) ON CONFLICT (id) DO NOTHING"
+internal/config/iam.go,70,true,1,65,66,91afc5bfefc9f51a150f36b064f7477b7b2b88529e23655c51975d44d89d28e0,04e41a16507dba0ad62c142ea0dd019c413cca1809dbf3548d1db3dd6f0bc258,"SELECT id, name, email, created_at FROM iam_accounts WHERE id = ?","SELECT id, name, email, created_at FROM iam_accounts WHERE id = $1"
+internal/config/iam.go,128,true,12,189,204,cc3ff347d0a74d8f54398c7e25010eabab7b026c66ee6c39b509cf5916dec7af,85dd9083125579b8f903d5fa5b8d31b62f2585cb572707a9ca8db4878181ea35,"INSERT INTO iam_users (id, account_id, username, arn, password_hash, policies, groups, tags, mfa_devices, access_keys, created_at, last_login)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO iam_users (id, account_id, username, arn, password_hash, policies, groups, tags, mfa_devices, access_keys, created_at, last_login)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)"
+internal/config/iam.go,153,true,1,156,157,44c910364bb874e6b29e7ebea624b60f6214b502ff7f070a7f70897143c07c22,66cdfa3ece2ebdecbf942f2b05665f3e3400b4aa65d465d3eabbdfddbc001726,"SELECT id, account_id, username, arn, password_hash, policies, groups, tags, mfa_devices, access_keys, created_at, last_login
+		 FROM iam_users WHERE id = ?","SELECT id, account_id, username, arn, password_hash, policies, groups, tags, mfa_devices, access_keys, created_at, last_login
+		 FROM iam_users WHERE id = $1"
+internal/config/iam.go,197,true,5,84,89,0823378eb52f6e871d82d1bf5cf56217c498e1bf0bbc136bd0b0359fffbc0a73,23c39c25a4e721df8fdce8ebcc9d5499b7121f50a6a892bc1d8f409db7cfc8b6,"UPDATE iam_users SET policies = ?, groups = ?, tags = ?, last_login = ? WHERE id = ?","UPDATE iam_users SET policies = $1, groups = $2, tags = $3, last_login = $4 WHERE id = $5"
+internal/config/iam.go,217,true,1,193,194,935015acdfadfa6ccc70b53609d4aac90aeac3d38e4af4a25a193ecd39becf8d,c25128a70acb636fe9d1eeaa928f1f760f09f5fb73f483e16c5d73b176243e3d,"SELECT id, account_id, username, arn, password_hash, policies, groups, tags, mfa_devices, access_keys, created_at, last_login
+		 FROM iam_users WHERE account_id = ? ORDER BY created_at DESC, id","SELECT id, account_id, username, arn, password_hash, policies, groups, tags, mfa_devices, access_keys, created_at, last_login
+		 FROM iam_users WHERE account_id = $1 ORDER BY created_at DESC, id"
+internal/config/iam.go,287,true,9,157,166,82c2c63104ac9bc65e5f2dc9c57f76dd7d31e1d69ca29a3a3a3d6264954704a2,d56ff05b27f7c4ed63e3cc4deaad507e24fd0907ee41e38f51d1aa84323038e3,"INSERT INTO iam_roles (id, account_id, name, arn, assume_role_policy, policies, max_session_duration, tags, created_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO iam_roles (id, account_id, name, arn, assume_role_policy, policies, max_session_duration, tags, created_at)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)"
+internal/config/iam.go,311,true,1,133,134,46e37d991f75af487b36f5ac6819d1e6dbfd0d765c3287534100febc834c50c3,4433f2be0b8fdac7541c0da25f3441d9f9dafc075780eeb90d4893490a69f3de,"SELECT id, account_id, name, arn, assume_role_policy, policies, max_session_duration, tags, created_at
+		 FROM iam_roles WHERE id = ?","SELECT id, account_id, name, arn, assume_role_policy, policies, max_session_duration, tags, created_at
+		 FROM iam_roles WHERE id = $1"
+internal/config/iam.go,364,true,8,142,150,3e803e6dac3fbfda0c73f7f84046132099ccfcf4795e846ebcb6c35ab5a4a441,2339d5bcee03249545481f762497bb949cb7349740a5909c6e96ea7548f0e6ff,"INSERT INTO iam_policies (id, account_id, name, arn, policy_document, version, default_version, created_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO iam_policies (id, account_id, name, arn, policy_document, version, default_version, created_at)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)"
+internal/config/iam.go,387,true,1,121,122,0050b53278549c4f8c637b14237e14be167cb775fd911d52de5fd26f61b53409,b44b9cf965ec889445a3f0fc2d9a031033283ad7cb6779ee07eba05d1881bc77,"SELECT id, account_id, name, arn, policy_document, version, default_version, created_at
+		 FROM iam_policies WHERE id = ?","SELECT id, account_id, name, arn, policy_document, version, default_version, created_at
+		 FROM iam_policies WHERE id = $1"
+internal/config/iam.go,410,true,1,157,158,a1e9e37ee823118dc9c3aa8b91311e385c773924c3cb74d3b1a6a6a7458538c3,4487a44829a3cb4582b7c526c1f014d220cead7021104d095b0b84958f4c8775,"SELECT id, account_id, name, arn, policy_document, version, default_version, created_at
+		FROM iam_policies WHERE account_id = ? ORDER BY created_at DESC, id","SELECT id, account_id, name, arn, policy_document, version, default_version, created_at
+		FROM iam_policies WHERE account_id = $1 ORDER BY created_at DESC, id"
+internal/config/iam.go,438,true,1,166,167,ffaa7ea54b63d37130842d10a6d8877ef5d95c8da49546658ded27c4fe19973d,dc83012fb8809d6b7dfdbcb1320d9f771812836958e6167c3fd5cf8764c49c64,"SELECT id, account_id, name, arn, assume_role_policy, policies, max_session_duration, tags, created_at
+		 FROM iam_roles WHERE account_id = ? ORDER BY created_at DESC","SELECT id, account_id, name, arn, assume_role_policy, policies, max_session_duration, tags, created_at
+		 FROM iam_roles WHERE account_id = $1 ORDER BY created_at DESC"
+internal/config/iam.go,479,true,2,46,48,5e0a8815453adf651caf1d958af5abee7034f302444078620d524d19414faf0d,2998cdafec80fbd5b00be79b483406156475e196e0482fc12ebbe35a7d9eb676," AS t WHERE t.account_id = ? AND t.id = ? AND "," AS t WHERE t.account_id = $1 AND t.id = $2 AND "
+internal/config/iam.go,481,true,2,32,34,09ab53aa2b9c7cfaef2c206568260620e22fb2ac0c268c942698407e9847f131,309339e63764393c3de60d89de4181471578c02d98925a67151d0269d568cebf," WHERE account_id = ? AND id = ?"," WHERE account_id = $1 AND id = $2"
+internal/config/iam.go,493,true,0,374,374,043f858de548ee984fc8c85d92a9cfaa74d11168b09341dfd87a4154b2fb5e1d,043f858de548ee984fc8c85d92a9cfaa74d11168b09341dfd87a4154b2fb5e1d,"
+	AND NOT EXISTS (SELECT 1 FROM iam_roles r WHERE r.account_id = t.account_id
+		AND jsonb_path_exists(r.assume_role_policy::jsonb, '$.** ? (@ == $arn)', jsonb_build_object('arn', t.arn)))
+	AND NOT EXISTS (SELECT 1 FROM iam_policies p WHERE p.account_id = t.account_id
+		AND jsonb_path_exists(p.policy_document::jsonb, '$.** ? (@ == $arn)', jsonb_build_object('arn', t.arn)))","
+	AND NOT EXISTS (SELECT 1 FROM iam_roles r WHERE r.account_id = t.account_id
+		AND jsonb_path_exists(r.assume_role_policy::jsonb, '$.** ? (@ == $arn)', jsonb_build_object('arn', t.arn)))
+	AND NOT EXISTS (SELECT 1 FROM iam_policies p WHERE p.account_id = t.account_id
+		AND jsonb_path_exists(p.policy_document::jsonb, '$.** ? (@ == $arn)', jsonb_build_object('arn', t.arn)))"
+internal/config/iam.go,542,true,11,199,212,01f4b6f909cac5150bb02ffa1f3072205711da1fc842d30f5e3566dc6070abcd,67f96b2afa342b171503d572c5899398a175d7adab4f5477bc5ba65a3d95aab9,"INSERT INTO sts_sessions (id, role_arn, principal_arn, session_name, access_key_id, secret_access_key, session_token, expiration, policy, tags, created_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO sts_sessions (id, role_arn, principal_arn, session_name, access_key_id, secret_access_key, session_token, expiration, policy, tags, created_at)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)"
+internal/config/iam.go,567,true,1,180,181,790a63aa7ab1e7dda8c6139f7ea74652b4cec44afa9955f4e1f8e0d65dc17b08,f5fad41ec01758be8b64b9785b2d1f34fae7a5d4c2bb4a93115025825b95aec7,"SELECT id, role_arn, principal_arn, session_name, access_key_id, secret_access_key, session_token, expiration, policy, tags, created_at
+		 FROM sts_sessions WHERE access_key_id = ?","SELECT id, role_arn, principal_arn, session_name, access_key_id, secret_access_key, session_token, expiration, policy, tags, created_at
+		 FROM sts_sessions WHERE access_key_id = $1"
+internal/config/metric_store.go,25,true,6,151,157,bcde27035c9f24aecbb5eb7b43ccbd48757b10b4f13c68ccfafbc9d9318d0180,a443a6d89b51e25f30f5201c1031e9fc8b21ede4df03d0d822a3a43c198e45d5,"INSERT INTO container_traffic_samples (container_key, ts, source, cycle, rx, tx)
+		VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (container_key, ts) DO NOTHING","INSERT INTO container_traffic_samples (container_key, ts, source, cycle, rx, tx)
+		VALUES ($1, $2, $3, $4, $5, $6) ON CONFLICT (container_key, ts) DO NOTHING"
+internal/config/metric_store.go,36,true,1,50,51,45cf65759dc142c508f39044634ba7b8bfb6bcffefadc58ecf9f5f1e05a94a51,8a373f058d2edc38a0c752120be474d139c302ac70ba05389030843506a18c77,DELETE FROM container_traffic_samples WHERE ts < ?,DELETE FROM container_traffic_samples WHERE ts < $1
+internal/config/metric_store.go,48,true,3,124,127,23f231527efb7338322449ea783f753bc9f380ff7db2d48075a2127b1e83fd3f,a9ffe50e236f31ea205ea5a805a6780ec19d9194180aaded25b04ed4c67c18b7,"SELECT ts, source, cycle, rx, tx FROM container_traffic_samples
+		WHERE container_key = ? AND ts >= ? AND ts < ? ORDER BY ts","SELECT ts, source, cycle, rx, tx FROM container_traffic_samples
+		WHERE container_key = $1 AND ts >= $2 AND ts < $3 ORDER BY ts"
+internal/config/metric_store.go,113,true,9,163,172,d4d02bad461b499955ba742d66595eb2724095b100123312eb094eaf91309e2f,0901fdc4d1d49249640f531c7e3b4d1ece82347378ba88d304dec95fc00cef4d,"INSERT INTO container_metrics
+		(container_key, ts, cpu, memory, network_rx, network_tx, disk_read, disk_write, disk_used_pct)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO container_metrics
+		(container_key, ts, cpu, memory, network_rx, network_tx, disk_read, disk_write, disk_used_pct)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)"
+internal/config/metric_store.go,141,true,2,161,163,c69e56dc5e55d9c4690dedcd01de1295e65c1b509df08d60afe8e9b1224dc7f1,52c42a89f8a561f11bbc803ef989ba4938b22e8892d794bbecddfb54431ffc7b,"SELECT ts, cpu, memory, network_rx, network_tx, disk_read, disk_write, disk_used_pct
+		FROM container_metrics WHERE container_key = ? AND ts >= ? ORDER BY ts ASC","SELECT ts, cpu, memory, network_rx, network_tx, disk_read, disk_write, disk_used_pct
+		FROM container_metrics WHERE container_key = $1 AND ts >= $2 ORDER BY ts ASC"
+internal/config/metric_store.go,170,true,1,42,43,b79f39a4379ce9327143712b568a8ddcdc7962f9cd4b61804afbe344f2447e30,f5f8a0c59232aaa433218964783a87e62a8ef620f7d4491bbe1f39cc86e77878,DELETE FROM container_metrics WHERE ts < ?,DELETE FROM container_metrics WHERE ts < $1
+internal/config/metric_store.go,252,true,12,665,680,dbf5c3afc200699acdcbfb67936374b3a22aff711559d9589acc649cf8bd523b,714bcf565df116bca6d1587d53fddb6b9c43769a685dae75054aeb7c3da480c0,"INSERT INTO container_metrics_hourly
+		(container_key, hour, count, avg_cpu, max_cpu, avg_memory, max_memory,
+		 avg_network_rx, avg_network_tx, avg_disk_read, avg_disk_write, max_disk_used_pct)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT(container_key, hour) DO UPDATE SET
+			count = excluded.count, avg_cpu = excluded.avg_cpu, max_cpu = excluded.max_cpu,
+			avg_memory = excluded.avg_memory, max_memory = excluded.max_memory,
+			avg_network_rx = excluded.avg_network_rx, avg_network_tx = excluded.avg_network_tx,
+			avg_disk_read = excluded.avg_disk_read, avg_disk_write = excluded.avg_disk_write,
+			max_disk_used_pct = excluded.max_disk_used_pct","INSERT INTO container_metrics_hourly
+		(container_key, hour, count, avg_cpu, max_cpu, avg_memory, max_memory,
+		 avg_network_rx, avg_network_tx, avg_disk_read, avg_disk_write, max_disk_used_pct)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+		ON CONFLICT(container_key, hour) DO UPDATE SET
+			count = excluded.count, avg_cpu = excluded.avg_cpu, max_cpu = excluded.max_cpu,
+			avg_memory = excluded.avg_memory, max_memory = excluded.max_memory,
+			avg_network_rx = excluded.avg_network_rx, avg_network_tx = excluded.avg_network_tx,
+			avg_disk_read = excluded.avg_disk_read, avg_disk_write = excluded.avg_disk_write,
+			max_disk_used_pct = excluded.max_disk_used_pct"
+internal/config/metric_store.go,268,true,2,162,164,d5a4c6ffdf576baf549b6491189e230ffeb5bf1454a1f7e37227b60c41941978,5471a91a8f91cf6906d316f565ac9a7cd3fc2f8bc5a3e5b30ddefa84c903dd90,"SELECT ts, cpu, memory, network_rx, network_tx, disk_read, disk_write, disk_used_pct
+			FROM container_metrics WHERE container_key = ? AND ts <= ? ORDER BY ts ASC","SELECT ts, cpu, memory, network_rx, network_tx, disk_read, disk_write, disk_used_pct
+			FROM container_metrics WHERE container_key = $1 AND ts <= $2 ORDER BY ts ASC"
+internal/config/metric_store.go,338,true,2,65,67,dcce05ff0617cd34e56505cd00c46000a011aa95d8912adec33a97b4998180dd,ec83d994cebcc8c3e6d13c6f0c470bac2dea9f1fbcf109ac193014bec9ba6c04,DELETE FROM container_metrics WHERE container_key = ? AND ts <= ?,DELETE FROM container_metrics WHERE container_key = $1 AND ts <= $2
+internal/config/metric_store.go,354,true,2,213,215,fb3541b2a2eaff0d0a03f9b8d64b07394097471d4483c981971ae3ef614e2e1e,0050c9b7d987eb765d4ecccd9466f838c66d79661a172b9459dadcf7944e80e8,"SELECT hour, count, avg_cpu, max_cpu, avg_memory, max_memory,
+		avg_network_rx, avg_network_tx, avg_disk_read, avg_disk_write
+		FROM container_metrics_hourly WHERE container_key = ? AND hour >= ? ORDER BY hour ASC","SELECT hour, count, avg_cpu, max_cpu, avg_memory, max_memory,
+		avg_network_rx, avg_network_tx, avg_disk_read, avg_disk_write
+		FROM container_metrics_hourly WHERE container_key = $1 AND hour >= $2 ORDER BY hour ASC"
+internal/config/metric_store.go,393,true,2,178,180,036280803600f5b1d6c890d871cd527e45d90474e005899e951faa9d11f6d7e5,a08f266296256b8e4ad5439f0f18ed3ff25927aa1aad59bd6a054dc163cad37c,"SELECT container_key,
+		SUM(avg_network_rx * count), SUM(avg_network_tx * count), SUM(count)
+		FROM container_metrics_hourly WHERE hour >= ? AND hour < ?
+		GROUP BY container_key","SELECT container_key,
+		SUM(avg_network_rx * count), SUM(avg_network_tx * count), SUM(count)
+		FROM container_metrics_hourly WHERE hour >= $1 AND hour < $2
+		GROUP BY container_key"
+internal/config/metric_store.go,425,true,1,51,52,d427c131ccd5aac017d7c3b8e4aa927516d70f4cafd3208a1ee61275e3bc71c1,876dc94d30ce1cc805ee39d19c90ed3b41e425d187e7c792505794c6bdecf724,DELETE FROM container_metrics_hourly WHERE hour < ?,DELETE FROM container_metrics_hourly WHERE hour < $1
+internal/config/policy.go,169,true,2,102,104,9f7af1961d85699eb6fb7cbcad3d85ed4cd58f635b72a688126bd9bc71c0f3a2,6b16555ba26289685f57c1630acb082e64a77d8ba464d6391adb6e300fea85fe,"INSERT INTO app_meta(key, value) VALUES (?, ?)
+		ON CONFLICT(key) DO UPDATE SET value = excluded.value","INSERT INTO app_meta(key, value) VALUES ($1, $2)
+		ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+internal/config/policy.go,174,true,2,102,104,9f7af1961d85699eb6fb7cbcad3d85ed4cd58f635b72a688126bd9bc71c0f3a2,6b16555ba26289685f57c1630acb082e64a77d8ba464d6391adb6e300fea85fe,"INSERT INTO app_meta(key, value) VALUES (?, ?)
+		ON CONFLICT(key) DO UPDATE SET value = excluded.value","INSERT INTO app_meta(key, value) VALUES ($1, $2)
+		ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+internal/config/secrets.go,66,true,10,166,177,fea99285c057a3bc7ccace3c54f3929f6a796b82c90ef6924942d34a8b8a0eb4,96a9af7719b3708c87da07a4f01af98395210a95ed54a95b2c7de7478e12a328,"INSERT INTO secrets (id, account_id, name, description, current_version, versions, rotation_config, tags, policy, created_at)
+		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO secrets (id, account_id, name, description, current_version, versions, rotation_config, tags, policy, created_at)
+		 VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)"
+internal/config/secrets.go,80,true,6,126,132,4caff84edd68f3e1a8509f01459703b8f51392b54dad07dd68297e6cc8116e91,32a0838d7c7738f616a9ac7f045cf81af8bc20c8f633d4a4d353e6c2f2e4edb9,"INSERT INTO secret_versions (id, secret_id, version_id, version_stage, secret_value, created_at)
+			 VALUES (?, ?, ?, ?, ?, ?)","INSERT INTO secret_versions (id, secret_id, version_id, version_stage, secret_value, created_at)
+			 VALUES ($1, $2, $3, $4, $5, $6)"
+internal/config/secrets.go,106,true,1,139,140,34311dfdbba56bd824625dc3711ec3e1cdf4691c6b0d92540d156bfd8fe3fa2b,789808bd51ed139e51c385c9967dfdc0fca3df7b00346fe0e01398c639e4ee53,"SELECT id, account_id, name, description, current_version, versions, rotation_config, tags, policy, created_at
+		 FROM secrets WHERE id = ?","SELECT id, account_id, name, description, current_version, versions, rotation_config, tags, policy, created_at
+		 FROM secrets WHERE id = $1"
+internal/config/secrets.go,136,true,1,134,135,23fd36f1e94dbab8354138e5dc7f841b0bdd7f33c56f7f3a6193c5ddab3247c3,3f62fcf825dac4ced73b95a178f54476d5cfdc56716978a4182ffd40444574b7,"SELECT id, secret_id, version_id, version_stage, secret_value, created_at FROM secret_versions WHERE secret_id = ? ORDER BY created_at","SELECT id, secret_id, version_id, version_stage, secret_value, created_at FROM secret_versions WHERE secret_id = $1 ORDER BY created_at"
+internal/config/secrets.go,164,true,1,172,173,2dbde468ac0ee7f4f9397effa1edad0fdb9661b9ddce01c8b53498beb88c1916,a0ab6feaed33943ae5cedc13691376bd699d3bd38faed0206b6cf27d4b4c04f6,"SELECT id, account_id, name, description, current_version, versions, rotation_config, tags, policy, created_at
+		 FROM secrets WHERE account_id = ? ORDER BY created_at DESC","SELECT id, account_id, name, description, current_version, versions, rotation_config, tags, policy, created_at
+		 FROM secrets WHERE account_id = $1 ORDER BY created_at DESC"
+internal/config/secrets.go,227,true,3,86,89,1b4d395b61731f2273b12a5dd62699d71e3f566434edaecf09aaa8e223524187,bef68293fe567ed13b5dd66de467c01f5b42cc4a4a654ae4927540615829dbfd,UPDATE secret_versions SET version_stage = ? WHERE secret_id = ? AND version_stage = ?,UPDATE secret_versions SET version_stage = $1 WHERE secret_id = $2 AND version_stage = $3
+internal/config/secrets.go,231,true,6,122,128,3ec7cd223f846469f711a58476c6936eb6bcec1477c067c5b206dc67782cab54,0934e0354bd888c11cffd937df7784da504408978ac960600a04b768058a47c3,"INSERT INTO secret_versions (id, secret_id, version_id, version_stage, secret_value, created_at) VALUES (?, ?, ?, ?, ?, ?)","INSERT INTO secret_versions (id, secret_id, version_id, version_stage, secret_value, created_at) VALUES ($1, $2, $3, $4, $5, $6)"
+internal/config/secrets.go,238,true,8,135,143,233676e436ad74ef453b215b47eff931da5393712767e7045c62fc7cb6f5c8af,9ccd66ec2c2fca81f0b9fd616e255e3f7e61467a0d56cede1e711ffa862cba1f,"UPDATE secrets SET name = ?, description = ?, current_version = ?, versions = ?, rotation_config = ?, tags = ?, policy = ? WHERE id = ?","UPDATE secrets SET name = $1, description = $2, current_version = $3, versions = $4, rotation_config = $5, tags = $6, policy = $7 WHERE id = $8"
+internal/config/secrets.go,265,true,1,32,33,452170cc5dee21ace227ec9fd9b58e8328f64fa86bfbb1d907d9d3f0417f6521,574a7357e238302b99d23b4c48eccf44a17567158ff4d1e4ae346ebfa7d752cc,DELETE FROM secrets WHERE id = ?,DELETE FROM secrets WHERE id = $1
+internal/config/secrets.go,298,true,6,125,131,54f638e9886eaa6499b7b33b3230dac595b088c802a76c45f967b0278d92df41,0ba995b0ec35c497b72c7e6719ade416aad7f1fd585765385917cd1269892c27,"INSERT INTO secret_versions (id, secret_id, version_id, version_stage, secret_value, created_at)
+		 VALUES (?, ?, ?, ?, ?, ?)","INSERT INTO secret_versions (id, secret_id, version_id, version_stage, secret_value, created_at)
+		 VALUES ($1, $2, $3, $4, $5, $6)"
+internal/config/secrets.go,321,true,2,136,138,c6e484caf29c8f9911a8574910bbb4a145c438d235a73af59281e4390e134c21,0863a5a66fb4bfe14dc14f8be15f4d9d0662e087081f8363adc1f0793cad52a3,"SELECT id, secret_id, version_id, version_stage, secret_value, created_at
+		 FROM secret_versions WHERE secret_id = ? AND version_id = ?","SELECT id, secret_id, version_id, version_stage, secret_value, created_at
+		 FROM secret_versions WHERE secret_id = $1 AND version_id = $2"
+internal/config/secrets.go,347,true,1,142,143,bf3f4a2409a7f55fcbb7cce5f4fa9cefcce2eb777d276620b84a0fb6aa0d6502,4fc623c9b0d6b7bd8e1cd1ca00b8be97ff66e7270bb64b718d4744c9d772177e,"SELECT id, secret_id, version_id, version_stage, secret_value, created_at
+		 FROM secret_versions WHERE secret_id = ? ORDER BY created_at DESC","SELECT id, secret_id, version_id, version_stage, secret_value, created_at
+		 FROM secret_versions WHERE secret_id = $1 ORDER BY created_at DESC"
+internal/config/secrets.go,379,true,2,66,68,b18ef294def16f57e6ad9533135163107e9500626acbaa94d917da033d78492b,99f66760c52073e89b9fac65cacbed5d7c5828f75521bfa9dbcc465d73a7c9a1,DELETE FROM secret_versions WHERE secret_id = ? AND version_id = ?,DELETE FROM secret_versions WHERE secret_id = $1 AND version_id = $2
+internal/config/store_cells.go,251,true,1,30,31,a27f26f8eb5fa3ff0bbb0e4b865bc753b8e23856c11895df754acbd4cf59cfda,a8905834bb951e35ebea382e285fe5305deeed9848577d9ab4c6cfd6dec4456e,DELETE FROM nodes WHERE id = ?,DELETE FROM nodes WHERE id = $1
+internal/config/store_cells.go,267,true,1,30,31,a27f26f8eb5fa3ff0bbb0e4b865bc753b8e23856c11895df754acbd4cf59cfda,a8905834bb951e35ebea382e285fe5305deeed9848577d9ab4c6cfd6dec4456e,DELETE FROM nodes WHERE id = ?,DELETE FROM nodes WHERE id = $1
+internal/config/store_db.go,630,true,2,119,121,bcadd70668be0d8802b1eb7a1c7095319f97d25cfee177f7c8faa263c2a127c3,cc4b8a96a89470215b728b864e11fbe1c7707db632a4c024cfd64ae13862d145,"SELECT 1 FROM information_schema.columns
+		WHERE table_schema = current_schema() AND table_name = ? AND column_name = ?","SELECT 1 FROM information_schema.columns
+		WHERE table_schema = current_schema() AND table_name = $1 AND column_name = $2"
+internal/config/store_db.go,1303,true,1,35,36,338e42b9669f4e9586b8da0e300b6a3a9b9cdeb6ee08220d81fee36ce21dc001,eb25cdb3bba446ed9290a6fc9be1f6b2b8aade9f0c5fd3cb6645f8cc16c8cfc9,DELETE FROM containers WHERE id = ?,DELETE FROM containers WHERE id = $1
+internal/config/store_db.go,1309,true,106,2031,2241,ed5e786abc35f1d60505e0fd9c7044ccb0b25547e1be77108b274429bd4db1d8,f5e7a14bd887b4b25e699f311a93fb172f0e3f265232c243c56cd2e8d64f174c,"INSERT INTO containers (
+			id, uuid, name, virtualization, lxc_name, kvm_name, disk_image, storage_pool_id, storage_path, mac_address, template,
+			node_id, node_local_id,
+			vcpu, cpu_percent, ram_mb, disk_gb, network_bw_mbps, network_down_mbps, network_up_mbps,
+			monthly_traffic_gb, traffic_mode, traffic_in_gb,
+			traffic_out_gb, traffic_used_rx, traffic_used_tx, traffic_reset_date,
+			io_speed_mbps, io_read_mbps, io_write_mbps,
+			status, restore_on_host_boot, auto_start, ip, lan_ipv4_mode, lan_interface, lan_ipv4_address, lan_ipv4_prefix_len, lan_ipv4_gateway,
+			ipv6, ipv6_prefix_len, ipv6_interface, vnc_port, ssh_port, ssh_password,
+			ssh_host_key, port_mapping_limit, snapshot_limit, created_at, expires_at,
+			snapshot_schedule_enabled, snapshot_schedule_interval_hours, snapshot_schedule_time,
+			snapshot_schedule_last_run, snapshot_schedule_next_run, snapshot_schedule_created_by,
+			policy_blocked, policy_blocked_reason, policy_blocked_at,
+			firewall_enabled, firewall_default_action, firewall_rules, allowed_image_ids, image_limit_configured,
+			tenant, cloud_init_user_data, data_disk_gb, data_disk_mount_path,
+			rescue_enabled, rescue_iso_id, rescue_iso_path, optional_iso_id, optional_iso_path, root_volume_id, data_volume_ids,
+			suspended, suspended_at, suspended_reason, remark, locked, recycled_at, recycle_claim, tags,
+			sec_group_ids, ssh_key_ids,
+			hvm_boot_order, hvm_nic_driver, hvm_vnc_keymap, hvm_acceleration, hvm_enable_tuntap, hvm_enable_ppp,
+			ddns_enabled, ddns_record, vpc_id, vpc_ipv4, vpc_ipv6, vpc_mac, backup_limit, cpu_policy_id, bandwidth_policy_id, vnc_password, disk_options, data_disk_options, traffic_bill_type, traffic_cycle_start, vpc_nics
+		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO containers (
+			id, uuid, name, virtualization, lxc_name, kvm_name, disk_image, storage_pool_id, storage_path, mac_address, template,
+			node_id, node_local_id,
+			vcpu, cpu_percent, ram_mb, disk_gb, network_bw_mbps, network_down_mbps, network_up_mbps,
+			monthly_traffic_gb, traffic_mode, traffic_in_gb,
+			traffic_out_gb, traffic_used_rx, traffic_used_tx, traffic_reset_date,
+			io_speed_mbps, io_read_mbps, io_write_mbps,
+			status, restore_on_host_boot, auto_start, ip, lan_ipv4_mode, lan_interface, lan_ipv4_address, lan_ipv4_prefix_len, lan_ipv4_gateway,
+			ipv6, ipv6_prefix_len, ipv6_interface, vnc_port, ssh_port, ssh_password,
+			ssh_host_key, port_mapping_limit, snapshot_limit, created_at, expires_at,
+			snapshot_schedule_enabled, snapshot_schedule_interval_hours, snapshot_schedule_time,
+			snapshot_schedule_last_run, snapshot_schedule_next_run, snapshot_schedule_created_by,
+			policy_blocked, policy_blocked_reason, policy_blocked_at,
+			firewall_enabled, firewall_default_action, firewall_rules, allowed_image_ids, image_limit_configured,
+			tenant, cloud_init_user_data, data_disk_gb, data_disk_mount_path,
+			rescue_enabled, rescue_iso_id, rescue_iso_path, optional_iso_id, optional_iso_path, root_volume_id, data_volume_ids,
+			suspended, suspended_at, suspended_reason, remark, locked, recycled_at, recycle_claim, tags,
+			sec_group_ids, ssh_key_ids,
+			hvm_boot_order, hvm_nic_driver, hvm_vnc_keymap, hvm_acceleration, hvm_enable_tuntap, hvm_enable_ppp,
+			ddns_enabled, ddns_record, vpc_id, vpc_ipv4, vpc_ipv6, vpc_mac, backup_limit, cpu_policy_id, bandwidth_policy_id, vnc_password, disk_options, data_disk_options, traffic_bill_type, traffic_cycle_start, vpc_nics
+		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $60, $61, $62, $63, $64, $65, $66, $67, $68, $69, $70, $71, $72, $73, $74, $75, $76, $77, $78, $79, $80, $81, $82, $83, $84, $85, $86, $87, $88, $89, $90, $91, $92, $93, $94, $95, $96, $97, $98, $99, $100, $101, $102, $103, $104, $105, $106)"
+internal/config/store_db.go,1356,true,7,141,148,02cd8a89d049d2dd293f760ca81e0a4c5f1c4316134ea14f2c81c50830398e90,36d3bcdd6809f1679ff6cec88daebd1b33013479509d0a296e9c6f2dc2c094d5,"INSERT INTO port_mappings(container_id, position, container_port, host_port, host_ip, protocol, description)
+				VALUES (?, ?, ?, ?, ?, ?, ?)","INSERT INTO port_mappings(container_id, position, container_port, host_port, host_ip, protocol, description)
+				VALUES ($1, $2, $3, $4, $5, $6, $7)"
+internal/config/store_db.go,1362,true,7,138,145,6cb6c7d8fdc894426277cb6cb1541205996360c2913c5360af241ea985bdd53d,1553305e0b24fdc2e06ae92484428ef35a885ae5486e9a01053d573f00a1f1bc,"INSERT INTO container_public_ipv4s(container_id, position, address, interface, prefix_len, gateway, rdns)
+				VALUES (?, ?, ?, ?, ?, ?, ?)","INSERT INTO container_public_ipv4s(container_id, position, address, interface, prefix_len, gateway, rdns)
+				VALUES ($1, $2, $3, $4, $5, $6, $7)"
+internal/config/store_db.go,1368,true,6,128,134,5873517592ae595941da6b168d62fa3e1728638fa037af6a466042444e55c6ab,27792d5e1fe759f2df8723d03e79fda071d83c0ef08a4baa35ec5dbeaf68a746,"INSERT INTO container_ipv6_addresses(container_id, position, address, prefix_len, interface, rdns)
+				VALUES (?, ?, ?, ?, ?, ?)","INSERT INTO container_ipv6_addresses(container_id, position, address, prefix_len, interface, rdns)
+				VALUES ($1, $2, $3, $4, $5, $6)"
+internal/config/store_db.go,1380,false,1,23,24,42323a9902133a1f88c27c99d2af1a20f97cb2a79e853288f680c7f5373d7457,e833f25360302f428e3425bb3c9808663a885c42ce72204f74e15dd13d39d375," WHERE container_id = ?"," WHERE container_id = $1"
+internal/config/store_db.go,1393,true,1,35,36,338e42b9669f4e9586b8da0e300b6a3a9b9cdeb6ee08220d81fee36ce21dc001,eb25cdb3bba446ed9290a6fc9be1f6b2b8aade9f0c5fd3cb6645f8cc16c8cfc9,DELETE FROM containers WHERE id = ?,DELETE FROM containers WHERE id = $1
+internal/config/store_db.go,1400,true,1,59,60,0ed0615e660df7444259b1cc6e30ead1c0c7864c5d5e98bbb65267ad0de88078,6e5e180bd8c2dc6eb705182d13038437b568227bca3b90d06096597928ba6c3e,DELETE FROM container_access_links WHERE container_uuid = ?,DELETE FROM container_access_links WHERE container_uuid = $1
+internal/config/store_db.go,1403,true,3,105,108,781ea29161300ce224dd95a2dd431cf959a701c6a8ac326c437950d51c506d8a,719521647500e1639a8399df626acb5eaddf88b2f9f6480302bc975515042e2f,"INSERT INTO container_access_links (container_uuid, access_code, access_code_password)
+		VALUES (?, ?, ?)","INSERT INTO container_access_links (container_uuid, access_code, access_code_password)
+		VALUES ($1, $2, $3)"
+internal/config/store_db.go,1448,true,1,34,35,4375d9c4efa7db5ac08255d34de976c77457d40f3fc3562420f9d1d35b05152f,3a582634e82c0f96491e2e1d8c5895f45fddf434b96424d0074d29549afcd037,DELETE FROM sub_users WHERE id = ?,DELETE FROM sub_users WHERE id = $1
+internal/config/store_db.go,1483,true,18,327,354,da48808378689ac5d2e1afc7d9e9ab2aa8ec89f731e24900ce86d9f741684cdd,a8f254a34227b240706ad64bde1aa279ed262050e14ce22d4fd043087e4cbd78,"INSERT INTO sub_users(id, username, password, pass_hash, access_code, access_code_password, created_at, token_version, allowed_image_ids, image_limit_configured, role, tenant, email, totp_secret, totp_enabled, totp_backup_codes, totp_last_counter, totp_required)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO sub_users(id, username, password, pass_hash, access_code, access_code_password, created_at, token_version, allowed_image_ids, image_limit_configured, role, tenant, email, totp_secret, totp_enabled, totp_backup_codes, totp_last_counter, totp_required)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)"
+internal/config/store_db.go,1488,true,3,92,95,4d9238f0aba48b72a92aa98d55262b8c8e3839dcab3ca9e0246acdfcfd0f9b8f,5451cdfd8962f659db803c2f914471edc3f69903fee5acde385574db79c113e4,"INSERT INTO sub_user_container_names(sub_user_id, position, container_name) VALUES (?, ?, ?)","INSERT INTO sub_user_container_names(sub_user_id, position, container_name) VALUES ($1, $2, $3)"
+internal/config/store_db.go,1493,true,3,92,95,bc53fa59657aebc82729b2e257f8e0b67cbfc2d6274b919a3f9116d5b6226d23,a619e3162d9c2c84cf2bd7c40c87d4c4e3631411319496a10e6dbbef3d58ccae,"INSERT INTO sub_user_container_uuids(sub_user_id, position, container_uuid) VALUES (?, ?, ?)","INSERT INTO sub_user_container_uuids(sub_user_id, position, container_uuid) VALUES ($1, $2, $3)"
+internal/config/store_db.go,1503,false,1,22,23,30ef7864d77e237c8ba2cad3f0bdd7c1749427fdf776d0bfbb48753b686c1796,254d549d754e909616cef4cacd04570a377ae5dc71779d8d3229f15600a9c535," WHERE sub_user_id = ?"," WHERE sub_user_id = $1"
+internal/config/store_db.go,1514,true,1,34,35,4375d9c4efa7db5ac08255d34de976c77457d40f3fc3562420f9d1d35b05152f,3a582634e82c0f96491e2e1d8c5895f45fddf434b96424d0074d29549afcd037,DELETE FROM sub_users WHERE id = ?,DELETE FROM sub_users WHERE id = $1
+internal/config/store_db.go,1522,true,16,1230,1253,a50f486fb57498f225291c4378c2c70e97fb3dc93feb471191d4a894531c04b6,92fa16b96dd0b05c5c15056bf4bf1c5b017a3679bcd35df7bba352224b443ee7,"INSERT INTO api_keys(id, name, key_hash, key_fingerprint, prefix, ip_whitelist, created_at, last_used, scopes, expires_at, disabled, container_uuids, last_used_ip, rate_limit_per_minute, revoked_at, owner_sub_user_id)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name,
+		key_hash = CASE WHEN COALESCE(api_keys.key_fingerprint, '') <> '' AND COALESCE(EXCLUDED.key_fingerprint, '') = '' THEN api_keys.key_hash ELSE EXCLUDED.key_hash END,
+		key_fingerprint = COALESCE(NULLIF(EXCLUDED.key_fingerprint, ''), api_keys.key_fingerprint),
+		prefix = EXCLUDED.prefix, ip_whitelist = EXCLUDED.ip_whitelist, created_at = EXCLUDED.created_at,
+		last_used = GREATEST(api_keys.last_used, EXCLUDED.last_used), scopes = EXCLUDED.scopes,
+		expires_at = EXCLUDED.expires_at, disabled = EXCLUDED.disabled, container_uuids = EXCLUDED.container_uuids,
+		last_used_ip = CASE WHEN api_keys.last_used > EXCLUDED.last_used THEN api_keys.last_used_ip ELSE EXCLUDED.last_used_ip END,
+		rate_limit_per_minute = EXCLUDED.rate_limit_per_minute,
+		revoked_at = EXCLUDED.revoked_at, owner_sub_user_id = EXCLUDED.owner_sub_user_id
+		WHERE api_keys.deleted = 0 AND COALESCE(api_keys.revoked_at, '') = ''","INSERT INTO api_keys(id, name, key_hash, key_fingerprint, prefix, ip_whitelist, created_at, last_used, scopes, expires_at, disabled, container_uuids, last_used_ip, rate_limit_per_minute, revoked_at, owner_sub_user_id)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+		ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name,
+		key_hash = CASE WHEN COALESCE(api_keys.key_fingerprint, '') <> '' AND COALESCE(EXCLUDED.key_fingerprint, '') = '' THEN api_keys.key_hash ELSE EXCLUDED.key_hash END,
+		key_fingerprint = COALESCE(NULLIF(EXCLUDED.key_fingerprint, ''), api_keys.key_fingerprint),
+		prefix = EXCLUDED.prefix, ip_whitelist = EXCLUDED.ip_whitelist, created_at = EXCLUDED.created_at,
+		last_used = GREATEST(api_keys.last_used, EXCLUDED.last_used), scopes = EXCLUDED.scopes,
+		expires_at = EXCLUDED.expires_at, disabled = EXCLUDED.disabled, container_uuids = EXCLUDED.container_uuids,
+		last_used_ip = CASE WHEN api_keys.last_used > EXCLUDED.last_used THEN api_keys.last_used_ip ELSE EXCLUDED.last_used_ip END,
+		rate_limit_per_minute = EXCLUDED.rate_limit_per_minute,
+		revoked_at = EXCLUDED.revoked_at, owner_sub_user_id = EXCLUDED.owner_sub_user_id
+		WHERE api_keys.deleted = 0 AND COALESCE(api_keys.revoked_at, '') = ''"
+internal/config/store_db.go,1552,true,1,71,72,6f90b5b2faa9c298aab35c8009a44e90a5be29581a85c817d3d2c742ee9dfa6c,f6465871db1f326e5571f7bc2cd93e5df25eb247d4c586698637a89bfa6e754d," AND owner_sub_user_id = ? RETURNING id, COALESCE(NULLIF(name, ''), id)"," AND owner_sub_user_id = $1 RETURNING id, COALESCE(NULLIF(name, ''), id)"
+internal/config/store_db.go,1594,true,2,67,69,dc82ddefd8541653643100f6b2390a99092e9c7c58cd387136d49878dd11f228,4ad8496dae9f511177c9d614514c7b8bf5d3193aa60b556fbc06073d3c6554da," AND (? = '' OR owner_sub_user_id = ?) RETURNING COALESCE(name, '')"," AND ($1 = '' OR owner_sub_user_id = $2) RETURNING COALESCE(name, '')"
+internal/config/store_db.go,1624,true,3,91,94,16b48382e39f6cb93c1cc1afbfb2539f070c56d307a7d46dd125bf8354a4e066,36264d6271971b5e1694f4401c01a5adec25c984c279f17c4ef2afc6254d33d0,"INSERT INTO security_conntrack_snapshots (container_ip, line, captured_at) VALUES (?, ?, ?)","INSERT INTO security_conntrack_snapshots (container_ip, line, captured_at) VALUES ($1, $2, $3)"
+internal/config/store_db.go,1639,true,1,62,63,3e7c86345cf215b119e62e94a5d513428ddd61902ecbcca7078e351bdd5120b3,eee0ea2d84dbfc5930b201d5dc79fbbb8bf6da3d4ba7a395219f3c0775892446,DELETE FROM security_conntrack_snapshots WHERE captured_at < ?,DELETE FROM security_conntrack_snapshots WHERE captured_at < $1
+internal/config/store_db.go,1649,true,1,104,105,d085f48268c7ff822f66b7be4ca65fbb5ee680418000fcf8dc6ca0eb4bed6354,32b5af3f88209e875f86c3d959fe8861444922ef65bcc9930efd6e28cfe2adeb,SELECT line FROM security_conntrack_snapshots WHERE container_ip = ? ORDER BY captured_at DESC LIMIT 200,SELECT line FROM security_conntrack_snapshots WHERE container_ip = $1 ORDER BY captured_at DESC LIMIT 200
+internal/config/store_db.go,1691,true,11,175,188,ca1fe955bee3a243af7d7c13d3c19a8f9e715741db4fa82b216eade03a5bffaf,a96f6a57ba3b3c533416fac1e8f9c375d3c3916511cc353521bcf46c63e5f7f2,"INSERT INTO volumes (id, pool_id, kind, size_mb, attached_to_container_id, status, created_at, name, role, mount_path, disk_options)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO volumes (id, pool_id, kind, size_mb, attached_to_container_id, status, created_at, name, role, mount_path, disk_options)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)"
+internal/config/store_db.go,1712,true,10,166,177,80029a0b419f746dce69f753568a91d7fc052034dbbfb05fa5bba75d33712d88,7a0aa1f4e12287f857b5528791cf76d317b348157c212500d1cbe73c742159e6,"UPDATE volumes SET pool_id = ?, kind = ?, size_mb = ?, attached_to_container_id = ?, status = ?,
+		name = ?, role = ?, mount_path = ?, disk_options = ?
+		WHERE id = ?","UPDATE volumes SET pool_id = $1, kind = $2, size_mb = $3, attached_to_container_id = $4, status = $5,
+		name = $6, role = $7, mount_path = $8, disk_options = $9
+		WHERE id = $10"
+internal/config/store_db.go,1737,true,1,32,33,2b377d3b786df07a20947b06d60376f027d2343b6b858cffe1806afed3ec7807,9e10a472ac575a74bbe59582aa011cec2c8ab93fd87944a603ec104cba926f28,DELETE FROM volumes WHERE id = ?,DELETE FROM volumes WHERE id = $1
+internal/config/store_db.go,1755,true,2,71,73,6d36fd33a6caa33630dc810dc363db94b43ed9ca70b41b12d90f5b3519aa4f92,0ad9afa195348b14c78b7b2b02bc04777a270ee09b10f69424025a4e23e0b21a,SELECT id FROM volumes WHERE attached_to_container_id = ? AND role <> ?,SELECT id FROM volumes WHERE attached_to_container_id = $1 AND role <> $2
+internal/config/store_db.go,1769,true,1,32,33,2b377d3b786df07a20947b06d60376f027d2343b6b858cffe1806afed3ec7807,9e10a472ac575a74bbe59582aa011cec2c8ab93fd87944a603ec104cba926f28,DELETE FROM volumes WHERE id = ?,DELETE FROM volumes WHERE id = $1
+internal/config/store_db.go,1787,true,2,154,156,60966c8a395269d35d5f6626f71e1392f6206be1f685eb33a32c42d4b4db99a4,ffccc51c5294518f2a0bd0d657fb6fe07d6775af33522d93b6b2163cefc9cfd2,"SELECT id, pool_id, kind, size_mb, status, created_at, name, role, mount_path, disk_options
+		FROM volumes WHERE attached_to_container_id = ? AND role = ?","SELECT id, pool_id, kind, size_mb, status, created_at, name, role, mount_path, disk_options
+		FROM volumes WHERE attached_to_container_id = $1 AND role = $2"
+internal/config/store_db.go,1803,true,2,72,74,83c54229ad547c3c3ed32800c46a704a3cb19ff42a12048910d84441702c7660,937022fc7d62d1ab8851a960d8874f75fb89c8eb902edefa9f423c482ef7d814,"UPDATE volumes SET attached_to_container_id = 0, status = ? WHERE id = ?","UPDATE volumes SET attached_to_container_id = 0, status = $1 WHERE id = $2"
+internal/config/store_db.go,1863,true,1,145,146,36d6d263066487c1eacec059a92fd86b93c284ca1b082b23927fe8f9a36e040a,67847d1637a0fdbe2c39c253777a035cb5da53f3dd12c087c14052e3372e505a,"SELECT id, pool_id, kind, size_mb, attached_to_container_id, status, created_at,
+		name, role, mount_path, disk_options FROM volumes WHERE id = ?","SELECT id, pool_id, kind, size_mb, attached_to_container_id, status, created_at,
+		name, role, mount_path, disk_options FROM volumes WHERE id = $1"
+internal/config/store_db.go,1881,true,1,30,31,085c6ba1af016053d4b7afe42dde69658ec771718ec64ea4e51de574df783ace,1e339e959f8d2cdac13b3e2b452d2f718c0fd6cf6202d5c9139fb1afda123d29,DELETE FROM tasks WHERE id = ?,DELETE FROM tasks WHERE id = $1
+internal/config/store_db.go,1890,true,53,1101,1198,2792aa9ac244871a1dcdbef2cac7b949dffce9685be7a6794eb035582b3ba85e,3d64e65b708be6490eb578ebbc2cf43b73bcb31ad502ea96b92cbdae644db45c,"INSERT INTO tasks(
+			id, type, container_id, container_name, status, error, created_at, template_id, ""user"", ip, user_agent, node_id,
+			cfg_name, cfg_virtualization, cfg_template_id, cfg_vcpu, cfg_cpu_percent, cfg_ram_mb, cfg_disk_gb,
+			cfg_network_bw_mbps, cfg_network_down_mbps, cfg_network_up_mbps,
+			cfg_monthly_traffic_gb, cfg_traffic_mode, cfg_traffic_in_gb,
+			cfg_traffic_out_gb, cfg_io_speed_mbps, cfg_io_read_mbps, cfg_io_write_mbps,
+			cfg_management_port, cfg_port_mapping_count, cfg_assign_nat, cfg_lan_ipv4_mode, cfg_lan_interface,
+			cfg_lan_ipv4_address, cfg_lan_ipv4_prefix_len, cfg_lan_ipv4_gateway, cfg_snapshot_limit, cfg_backup_limit,
+			cfg_assign_ipv4, cfg_ipv4_count, cfg_public_ipv4s, cfg_assign_ipv6, cfg_ipv6_count, cfg_ipv6_addresses,
+			cfg_ssh_auth_mode, cfg_ssh_password, cfg_ssh_public_key, cfg_allowed_image_ids, cfg_image_limit_configured, cfg_expires_at, cfg_disk_options, cfg_create_options
+		) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO tasks(
+			id, type, container_id, container_name, status, error, created_at, template_id, ""user"", ip, user_agent, node_id,
+			cfg_name, cfg_virtualization, cfg_template_id, cfg_vcpu, cfg_cpu_percent, cfg_ram_mb, cfg_disk_gb,
+			cfg_network_bw_mbps, cfg_network_down_mbps, cfg_network_up_mbps,
+			cfg_monthly_traffic_gb, cfg_traffic_mode, cfg_traffic_in_gb,
+			cfg_traffic_out_gb, cfg_io_speed_mbps, cfg_io_read_mbps, cfg_io_write_mbps,
+			cfg_management_port, cfg_port_mapping_count, cfg_assign_nat, cfg_lan_ipv4_mode, cfg_lan_interface,
+			cfg_lan_ipv4_address, cfg_lan_ipv4_prefix_len, cfg_lan_ipv4_gateway, cfg_snapshot_limit, cfg_backup_limit,
+			cfg_assign_ipv4, cfg_ipv4_count, cfg_public_ipv4s, cfg_assign_ipv6, cfg_ipv6_count, cfg_ipv6_addresses,
+			cfg_ssh_auth_mode, cfg_ssh_password, cfg_ssh_public_key, cfg_allowed_image_ids, cfg_image_limit_configured, cfg_expires_at, cfg_disk_options, cfg_create_options
+		) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $50, $51, $52, $53)"
+internal/config/store_db.go,1915,true,3,70,73,0bc7456acb2e418b96343b4b6817954a6040ff5f3264a33bf238c4b0af3f9ebc,c46bd361baab7c4bce93e10a88147545edcd014a718f48e6298955ae05ab68b1,"INSERT INTO task_extra_ports(task_id, position, port) VALUES (?, ?, ?)","INSERT INTO task_extra_ports(task_id, position, port) VALUES ($1, $2, $3)"
+internal/config/store_db.go,1920,true,6,133,139,5ad0dde94033b397ccedc94b3cc592cc0a8b441f097dd5f39542c5b9da248af3,d99f205bfda7c98c79b93b130069681955d36a096c88daa867a47582b177bd9b,"INSERT INTO task_nat_port_mappings(task_id, position, host_port, container_port, protocol, description)
+				VALUES (?, ?, ?, ?, ?, ?)","INSERT INTO task_nat_port_mappings(task_id, position, host_port, container_port, protocol, description)
+				VALUES ($1, $2, $3, $4, $5, $6)"
+internal/config/store_db.go,1933,false,1,18,19,03cc3a16276b8b3bfc10b115a4f3b37121bf9d51014780a9b3fd674f28c20ac9,9ee01bd972d9058556d1467d7b733d4f41f0aaf39ac4b798b96b910cef497ddc," WHERE task_id = ?"," WHERE task_id = $1"
+internal/config/store_db.go,1944,true,1,30,31,085c6ba1af016053d4b7afe42dde69658ec771718ec64ea4e51de574df783ace,1e339e959f8d2cdac13b3e2b452d2f718c0fd6cf6202d5c9139fb1afda123d29,DELETE FROM tasks WHERE id = ?,DELETE FROM tasks WHERE id = $1
+internal/config/store_db.go,1950,true,5,86,91,fbbbb0929cdc558639ba55bcb7e583d48284d47d05c2a6e0c8069c05ac26b137,97badac6cc04624684ba23629f5c5574dd6b1dd4478e0bf2e6e1fee8db264eb3,"INSERT INTO login_logs(time, username, ip, user_agent, success) VALUES (?, ?, ?, ?, ?)","INSERT INTO login_logs(time, username, ip, user_agent, success) VALUES ($1, $2, $3, $4, $5)"
+internal/config/store_db.go,2083,true,1,90,91,bf64a757a35add3e758b58f6130fe610412e4f668ad9efce45b44a42b9c29e84,e13454bdd32ead6e443065fa7939344e8fedffc827dafd5b1e4ed9dac93c2833,DELETE FROM audit_logs WHERE id < (SELECT id FROM audit_logs ORDER BY id OFFSET ? LIMIT 1),DELETE FROM audit_logs WHERE id < (SELECT id FROM audit_logs ORDER BY id OFFSET $1 LIMIT 1)
+internal/config/store_db.go,2110,true,1,95,96,493d8334ddf16b5ee567b07f1e4b7e2a1c9ae547f6b90446ed9ba04e8839c7d8,e36e2d03476237bf0eb023d66f7dc6fb34124ba4cb6b153c8e0b6cdc2744b2c9,DELETE FROM audit_logs WHERE id < (SELECT id FROM audit_logs ORDER BY id DESC OFFSET ? LIMIT 1),DELETE FROM audit_logs WHERE id < (SELECT id FROM audit_logs ORDER BY id DESC OFFSET $1 LIMIT 1)
+internal/config/store_db.go,2138,true,12,181,196,15a703b4121245bb0296cdcc260a92afd911cb786fd545150828b09b81fc078f,4d40c3ecdcc044cda72e9871bb8929c2ab89d9791834a34fcf11cee55cf108ba,"INSERT INTO audit_logs(time, action, target, detail, ""user"", ip, user_agent, success_set, success, error, prev_hash, hash)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id","INSERT INTO audit_logs(time, action, target, detail, ""user"", ip, user_agent, success_set, success, error, prev_hash, hash)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id"
+internal/config/store_db.go,2157,true,5,86,91,fbbbb0929cdc558639ba55bcb7e583d48284d47d05c2a6e0c8069c05ac26b137,97badac6cc04624684ba23629f5c5574dd6b1dd4478e0bf2e6e1fee8db264eb3,"INSERT INTO login_logs(time, username, ip, user_agent, success) VALUES (?, ?, ?, ?, ?)","INSERT INTO login_logs(time, username, ip, user_agent, success) VALUES ($1, $2, $3, $4, $5)"
+internal/config/store_db.go,2162,true,1,91,92,9ebff149e546c7475939c179515d34f86d75bc3004fed4b68cb762fbf25f561e,dfcc17d988367907e2985a30de6ce92c0e9068ffae7190fbfd0a58c89ea878a8,DELETE FROM login_logs WHERE id NOT IN (SELECT id FROM login_logs ORDER BY id DESC LIMIT ?),DELETE FROM login_logs WHERE id NOT IN (SELECT id FROM login_logs ORDER BY id DESC LIMIT $1)
+internal/config/store_db.go,2171,true,2,60,62,93cf7e78da52f06e5bdc10832e4ff0444b2453ffc612969a2e9231a4e097c1bc,020a4a1b23341bf38c2577c74d0c2785066f55212c2bc506334a6253684046f5,"INSERT INTO enabled_images(position, image_id) VALUES (?, ?)","INSERT INTO enabled_images(position, image_id) VALUES ($1, $2)"
+internal/config/store_db.go,2180,true,1,34,35,c5c8c58dd5d8febf5c733a5f032df78b400fcf639476d8aa00568b678eb6f422,d9e2c14725325a87fa1666eea722fd239fb087b1ab3cab736e8b7bafab0499cc,DELETE FROM snapshots WHERE id = ?,DELETE FROM snapshots WHERE id = $1
+internal/config/store_db.go,2187,true,10,173,184,e1e1447315dea63da6f04e174abc402177700eb8b36caf7a0354733ef92a9f4e,41f61da10cf024008ec70618704e4b685d87f01b16994ba513744d4ede77ea0a,"INSERT INTO snapshots(id, container_id, container_name, lxc_name, created_at, created_by, scheduled, path, size_bytes, block_volumes)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)","INSERT INTO snapshots(id, container_id, container_name, lxc_name, created_at, created_by, scheduled, path, size_bytes, block_volumes)
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)"
+internal/config/store_db.go,2239,true,1,30,31,a27f26f8eb5fa3ff0bbb0e4b865bc753b8e23856c11895df754acbd4cf59cfda,a8905834bb951e35ebea382e285fe5305deeed9848577d9ab4c6cfd6dec4456e,DELETE FROM nodes WHERE id = ?,DELETE FROM nodes WHERE id = $1
+internal/config/store_db.go,2248,true,1,30,31,a27f26f8eb5fa3ff0bbb0e4b865bc753b8e23856c11895df754acbd4cf59cfda,a8905834bb951e35ebea382e285fe5305deeed9848577d9ab4c6cfd6dec4456e,DELETE FROM nodes WHERE id = ?,DELETE FROM nodes WHERE id = $1
+internal/config/store_db.go,2783,true,4,143,147,c6dcd056979bc70958bd080bbc1ae359ebef62db912b9ce2f0b46afa477e2337,69e6c184d05458b0b2763942a070c33783b2520d191a3dca8c6e9bf5a9653f7c,"UPDATE api_keys SET key_hash = ?, key_fingerprint = ? WHERE deleted = 0 AND id = ? AND key_hash = ? AND COALESCE(key_fingerprint, '') = '' AND ","UPDATE api_keys SET key_hash = $1, key_fingerprint = $2 WHERE deleted = 0 AND id = $3 AND key_hash = $4 AND COALESCE(key_fingerprint, '') = '' AND "
+internal/config/store_db.go,2802,true,4,153,157,5fae0db8f98bf4c982a8758df73d2c3e070b07575e8d03485dd3e5fe5fa63ab8,9d67d4be5eb82defa4b67551b615dd6ad064b03a8e04d0da166e6c04d309e1ea,"UPDATE api_keys SET last_used = ?, last_used_ip = COALESCE(NULLIF(?, ''), last_used_ip) WHERE deleted = 0 AND id = ? AND COALESCE(last_used, '') < ? AND ","UPDATE api_keys SET last_used = $1, last_used_ip = COALESCE(NULLIF($2, ''), last_used_ip) WHERE deleted = 0 AND id = $3 AND COALESCE(last_used, '') < $4 AND "
+internal/config/store_meta.go,382,true,2,103,105,794b4738d700ca40882a388cb0cd56f58dc1fdb3dafbeaa0f51432c492a920ae,5fd360105980ba64fba6a5373c46cdfda6acca8de13de506e52f620cd15bd1de,"INSERT INTO app_meta(key, value) VALUES (?, ?)
+			ON CONFLICT(key) DO UPDATE SET value = excluded.value","INSERT INTO app_meta(key, value) VALUES ($1, $2)
+			ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+internal/config/store_meta.go,391,true,1,34,35,c79b4c1ce5db9ad7ea10edc6b85c894a21d4cf54a09776d82707a70c0eb8ea56,1fee833a1e4fada6262db94ecffe8785566fd102e71a255e794de12a6b8473ae,DELETE FROM app_meta WHERE key = ?,DELETE FROM app_meta WHERE key = $1
+internal/config/store_postgres.go,332,false,1,40,41,22dd10122888c702ea999c8df0d6d8890cb302b3a1311fea12e236cd73945c89,a97f2335763df14151752e372b81ed6ba9d47c1fcfa33f435edd966c49327b89,SELECT pg_try_advisory_lock(hashtext(?)),SELECT pg_try_advisory_lock(hashtext($1))
+internal/config/store_postgres.go,338,false,1,38,39,f1ff976274eefb981031e3c74a57bc4690aed20291dc362684d426d5c3154b64,511a43a78b68d9fa418e930c0dc048c55d54cbc288242eb96f2deafb886c98a0,SELECT pg_advisory_unlock(hashtext(?)),SELECT pg_advisory_unlock(hashtext($1))
+internal/config/store_rows.go,543,true,1,59,60,0ed0615e660df7444259b1cc6e30ead1c0c7864c5d5e98bbb65267ad0de88078,6e5e180bd8c2dc6eb705182d13038437b568227bca3b90d06096597928ba6c3e,DELETE FROM container_access_links WHERE container_uuid = ?,DELETE FROM container_access_links WHERE container_uuid = $1
+internal/config/store_rows.go,565,true,1,59,60,0ed0615e660df7444259b1cc6e30ead1c0c7864c5d5e98bbb65267ad0de88078,6e5e180bd8c2dc6eb705182d13038437b568227bca3b90d06096597928ba6c3e,DELETE FROM container_access_links WHERE container_uuid = ?,DELETE FROM container_access_links WHERE container_uuid = $1
+internal/config/store_rows.go,583,true,1,59,60,0ed0615e660df7444259b1cc6e30ead1c0c7864c5d5e98bbb65267ad0de88078,6e5e180bd8c2dc6eb705182d13038437b568227bca3b90d06096597928ba6c3e,DELETE FROM container_access_links WHERE container_uuid = ?,DELETE FROM container_access_links WHERE container_uuid = $1
+internal/config/store_rows.go,749,true,1,34,35,c5c8c58dd5d8febf5c733a5f032df78b400fcf639476d8aa00568b678eb6f422,d9e2c14725325a87fa1666eea722fd239fb087b1ab3cab736e8b7bafab0499cc,DELETE FROM snapshots WHERE id = ?,DELETE FROM snapshots WHERE id = $1
+internal/config/task_history.go,73,true,16,559,582,38232d182b5be035b0fe5205b026406d07ee7f5aba6f6fe206661ac481f5628e,1bfb689ff616527e8eb177991815ff061aaabfdbc4b2c43444d775146882ec33,")
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT(id) DO UPDATE SET
+			type = excluded.type, container_id = excluded.container_id, container_name = excluded.container_name,
+			status = excluded.status, error = excluded.error, stage = excluded.stage, stage_detail = excluded.stage_detail,
+			percent = excluded.percent, ""user"" = excluded.""user"", ip = excluded.ip, user_agent = excluded.user_agent,
+			created_at = excluded.created_at, started_at = excluded.started_at, ended_at = excluded.ended_at,
+			duration_ms = excluded.duration_ms",")
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+		ON CONFLICT(id) DO UPDATE SET
+			type = excluded.type, container_id = excluded.container_id, container_name = excluded.container_name,
+			status = excluded.status, error = excluded.error, stage = excluded.stage, stage_detail = excluded.stage_detail,
+			percent = excluded.percent, ""user"" = excluded.""user"", ip = excluded.ip, user_agent = excluded.user_agent,
+			created_at = excluded.created_at, started_at = excluded.started_at, ended_at = excluded.ended_at,
+			duration_ms = excluded.duration_ms"
+internal/config/task_history.go,101,true,4,79,83,f095ffa79832f1459083521e473bf7009816f626fac2908220b8821a32f3ccf0,45ec1a922d4ce16954ccab18fe2f5df0a3f5b8bcc652cf75cf93c21ea2dc2084,"INSERT INTO task_logs (task_id, level, message, created_at) VALUES (?, ?, ?, ?)","INSERT INTO task_logs (task_id, level, message, created_at) VALUES ($1, $2, $3, $4)"
+internal/config/task_history.go,187,true,2,51,53,535ef393b747f409f8c15e09b3278e6effafd7e5f40ed194c060fa9504f26e44,5f4f63c4ab9ad1c687a4c4c4f453b700d47445fe9ac8862d95d362db95b1a945," ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?"," ORDER BY created_at DESC, id DESC LIMIT $1 OFFSET $2"
+internal/config/task_history.go,219,true,1,31,32,724667d47d2e0aedbbd70f6c8ff4a51278683275269739ba4c35482e15bd8231,8c5287f11994a228577e25d653be9142a8b3b39af69fad97d9742d9d243ac16e," FROM task_history WHERE id = ?"," FROM task_history WHERE id = $1"
+internal/config/task_history.go,237,true,1,82,83,d8f5b29ea3d5ccd74d7acc71a58ff7ab74efe155a443133103b45a280f780e03,aeca83a15397e4736e70b8057f2f1230b75f9cd5ab1cb2f69967ecb8be66c87b,"SELECT level, message, created_at FROM task_logs WHERE task_id = ? ORDER BY id ASC","SELECT level, message, created_at FROM task_logs WHERE task_id = $1 ORDER BY id ASC"
+internal/config/task_history.go,335,true,1,115,116,bd451fb5c11723aa89ec8ce5b8e075391f8ef622e3d3691437774d1996fd33ae,a94751e02abdbd92942edbaef4d46c1a62d2326123038a9538ad7f60f68987a4,"DELETE FROM task_history WHERE id NOT IN (
+		SELECT id FROM task_history ORDER BY created_at DESC, id DESC LIMIT ?)","DELETE FROM task_history WHERE id NOT IN (
+		SELECT id FROM task_history ORDER BY created_at DESC, id DESC LIMIT $1)"
+internal/config/webhook_deliveries.go,92,true,11,73,86,9c42545f8d56564ef27eb5943b45eaacab15a314d23300d2e614e4da87346e98,db6f273e87bcf55c3d80885f59bd6df5c3b0f843c24900052cfaa57696b298a1,")
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT(id) DO NOTHING",")
+		VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+		ON CONFLICT(id) DO NOTHING"
+internal/config/webhook_deliveries.go,113,true,2,94,96,fa8a01ccd899d45f3e4e70ed3234ad0b4d97e046943afe1790967b4e35077f74,276ebe6c76a9845713a12a1bc7fe3db530bfc48673e1750e61c33dcad4f2aa54," FROM webhook_deliveries
+		WHERE subscription_id = ? ORDER BY created_at DESC, id DESC LIMIT ?"," FROM webhook_deliveries
+		WHERE subscription_id = $1 ORDER BY created_at DESC, id DESC LIMIT $2"
+internal/config/webhook_deliveries.go,151,true,2,149,151,22d61bc6554dd1902b412bcadc8fe2b39e1181a25ce9baec7b9b00763ac5572b,2a4063ad6eaf7ac4c1f5244e52eaa6a165fc948aaa79ddf5ddf7d550831a09a8,"DELETE FROM webhook_deliveries
+		WHERE created_at < ?
+		   OR id NOT IN (SELECT id FROM webhook_deliveries ORDER BY created_at DESC, id DESC LIMIT ?)","DELETE FROM webhook_deliveries
+		WHERE created_at < $1
+		   OR id NOT IN (SELECT id FROM webhook_deliveries ORDER BY created_at DESC, id DESC LIMIT $2)"
+internal/ha/ha.go,229,true,1,100,101,00d5593d94781667b03a04ed6de449a7cb5ef20ce044beff9042d71d97893a6a,01a0da3d20beea1aa6c0fbd9e9affebca7929772a82936aa7e5053aac2ae7ae2,"INSERT INTO ha_instances (id, status, last_heartbeat, version, started_at)
+		VALUES (?, 'follower', ","INSERT INTO ha_instances (id, status, last_heartbeat, version, started_at)
+		VALUES ($1, 'follower', "
+internal/ha/ha.go,230,true,2,230,232,3b145efa0001054d110a0722d791e4856e11616a62b156213d8a273150244a46,c5ce8d2116dd80d0239217e4fbb84958bff8d86facb0169a8f68308d983b623e,", ?, ?)
+		ON CONFLICT (id) DO UPDATE SET last_heartbeat = EXCLUDED.last_heartbeat,
+			status = 'follower', version = EXCLUDED.version, started_at = EXCLUDED.started_at
+		WHERE ha_instances.started_at = EXCLUDED.started_at OR NOT (",", $1, $2)
+		ON CONFLICT (id) DO UPDATE SET last_heartbeat = EXCLUDED.last_heartbeat,
+			status = 'follower', version = EXCLUDED.version, started_at = EXCLUDED.started_at
+		WHERE ha_instances.started_at = EXCLUDED.started_at OR NOT ("
+internal/ha/ha.go,253,true,3,164,167,7b8b422c09c343eb2b26422d20e26b9b51fb14807ff9162511d043ceacba71e7,93f288e2b511822b1cda0e0a52060d0e288ed9814a42dceecf9b6ba153da6e9b,"WITH removed AS (
+		DELETE FROM ha_instances WHERE id = ? AND started_at = ? RETURNING id
+	) DELETE FROM ha_locks WHERE id = ? AND owner IN (SELECT id FROM removed)","WITH removed AS (
+		DELETE FROM ha_instances WHERE id = $1 AND started_at = $2 RETURNING id
+	) DELETE FROM ha_locks WHERE id = $3 AND owner IN (SELECT id FROM removed)"
+internal/ha/ha.go,268,true,1,39,40,f0d5a7244e4c24d96ca07b877e95634810abc90b5b1ea9c50bc8cf80cb9d785c,f0c9459b1bab6a56b0f8e653d049fb1d8160e42b58f5f7b3d55c40d4d8f3e553,"
+		WHERE id = ? AND status <> 'offline'","
+		WHERE id = $1 AND status <> 'offline'"
+internal/ha/ha.go,311,true,2,110,112,f42638a8bbf6a489c860703d2f419b71e121c6cba5d24e0ed8be09c422e860f0,b1ba4693d084427b10584e524a80ca8a7b6ffadb5308e1e342a56a9809b20a3c,"WITH eligible AS (
+		SELECT 1 WHERE NOT ?::boolean OR EXISTS (
+			SELECT 1 FROM ha_instances WHERE id = ? AND ","WITH eligible AS (
+		SELECT 1 WHERE NOT $1::boolean OR EXISTS (
+			SELECT 1 FROM ha_instances WHERE id = $2 AND "
+internal/ha/ha.go,313,true,3,176,179,4cce59c6b437c3cebdf9d16daea43ed015cfb5391aa5414dfc44b2bb9acbbb3e,d976d12eeb81e29650947544fea8a204624eefed933146658d00d740d0288b3e," FOR UPDATE
+		)
+	), lease AS (
+		INSERT INTO ha_locks (id, owner, expires_at)
+		SELECT ?, ?, to_char((statement_timestamp() + ? * interval '1 microsecond') AT TIME ZONE 'UTC', "," FOR UPDATE
+		)
+	), lease AS (
+		INSERT INTO ha_locks (id, owner, expires_at)
+		SELECT $1, $2, to_char((statement_timestamp() + $3 * interval '1 microsecond') AT TIME ZONE 'UTC', "
+internal/ha/ha.go,343,true,4,236,240,e8a2ab8c81dca91ace83a56544ba8bcf01d46425923e99df4e858367d3320d29,4ff8b44bb69191644e2d0532df3b884073da9c317b4ac29fb46008a2d46bdd83," + ? * interval '1 microsecond') AS valid_until
+			FROM ha_locks l LEFT JOIN ha_instances i ON l.id = ? AND i.id = l.owner
+			WHERE l.id = ? AND (l.id <> ? OR i.status <> 'offline')) AS leases
+		WHERE valid_until > statement_timestamp()"," + $1 * interval '1 microsecond') AS valid_until
+			FROM ha_locks l LEFT JOIN ha_instances i ON l.id = $2 AND i.id = l.owner
+			WHERE l.id = $3 AND (l.id <> $4 OR i.status <> 'offline')) AS leases
+		WHERE valid_until > statement_timestamp()"
+internal/ha/ha.go,371,true,2,47,49,0959a5853ac6e9a3c3218e6ac4af036da48955c10e041b95e0eacae570b2910d,e9bc9e0c2db6481d5ed0ab8867b31ea5e1c423493efee9afdfd9ce8a36f27710,DELETE FROM ha_locks WHERE id = ? AND owner = ?,DELETE FROM ha_locks WHERE id = $1 AND owner = $2
+internal/ha/ha.go,422,true,2,211,213,e9b6fbf514b2d04f71c51fd026e596cddd3b235784fe9abfd859ff0b26105f2b,698d9218003ca9061c452ba8d3e516a0aaa0fc8ba780a4246c6ddefcc1b3872b," > statement_timestamp() THEN 'leader'
+			ELSE 'follower' END,
+		last_heartbeat, version, started_at
+		FROM ha_instances LEFT JOIN ha_locks l ON l.id = ? AND l.owner = ha_instances.id
+		WHERE NOT ?::boolean OR ("," > statement_timestamp() THEN 'leader'
+			ELSE 'follower' END,
+		last_heartbeat, version, started_at
+		FROM ha_instances LEFT JOIN ha_locks l ON l.id = $1 AND l.owner = ha_instances.id
+		WHERE NOT $2::boolean OR ("
+internal/node/node.go,173,true,1,122,123,fb4010d5f4fe7bcd02c8d661f720846fc70f2f93f4b43425a4c7fc49487ecc50,a991b5c4529b3b1cf1e315514886ad4379e00f5b83bd480ad1095aae6072925a,"UPDATE node_leases
+		SET in_progress = 1
+		WHERE expires_at < ? AND in_progress = 0
+		RETURNING node_id, token, expires_at","UPDATE node_leases
+		SET in_progress = 1
+		WHERE expires_at < $1 AND in_progress = 0
+		RETURNING node_id, token, expires_at"
+internal/node/node.go,207,true,1,41,42,ad569afd6f0bf16a88dec170491915bf7b2d41edbeed94593c1c45a3d749dfc5,8b1e3b27e3db14592ebf07a329828da269af5aee7780a96432beac8c51a03f5c,DELETE FROM node_leases WHERE node_id = ?,DELETE FROM node_leases WHERE node_id = $1
+internal/node/node.go,347,true,3,198,201,68dc4243573326ae1a4ed91291960f2456b987bb7045a10be54fbd95bff17d62,ff6c2dbd5dcc8feca2245902da1de9c1b1de6184a4697c38e4c62f4da2fc6760,"INSERT INTO node_leases (node_id, token, expires_at, in_progress)
+		VALUES (?, ?, ?, 0)
+		ON CONFLICT(node_id) DO UPDATE SET token = excluded.token, expires_at = excluded.expires_at, in_progress = 0","INSERT INTO node_leases (node_id, token, expires_at, in_progress)
+		VALUES ($1, $2, $3, 0)
+		ON CONFLICT(node_id) DO UPDATE SET token = excluded.token, expires_at = excluded.expires_at, in_progress = 0"
+internal/node/node.go,367,true,1,47,48,6e59ce693b28f24c6b6e01c3e7ca729a55cb4babffb005793fb3aeae799d256a,c65f256ee3e174f28e4532f25cce20ced61549b9c68efa00cc7027e004d4538b,SELECT token FROM node_leases WHERE node_id = ?,SELECT token FROM node_leases WHERE node_id = $1
