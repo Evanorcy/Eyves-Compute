@@ -38,7 +38,9 @@
 use csv::ReaderBuilder;
 use eyves_configstore::panel_access::{self, ForwardedClientHeaders};
 use eyves_configstore::ssl_paths::{self as ssl, SslPathEnv};
-use eyves_configstore::{node_token, normalize, secrets_at_rest, store_batch, store_cells, store_meta};
+use eyves_configstore::{
+    node_token, normalize, secret_registry, secrets_at_rest, store_batch, store_cells, store_meta,
+};
 use eyves_core::{cfg_model::PanelAccessPolicy, gofilepath, gohex, gojson, gostr};
 use eyves_core::gostrings::trim_space;
 use std::collections::BTreeMap;
@@ -1627,4 +1629,55 @@ fn normalize_rows_match_go() {
         "normalize.csv op distribution changed shape"
     );
     assert_eq!(rows.len(), 164, "the recorded corpus moved; regenerate rather than adjust this count");
+}
+
+// ---------------------------------------------------------------------------
+// RS-05b-3-r: secret_registry.go (the one table app_meta's secret lists come from)
+// ---------------------------------------------------------------------------
+
+/// `SecretFieldPaths` / `AtRestSecretMetaKeys` / `AtRestJSONSecretFields` / `SecretFieldPaths`'s pairing
+/// with each row's `MetaKey` and `JSONName`, plus the `dups` precondition that keeps the dedup arm
+/// unreachable.
+///
+/// The `entry` rows are the only ones that pin *which* names belong to *which* document: `paths` and
+/// `jsonfields` separately stay consistent with a port that shuffled the pairing, and a shuffled pairing is
+/// a credential that gets stored as plaintext while the panel still reports it encrypted.
+#[test]
+fn secret_registry_rows_match_go() {
+    let rows = records("secret_registry.csv");
+    let mut failures = Vec::new();
+    let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+    for (i, row) in rows.iter().enumerate() {
+        let a = cell(row, 1);
+        let input = format!("op={} a={}", row[0], row[1]);
+        let got = match row[0].as_str() {
+            "paths" => secret_registry::secret_field_paths().join("\u{1f}"),
+            "metakeys" => secret_registry::at_rest_secret_meta_keys().join("\u{1f}"),
+            "dups" => secret_registry::duplicate_json_field_pairs().to_string(),
+            "entry" => match secret_registry::secret_field_for(&a) {
+                Some(e) => vec![e.path, e.meta_key, e.json_name].join("\u{1f}"),
+                None => "-".to_string(),
+            },
+            "jsonfields" => {
+                let f = secret_registry::at_rest_json_secret_fields(&a);
+                format!("{} {}", f.len(), f.join("\u{1f}"))
+            }
+            other => panic!("row {i}: unknown op {other:?}"),
+        };
+        want(&mut failures, i, "out", esc(&got), row[2].clone(), &input);
+        *seen.entry(row[0].clone()).or_default() += 1;
+    }
+    report("secret_registry.csv", &failures);
+    assert_eq!(
+        seen,
+        BTreeMap::from([
+            ("paths".to_string(), 1),
+            ("metakeys".to_string(), 1),
+            ("dups".to_string(), 1),
+            ("entry".to_string(), 38),
+            ("jsonfields".to_string(), 19),
+        ]),
+        "secret_registry.csv op distribution changed shape"
+    );
+    assert_eq!(rows.len(), 60, "the recorded corpus moved; regenerate rather than adjust this count");
 }

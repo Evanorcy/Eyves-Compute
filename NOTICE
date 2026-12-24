@@ -1157,6 +1157,42 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
           arm directly. Two older RS-05b mutations were retired here as well: their anchors named
           `encrypt_node_token(&str)`, and the two short-circuit arms now live in
           `encrypt_node_token_bytes(&[u8])`, which the new entries mutate.)
+    backend/internal/config/secret_registry.go:111,315,323,337 (secretFieldRegistry and
+      the three accessors store_meta.go reads it through)
+      -> crates/eyves-configstore/src/secret_registry.rs
+         (RS-05b-3-r differential fixture: 60 records over 5 ops — paths 1, metakeys 1, dups 1,
+          entry 38, jsonfields 19 — from
+          eyves-impl/refbackend/internal/config/rustoracle_registry_test.go, which calls the real
+          unexported `secretFieldRegistry` and still needs a non-empty EYVESCLOUD_PG_TEST_DSN.
+          Three of the four ops are *whole-table* cells joined with U+1F, and that is the point:
+          `paths` is the only row that sees declaration order, so a port that rebuilt the registry
+          from a map or sorted it for tidiness answers every per-path question correctly and still
+          hands `jsonSecretKey` a reordered field list, which `secrets_at_rest.rs` then applies in
+          the wrong sequence. `metakeys` is the six keys whose whole stored value is one ciphertext
+          (`secretKey`), `entry` pairs each path with *that row's* MetaKey and JSONName — the only
+          op that pins the pairing — and `jsonfields` is `AtRestJSONSecretFields` per document key.
+          The `jwt_secret` row of `jsonfields` needed two fixes before it could guard anything. It
+          first read `0 ` versus Go's `0`, i.e. it refused the correct answer; and after that
+          `joinUnit([]) == joinUnit([""]) == ""`, so dropping the `e.JSONName == ""` guard was
+          invisible. The cell now carries its own length (`"0 "`, `"1 totp_secret"`), which is what
+          makes the guard decidable at all — recorded as RT-47, because the same collapse applies to
+          every joined cell this suite emits.
+          `dups` is not a behaviour but a precondition: it records that no meta key names the same
+          JSON field twice, which is why `AtRestJSONSecretFields`'s dedup map and
+          `duplicate_json_field_pairs`'s counting cannot be turned red by any input and are written
+          down as uninjectable instead of being probed (RT-37 / RT-43).
+          The `Values` closure of each registry row — the export-side scan behind
+          `PlaintextSecretFields` and `errPlaintextSecretsForExport` — is *not* ported here: it
+          needs the document model's mutable accessors and belongs to the api-side card. Nothing at
+          the persistence edge reads it. Its label prefixes (`container:`, `node:`, `sub_user:`,
+          `admin:`, `webhook:`) are recorded in the module note so that card copies them rather than
+          inventing them.
+          Proven by 9 targeted mutations, all red, tree byte-identical to the backup afterwards and
+          the member restoring to rc=0: re-sorted table, dropped row (with the const length), a
+          whole-value key claiming a JSON field, a meta key spelled as its dotted path, a per-entity
+          column handed to `app_meta`, and the two guard/lookup relaxations. The same card records
+          two dropped candidates as equivalences rather than rewriting them — deleting the dedup and
+          counting all pairs instead of repeats, both unreachable while `dups` is 0.)
     Go standard library path/filepath (Ext, Dir)
       -> crates/eyves-core/src/gofilepath.rs
          (RS-05b-1 added `ext` and `dir`, which `getDBPath` and the key file's
@@ -1295,7 +1331,7 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (71 corpus files, 28,885 lines, counted 2026-12-24).
+  eyves-impl/refbackend (72 corpus files, 28,946 lines, counted 2026-12-24).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1312,7 +1348,7 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        change detector that decides whether a save rewrites a row -
                        taken over each struct as a whole and over each of its 943
                        fields separately
-                       (3,946 corpus lines in eyves-configstore, 456 in eyves-db,
+                       (4,172 corpus lines in eyves-configstore, 456 in eyves-db,
                        plus the document model's 380 write rows, 3,800 read rows
                        and 5,095 fingerprint rows in eyves-core)
                        The two read-side normalisers `metaEntries` runs before it
@@ -1321,7 +1357,14 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        `isRetiredDefaultUpdateSource` and `NormalizeUpdateSource`
                        over `normalize.csv` - 164 rows, 31 language + 16 components
                        + 9 retired + 108 update-source shapes, with `version.Repo`
-                       pinned per row rather than read from the binary
+                       pinned per row rather than read from the binary. The registry
+                       those two normalisers feed is pinned as RS-05b-3-r:
+                       `secretFieldRegistry` and its three accessors over
+                       `secret_registry.csv` - 60 rows, where the three whole-table
+                       cells (`paths`, `metakeys`, and the `entry` path-to-names
+                       pairing) are the only evidence that survives a re-sorted or
+                       re-paired copy, since every per-field question still answers
+                       correctly against a shuffled table
     internal/api       origins.go, session_cookie.go, rbac.go, the JWT/session
                        claims path of auth.go, ratelimit.go   (9,696 lines in
                        eyves-auth)
@@ -1370,11 +1413,14 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                       that value and of each field in it (`cfg_fingerprint.csv`,
                       5,095 rows over 380 (struct, op) shapes, RS-05b-3-fp). Of the
                       post-`Unmarshal` work, the two normalisers that decide what
-                      `app_meta` stores are pinned (RS-05b-3-n, above); what is
+                      `app_meta` stores are pinned (RS-05b-3-n) and so is the
+                      secret registry they consult (RS-05b-3-r); what is
                       *not* pinned is the rest of it — validation and
                       default-filling upstream runs after `Unmarshal` returns
                       (`store_db.go:101` calls
-                      `normalizeSavedTaskConfigLimits` on a document it just read).
+                      `normalizeSavedTaskConfigLimits` on a document it just read),
+                      and the registry's export-side `Values` closures, which need
+                      mutable accessors the document model does not expose yet.
     other packages    cli 4,215 / 6, storage 3,550 / 13, netbackend 2,449 / 7,
                       s3 1,507 / 4, agent 1,499 / 3, metering 979 / 3,
                       secgroup 708 / 2, and ~8,600 lines spread over 35 smaller
@@ -1470,6 +1516,21 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
            `İ:` (reaches ASCII, exact here) and `ı:` (stays itself, exact here) are
            kept, the fullwidth row is not - and RD-25④ makes that a new card, not a
            relaxed `debug_assert`, if a real non-ASCII target ever has to be stored.
+    RT-47  a corpus cell built by joining a list with a separator cannot tell an
+           empty list from a list holding one empty string: `joinUnit([])`,
+           `joinUnit([""])` and - for a two-element list - `joinUnit(["",""])` are
+           `""`, `""` and `"\x1F"` respectively, so the first two are the same cell.
+           That nearly made RS-05b-3-r's `jsonfields` op untestable, because the
+           guard it is meant to pin (`e.JSONName == ""` in `AtRestJSONSecretFields`)
+           is exactly the branch that decides whether a nameless element enters the
+           list: dropping it left every whole-value key answering `[""]`, which
+           rendered as the same cell as Go's empty slice. The cell now carries its
+           own length (`"0 "`, `"1 totp_secret"`), which the Rust replay compares as
+           text.
+           The general lesson is recorded rather than fixed globally: any *new* op
+           whose answer is a joined list has to be checked for a reachable empty
+           element before its guard is called pinned, and `storeWidths` plus the
+           shape test only catch row-count drift, never this.
     RS-16  that domain needs operator authorisation before it can be ported.
 
   What an operator should conclude: a green workspace here means "the pinned
