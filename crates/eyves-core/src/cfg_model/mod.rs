@@ -60,6 +60,14 @@ mod backup_read;
 mod auth_read;
 mod audit_read;
 mod observe_read;
+mod document_fp;
+mod container_fp;
+mod network_fp;
+mod compute_fp;
+mod backup_fp;
+mod auth_fp;
+mod audit_fp;
+mod observe_fp;
 
 pub use self::document::*;
 pub use self::container::*;

@@ -34,6 +34,19 @@
 //! `json_marshal.csv` pins the refusal on the raw path, and `read_json` (RS-04b-2b) is where a NaN could
 //! arrive at all.
 
+//! # A third fixture in the same file
+//!
+//! `cfg_fingerprint.csv` (RS-05b-3) is a *second standard* over the very same 76 structs:
+//! `store_fingerprint.go`'s FNV-1a change detector, which groups fields by `reflect.Kind` instead of writing
+//! them in declaration order. Same builders, one row per field per shape, and the answer is a hash rather
+//! than a document — so a row that fails names a subtree, not a byte offset.
+//!
+//! ```sh
+//! cd /tmp/eyves-impl/refbackend && GOTOOLCHAIN=go1.26.11 GOFLAGS=-mod=mod \
+//!   EYVES_RS_TESTS=/tmp/eyves-rs/crates EYVESCLOUD_PG_TEST_DSN='postgres://x@127.0.0.1:1/none' \
+//!   go test -count=1 -run 'TestRealConfigModelFingerprint' ./internal/config/
+//! ```
+
 mod cfg_fixture;
 mod support;
 
@@ -124,6 +137,67 @@ fn cfg_model_read_corpus_covers_every_generated_struct() {
     let missing: Vec<&str> = cfg_fixture::STRUCTS.iter().copied().filter(|s| !seen.contains(*s)).collect();
     assert_eq!(missing, Vec::<&str>::new(), "cfg_model_read.csv has no rows for these generated structs");
     assert_eq!(rows, cfg_fixture::STRUCTS.len(), "cfg_model_read.csv does not cover every generated struct");
+}
+
+#[test]
+fn cfg_fingerprint_corpus_matches_go() {
+    // One row is one `fingerprint(projection)` of the value `modelBuild(struct, op)` builds: path `-` is the
+    // whole struct and any other value one field of it. The `-` rows pin the encoding end to end; the
+    // projection rows are what turn a failure into a location, because FNV-1a cannot be subtracted.
+    let mut bad = 0;
+    for (i, row) in records("cfg_fingerprint.csv").iter().enumerate() {
+        let (name, op, path) = (row[0].as_str(), row[1].as_str(), row[2].as_str());
+        let want = String::from_utf8_lossy(&unescape_cell(&row[3])).into_owned();
+        let Some(got) = cfg_fixture::fingerprint(name, op, path) else {
+            panic!("row {i}: no fingerprint projection for {name}/{op}/{path} — cfg_fingerprint.csv and \
+                    cfg_fixture were generated from different inventories");
+        };
+        if got != want {
+            bad += 1;
+            if bad <= 8 {
+                eprintln!("{name}/{op}/{path}: rust {got} go {want}");
+            }
+        }
+    }
+    assert_eq!(bad, 0, "cfg_fingerprint.csv: {bad} rows the port does not reproduce");
+}
+
+#[test]
+fn cfg_fingerprint_corpus_covers_every_field() {
+    // RT-32⑤: coverage is arithmetic rather than a sentence. Every `(struct, op)` the document corpus holds
+    // must have exactly one `-` row here plus one row per field of that struct. The field count comes from the
+    // same inventory as the projection arms, so what this compares is the fixture against upstream's own
+    // `reflect` walk — including the `json:"-"` fields `cfg_model.csv` never shows.
+    let ops: std::collections::BTreeSet<String> =
+        records("cfg_model.csv").iter().map(|r| r[1].clone()).collect();
+    let mut counts: std::collections::BTreeMap<(String, String), usize> = Default::default();
+    let mut roots: std::collections::BTreeSet<(String, String)> = Default::default();
+    let mut names: std::collections::BTreeSet<String> = Default::default();
+    for row in records("cfg_fingerprint.csv") {
+        let key = (row[0].clone(), row[1].clone());
+        names.insert(row[0].clone());
+        *counts.entry(key.clone()).or_insert(0) += 1;
+        if row[2] == "-" {
+            roots.insert(key);
+        }
+    }
+    let missing: Vec<&str> = cfg_fixture::STRUCTS.iter().copied().filter(|s| !names.contains(*s)).collect();
+    assert_eq!(missing, Vec::<&str>::new(), "cfg_fingerprint.csv has no rows for these generated structs");
+    let mut gaps = Vec::new();
+    for (name, fields) in cfg_fixture::FIELD_COUNTS {
+        for op in &ops {
+            let key = (name.to_string(), op.clone());
+            if !roots.contains(&key) {
+                gaps.push(format!("{name}/{op}: no `-` row"));
+            }
+            match counts.get(&key) {
+                Some(got) if *got == fields + 1 => {}
+                Some(got) => gaps.push(format!("{name}/{op}: {got} rows for {fields} fields")),
+                None => gaps.push(format!("{name}/{op}: no rows")),
+            }
+        }
+    }
+    assert_eq!(gaps, Vec::<String>::new(), "cfg_fingerprint.csv does not hash every field of every shape");
 }
 
 /// One line, so a failure prints a row rather than a 162 KB document.

@@ -29,10 +29,12 @@
 //! | [`gourl`] | what does Go 1.26's `net/url` make of this string, and with which error text? |
 //! | [`ids`] | random hex and the virtual MAC form. |
 //! | [`panel_access`] | may this peer reach the panel at all, and which address *is* "this peer"? |
+//! | [`fingerprint`] | does this stored value differ from the one on disk — and would a save therefore rewrite
+//! | a row whose bytes are identical? |
 //!
-//! [`cfg_model`] and [`panel_access`] are the two modules here that are not standard library ports, and they
-//! are in this crate because RA-1 says `eyves-core` may depend on nothing — so the crate that holds the
-//! document type is the crate every *driver* crate can still reach. `EyvescloudConfig` is what `app_meta`
+//! [`cfg_model`], [`panel_access`] and [`fingerprint`] are the three modules here that are not standard
+//! library ports, and they are in this crate because RA-1 says `eyves-core` may depend on nothing — so the
+//! crate that holds the document type is the crate every *driver* crate can still reach. `EyvescloudConfig` is what `app_meta`
 //! decodes into, the handlers take it as an argument, and `eyves-configstore` would have to own it otherwise;
 //! RA-2 then forbids a driver crate from owning a type an HTTP handler needs. The cost is that things
 //! invented in `eyves-configstore` have to move here and leave a re-export behind (RD-20 for the copy, RD-22②
@@ -78,10 +80,19 @@
 //! `encoding/hex` — like the other standard libraries above — has exactly one port, in this crate.
 //! Three hand-written alphabet tables already exist (`ids`, `eyves_auth::sts`, `eyves_http::serve`) and
 //! each is folded into [`gohex`] when the card that touches it next runs, not as a drive-by edit.
+//!
+//! [`fingerprint`] is not a standard library at all: it is `internal/config`'s own change detector, and it is
+//! here because the type it hashes — `EyvescloudConfig` — is here. RA-2 keeps a driver crate from importing
+//! another driver crate, so a port living in `eyves-configstore` could not be fed by the code that builds the
+//! document; and RA-1 forbids this crate from reaching back, so the answer is not "move the type out" but
+//! "put the second standard over it next to the first". It is the one module here that pins a *different*
+//! field order than [`goenc`] on purpose: JSON writes declaration order, the fingerprint writes Go's
+//! `reflect.Kind` groups, and both are demanded by upstream.
 
 pub mod cfg_model;
 pub mod clock;
 pub mod error;
+pub mod fingerprint;
 pub mod goenc;
 pub mod gob64;
 pub mod godecode;

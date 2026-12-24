@@ -34,20 +34,28 @@ use eyves_core::gojson;
 
 mod document;
 mod document_seed;
+mod document_fp;
 mod container;
 mod container_seed;
+mod container_fp;
 mod network;
 mod network_seed;
+mod network_fp;
 mod compute;
 mod compute_seed;
+mod compute_fp;
 mod backup;
 mod backup_seed;
+mod backup_fp;
 mod auth;
 mod auth_seed;
+mod auth_fp;
 mod audit;
 mod audit_seed;
+mod audit_fp;
 mod observe;
 mod observe_seed;
+mod observe_fp;
 mod seed;
 
 use self::document::*;
@@ -758,4 +766,117 @@ pub fn build(name: &str, op: &str) -> Option<Vec<u8>> {
         _ => return None,
     };
     written.ok().map(|()| out)
+}
+
+/// Every struct with how many fields `buildFPPlan` walks — `cfg_fingerprint.csv` must hold one
+/// row per `(struct, op)` pair for `-` plus one per field. The count comes from the same
+/// inventory as the arms in `<group>_fp.rs`, so what it checks is the *fixture* against
+/// upstream's own `reflect` field list, including the `json:"-"` fields `cfg_model.csv`
+/// never shows.
+pub const FIELD_COUNTS: &[(&str, usize)] = &[
+    ("EyvescloudConfig", 126),
+    ("UpdateSource", 6),
+    ("APIRateLimitConfig", 2),
+    ("ScheduledAction", 10),
+    ("WebhookSubscription", 13),
+    ("KSMTuningConfig", 4),
+    ("Container", 113),
+    ("PortMapping", 5),
+    ("FirewallRule", 9),
+    ("PublicIPv4Assignment", 7),
+    ("IPv6Assignment", 4),
+    ("PublicIPv6Prefix", 5),
+    ("DiskOptions", 11),
+    ("Snapshot", 10),
+    ("SnapshotVolumeRef", 5),
+    ("ContainerVPCNIC", 5),
+    ("VPC", 22),
+    ("VPCHostStatus", 6),
+    ("VPCHostOverlay", 5),
+    ("VPCSubnet", 5),
+    ("IPGroup", 7),
+    ("IPSegment", 15),
+    ("IPPoolGroup", 6),
+    ("SSLConfig", 9),
+    ("OVNExternalConfig", 7),
+    ("OVNExternalHostSpec", 5),
+    ("OVNExternalHostRoute", 2),
+    ("SecGroup", 4),
+    ("SecGroupRule", 12),
+    ("Node", 53),
+    ("NodeGroup", 5),
+    ("Cluster", 5),
+    ("Cell", 4),
+    ("Region", 8),
+    ("PlacementGroup", 5),
+    ("Flavor", 10),
+    ("ISOFile", 6),
+    ("CustomKVMImage", 12),
+    ("CustomLXCImage", 12),
+    ("StoragePool", 12),
+    ("BackupSettings", 6),
+    ("InstanceBackupSettings", 4),
+    ("RemoteBackupSettings", 20),
+    ("BackupRecord", 5),
+    ("InstanceBackup", 20),
+    ("BackupPlan", 15),
+    ("BackupPlanRun", 6),
+    ("KMSKey", 8),
+    ("KMSKeyVersion", 3),
+    ("AdminAccount", 12),
+    ("SubUser", 21),
+    ("ApiKeyConfig", 16),
+    ("SSHKey", 8),
+    ("PanelAccessPolicy", 4),
+    ("Tenant", 14),
+    ("ResourcePackage", 14),
+    ("AuditLog", 11),
+    ("SavedTask", 13),
+    ("SavedLoginLog", 5),
+    ("PolicyCondition", 3),
+    ("PolicyRule", 21),
+    ("PolicyTriggerRecord", 8),
+    ("Recipe", 9),
+    ("AlertCondition", 3),
+    ("AlertConditionReading", 6),
+    ("AlertRule", 16),
+    ("AlertEvent", 18),
+    ("LoadBalancer", 13),
+    ("LBBackend", 5),
+    ("LBHealthCheck", 7),
+    ("NotificationConfig", 11),
+    ("SMTPSettings", 7),
+    ("DDNSSettings", 6),
+    ("RDNSSettings", 5),
+    ("MigrationPolicy", 9),
+    ("MigrationRecord", 19),
+];
+
+/// `(struct, op, path)` -> the hex upstream's `fingerprint()` gives that projection,
+/// i.e. `cfg_fingerprint.csv`'s derived column.
+///
+/// Not reproducible from [`build`]: the fingerprint hasher takes the *value*, and the
+/// document it would have come from is a different standard over it. So this dispatch builds
+/// the same composite literals `modelBuild` does, then hands one field to the hasher.
+pub fn fingerprint(name: &str, op: &str, path: &str) -> Option<String> {
+    let group: fn(&str, &str, &str) -> Option<String> = match name {
+        "EyvescloudConfig" | "UpdateSource" | "APIRateLimitConfig" | "ScheduledAction" | "WebhookSubscription" | "KSMTuningConfig" =>
+            self::document_fp::project,
+        "Container" | "PortMapping" | "FirewallRule" | "PublicIPv4Assignment" | "IPv6Assignment" | "PublicIPv6Prefix" | "DiskOptions" | "Snapshot" | "SnapshotVolumeRef" | "ContainerVPCNIC" =>
+            self::container_fp::project,
+        "VPC" | "VPCHostStatus" | "VPCHostOverlay" | "VPCSubnet" | "IPGroup" | "IPSegment" | "IPPoolGroup" | "SSLConfig" | "OVNExternalConfig" | "OVNExternalHostSpec" | "OVNExternalHostRoute" | "SecGroup" | "SecGroupRule" =>
+            self::network_fp::project,
+        "Node" | "NodeGroup" | "Cluster" | "Cell" | "Region" | "PlacementGroup" | "Flavor" | "ISOFile" | "CustomKVMImage" | "CustomLXCImage" | "StoragePool" =>
+            self::compute_fp::project,
+        "BackupSettings" | "InstanceBackupSettings" | "RemoteBackupSettings" | "BackupRecord" | "InstanceBackup" | "BackupPlan" | "BackupPlanRun" | "KMSKey" | "KMSKeyVersion" =>
+            self::backup_fp::project,
+        "AdminAccount" | "SubUser" | "ApiKeyConfig" | "SSHKey" | "PanelAccessPolicy" | "Tenant" | "ResourcePackage" =>
+            self::auth_fp::project,
+        "AuditLog" | "SavedTask" | "SavedLoginLog" | "PolicyCondition" | "PolicyRule" | "PolicyTriggerRecord" | "Recipe" =>
+            self::audit_fp::project,
+        "AlertCondition" | "AlertConditionReading" | "AlertRule" | "AlertEvent" | "LoadBalancer" | "LBBackend" | "LBHealthCheck" | "NotificationConfig" | "SMTPSettings" | "DDNSSettings" | "RDNSSettings" | "MigrationPolicy" | "MigrationRecord" =>
+            self::observe_fp::project,
+        _ => return None,
+    };
+    group(name, op, path)
 }
