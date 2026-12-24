@@ -782,12 +782,42 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
           error were absent. A port that decodes to a tree and converts afterwards cannot produce any of
           those three, so the struct path gets its own `godecode.rs` over a shared token scanner rather
           than a `Value` (RD-20: one answer to one question, and the two questions here are different).)
+      -> crates/eyves-core/src/gojson/token.rs (extracted from gojson/scan.rs)
+         (RS-04b-2b-1: the grammar, lifted out of the tree decoder so the struct decoder can share it.
+          Go splits the same way — `scanner.go` decides what is legal and where each token ends,
+          `decode.go` decides what to store — and RS-04b-2b needs a second decoder, so one state machine
+          now serves both: `walk(data, sink)` emits `open_object` / `open_array` / `key` / `literal` /
+          `close_object` / `close_array`, and the only target-dependent decision left in the tree path is
+          the tree path's own (`convertNumber` on an `interface{}` target, last-key-wins on a map,
+          keep-every-occurrence on a struct target). A number token reaches a sink as its **document span**
+          rather than a parsed float, which is what `literalStore` needs to parse `ParseInt`/`ParseUint`
+          and to spell `cannot unmarshal number 1.5 …`; a string reaches it unquoted, because Go names the
+          kind only (`Value: "string"`) and both storing arms consume the unquoted bytes. Behaviour did not
+          move: the file pair is 254 + 642 lines where the old `scan.rs` was 726, the extra ~170 lines are
+          the trait and its documentation, and every one of the three entry points keeps its exact error
+          text. Fourteen `gojson/scan.rs` anchors were re-pointed with it — 11 now name `token.rs` (the
+          nesting caps, the two separator-comma rules, the comma-final-object rule, the surrogate bias, the
+          five `quote_char` rules), 3 stayed with the tree (`Object::push` for duplicate keys, the
+          out-of-range-number arm, the struct flag) — descriptions unchanged, so the ledger loses no
+          earlier evidence: 467 entries, now across **38** files, `verify_anchors.py` 0 problems.)
+         (One harness fact worth recording, because it nearly cost a day of work: the dangling-injection
+          guard added after RT-35 compares each touched file against `/tmp/inj/<name>.rs.bak` and refuses
+          to start when they differ. A legitimate edit between two sweeps trips it, and both remedies it
+          prints — `git checkout -- <path>` or copy the `.bak` back — would have thrown the committed,
+          tested refactor away. The correct action is to verify the tree (triple green, snapshot taken) and
+          refresh the backups from it, then re-run; that is what `run36d` does, and the sweep log keeps the
+          refused run visible so the guard's own behaviour stays on record.)
          (RS-04b-2a follow-up acceptance: workspace 361 passed / 0 failed / 0 warning, gates 7 passed,
           `cargo doc --no-deps` 0 warning — the two new broken intra-doc links the split created
           (`[unmarshal_any]` needing `super::`, and a public doc linking to the crate-private
           `append_json_number`) are fixed rather than allowed — and `/tmp/inj/run36c-targeted.log`:
           40 red / 0 green / 0 skip / 0 build-fail across the three re-pointed files, `tree == backups`
           for each of them, seven members restored rc=0.)
+         (RS-04b-2b-1 acceptance, on the tree after the extraction: workspace **361 passed / 0 failed /
+          0 warning**, gates **7 passed**, `cargo doc --no-deps` **0 warning**, and
+          `/tmp/inj/run36d-targeted.log` — the four `gojson` files swept again as one set:
+          **40 red / 0 green / 0 skip / 0 build-fail**, `tree == backups` after each of the four runs, and
+          all four files byte-identical to a pre-sweep snapshot taken at `/tmp/inj/snap-run36d`.)
     backend/internal/config/store_cells.go (defaultCellID, parseCellDSNs, rowKey,
       rowKeyStore, cellStoreIDIn, containerStoreIDIn)
     backend/internal/config/store_batch.go (deferredFlushInterval, deferredMaxRows,

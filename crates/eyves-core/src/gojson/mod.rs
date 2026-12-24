@@ -66,9 +66,10 @@
 //!
 //! `godecode` therefore walks the document the way Go does — token by token, with the literal span in
 //! hand, storing as it goes — instead of re-using this tree. What the tree does contribute is the
-//! scanner: the same state machine, the same `unquote_bytes`, the same number grammar, so
-//! [`Number`] now carries the literal bytes `literalStore` parses ints from and quotes into its error
-//! (decode.go:957-985), which is the one thing a `float64` could not tell RS-04b-2b apart.
+//! grammar, which RS-04b-2b lifted out of the tree decoder into `token`: one state machine, one
+//! `unquote_bytes`, one number grammar, and a `token::Sink` event stream each decoder interprets for its own
+//! target. [`Number`] carries the same literal bytes `literalStore` parses ints from and quotes into its
+//! error (decode.go:856-1034), which is the one thing a `float64` could not tell RS-04b-2b apart.
 //!
 //! Still out on purpose: `json.Number`, `MarshalIndent`, `DisallowUnknownFields`, `,string` tags (no
 //! field in the `EyvescloudConfig` closure carries one — `domain-types.json` records 790 bare tags and
@@ -83,13 +84,16 @@
 //!
 //! | file | holds |
 //! |---|---|
-//! | `mod` (here) | the value model ([`Value`], [`Number`], [`Object`]), the two error classes ([`Error`]), and the module documentation |
-//! | `scan` | the scanner state machine, [`unmarshal_map`], [`unmarshal_any`], [`parse_for_struct`], the unquote table |
+//! | `mod` (here) | the value model ([`Value`], [`Number`], [`Object`]), the error classes ([`Error`]), and the module documentation |
+//! | `token` | the grammar: the scanner state machine, the literal spans, `unquote_bytes`, `quote_char` |
+//! | `scan` | the tree over that grammar: [`unmarshal_map`], [`unmarshal_any`], [`parse_for_struct`], `convertNumber` |
 //! | [`write`] | [`marshal`], [`append_json_string`], [`json_string`] , `append_json_number` |
 //!
-//! `scan` and `write` are private modules; every item keeps being reached as `gojson::<item>`, so the
-//! three call sites in other crates (`eyves_auth::gojson`, `eyves_configstore`, `eyves_http`) did not
-//! change and no dependency edge moved (RA-1, RA-2).
+//! `token`, `scan` and `write` are private modules; every item keeps being reached as `gojson::<item>`, so
+//! the three call sites in other crates (`eyves_auth::gojson`, `eyves_configstore`, `eyves_http`) did not
+//! change and no dependency edge moved (RA-1, RA-2). `token` is `pub(crate)` rather than `pub` because its
+//! only consumer is a decoder: the grammar is not a public surface, it is the reason the two decoders
+//! cannot drift apart (RD-20).
 
 use std::fmt;
 
@@ -307,6 +311,7 @@ impl fmt::Display for Error {
 
 impl std::error::Error for Error {}
 mod scan;
+mod token;
 mod write;
 
 pub use scan::{kind_name, parse_for_struct, unmarshal_any, unmarshal_map};
