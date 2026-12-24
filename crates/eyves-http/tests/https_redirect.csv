@@ -1,0 +1,1441 @@
+host_header,method,panel_port,target,status,location,content_type,body
+154.16.173.136:8998,GET,8999,/,301,https://154.16.173.136:8999/,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/,301,https://154.16.173.136:8999/,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/,301,https://154.16.173.136:8999/,,
+154.16.173.136:8998,GET,8999,/admin-abc/containers,301,https://154.16.173.136:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/admin-abc/containers,301,https://154.16.173.136:8999/admin-abc/containers,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/admin-abc/containers,301,https://154.16.173.136:8999/admin-abc/containers,,
+154.16.173.136:8998,GET,8999,/login?next=%2Fuser,301,https://154.16.173.136:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/login?next=%2Fuser,301,https://154.16.173.136:8999/login?next=%2Fuser,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/login?next=%2Fuser,301,https://154.16.173.136:8999/login?next=%2Fuser,,
+154.16.173.136:8998,GET,8999,/api/a%2Fb?x=1,301,https://154.16.173.136:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/api/a%2Fb?x=1,301,https://154.16.173.136:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/api/a%2Fb?x=1,301,https://154.16.173.136:8999/api/a%2Fb?x=1,,
+154.16.173.136:8998,GET,8999,/a%20b,301,https://154.16.173.136:8999/a%20b,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/a%20b"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/a%20b,301,https://154.16.173.136:8999/a%20b,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/a%20b,301,https://154.16.173.136:8999/a%20b,,
+154.16.173.136:8998,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+154.16.173.136:8998,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+154.16.173.136:8998,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+154.16.173.136:8998,GET,8999,/api/登录,301,https://154.16.173.136:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/api/登录,301,https://154.16.173.136:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/api/登录,301,https://154.16.173.136:8999/api/%E7%99%BB%E5%BD%95,,
+154.16.173.136:8998,GET,8999,/api/a#frag,301,https://154.16.173.136:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/api/a#frag,301,https://154.16.173.136:8999/api/a%23frag,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/api/a#frag,301,https://154.16.173.136:8999/api/a%23frag,,
+154.16.173.136:8998,GET,8999,/api//x,301,https://154.16.173.136:8999/api//x,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/api//x"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/api//x,301,https://154.16.173.136:8999/api//x,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/api//x,301,https://154.16.173.136:8999/api//x,,
+154.16.173.136:8998,GET,8999,/api/x?a=1&b=2,301,https://154.16.173.136:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/api/x?a=1&b=2,301,https://154.16.173.136:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/api/x?a=1&b=2,301,https://154.16.173.136:8999/api/x?a=1&b=2,,
+154.16.173.136:8998,GET,8999,"/api/q""r",301,https://154.16.173.136:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,"/api/q""r",301,https://154.16.173.136:8999/api/q%22r,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,"/api/q""r",301,https://154.16.173.136:8999/api/q%22r,,
+154.16.173.136:8998,GET,8999,/api/s<t,301,https://154.16.173.136:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://154.16.173.136:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,8999,/api/s<t,301,https://154.16.173.136:8999/api/s%3Ct,text/html; charset=utf-8,
+154.16.173.136:8998,POST,8999,/api/s<t,301,https://154.16.173.136:8999/api/s%3Ct,,
+panel.example.com,GET,8999,/,301,https://panel.example.com:8999/,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/,301,https://panel.example.com:8999/,text/html; charset=utf-8,
+panel.example.com,POST,8999,/,301,https://panel.example.com:8999/,,
+panel.example.com,GET,8999,/admin-abc/containers,301,https://panel.example.com:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/admin-abc/containers,301,https://panel.example.com:8999/admin-abc/containers,text/html; charset=utf-8,
+panel.example.com,POST,8999,/admin-abc/containers,301,https://panel.example.com:8999/admin-abc/containers,,
+panel.example.com,GET,8999,/login?next=%2Fuser,301,https://panel.example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/login?next=%2Fuser,301,https://panel.example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,
+panel.example.com,POST,8999,/login?next=%2Fuser,301,https://panel.example.com:8999/login?next=%2Fuser,,
+panel.example.com,GET,8999,/api/a%2Fb?x=1,301,https://panel.example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/api/a%2Fb?x=1,301,https://panel.example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+panel.example.com,POST,8999,/api/a%2Fb?x=1,301,https://panel.example.com:8999/api/a%2Fb?x=1,,
+panel.example.com,GET,8999,/a%20b,301,https://panel.example.com:8999/a%20b,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/a%20b"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/a%20b,301,https://panel.example.com:8999/a%20b,text/html; charset=utf-8,
+panel.example.com,POST,8999,/a%20b,301,https://panel.example.com:8999/a%20b,,
+panel.example.com,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+panel.example.com,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+panel.example.com,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+panel.example.com,GET,8999,/api/登录,301,https://panel.example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/api/登录,301,https://panel.example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+panel.example.com,POST,8999,/api/登录,301,https://panel.example.com:8999/api/%E7%99%BB%E5%BD%95,,
+panel.example.com,GET,8999,/api/a#frag,301,https://panel.example.com:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/api/a#frag,301,https://panel.example.com:8999/api/a%23frag,text/html; charset=utf-8,
+panel.example.com,POST,8999,/api/a#frag,301,https://panel.example.com:8999/api/a%23frag,,
+panel.example.com,GET,8999,/api//x,301,https://panel.example.com:8999/api//x,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/api//x"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/api//x,301,https://panel.example.com:8999/api//x,text/html; charset=utf-8,
+panel.example.com,POST,8999,/api//x,301,https://panel.example.com:8999/api//x,,
+panel.example.com,GET,8999,/api/x?a=1&b=2,301,https://panel.example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/api/x?a=1&b=2,301,https://panel.example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+panel.example.com,POST,8999,/api/x?a=1&b=2,301,https://panel.example.com:8999/api/x?a=1&b=2,,
+panel.example.com,GET,8999,"/api/q""r",301,https://panel.example.com:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,"/api/q""r",301,https://panel.example.com:8999/api/q%22r,text/html; charset=utf-8,
+panel.example.com,POST,8999,"/api/q""r",301,https://panel.example.com:8999/api/q%22r,,
+panel.example.com,GET,8999,/api/s<t,301,https://panel.example.com:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://panel.example.com:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,8999,/api/s<t,301,https://panel.example.com:8999/api/s%3Ct,text/html; charset=utf-8,
+panel.example.com,POST,8999,/api/s<t,301,https://panel.example.com:8999/api/s%3Ct,,
+10.0.0.1:8998,GET,8999,/,301,https://10.0.0.1:8999/,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/,301,https://10.0.0.1:8999/,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/,301,https://10.0.0.1:8999/,,
+10.0.0.1:8998,GET,8999,/admin-abc/containers,301,https://10.0.0.1:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/admin-abc/containers,301,https://10.0.0.1:8999/admin-abc/containers,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/admin-abc/containers,301,https://10.0.0.1:8999/admin-abc/containers,,
+10.0.0.1:8998,GET,8999,/login?next=%2Fuser,301,https://10.0.0.1:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/login?next=%2Fuser,301,https://10.0.0.1:8999/login?next=%2Fuser,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/login?next=%2Fuser,301,https://10.0.0.1:8999/login?next=%2Fuser,,
+10.0.0.1:8998,GET,8999,/api/a%2Fb?x=1,301,https://10.0.0.1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/api/a%2Fb?x=1,301,https://10.0.0.1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/api/a%2Fb?x=1,301,https://10.0.0.1:8999/api/a%2Fb?x=1,,
+10.0.0.1:8998,GET,8999,/a%20b,301,https://10.0.0.1:8999/a%20b,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/a%20b"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/a%20b,301,https://10.0.0.1:8999/a%20b,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/a%20b,301,https://10.0.0.1:8999/a%20b,,
+10.0.0.1:8998,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+10.0.0.1:8998,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+10.0.0.1:8998,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+10.0.0.1:8998,GET,8999,/api/登录,301,https://10.0.0.1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/api/登录,301,https://10.0.0.1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/api/登录,301,https://10.0.0.1:8999/api/%E7%99%BB%E5%BD%95,,
+10.0.0.1:8998,GET,8999,/api/a#frag,301,https://10.0.0.1:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/api/a#frag,301,https://10.0.0.1:8999/api/a%23frag,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/api/a#frag,301,https://10.0.0.1:8999/api/a%23frag,,
+10.0.0.1:8998,GET,8999,/api//x,301,https://10.0.0.1:8999/api//x,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api//x"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/api//x,301,https://10.0.0.1:8999/api//x,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/api//x,301,https://10.0.0.1:8999/api//x,,
+10.0.0.1:8998,GET,8999,/api/x?a=1&b=2,301,https://10.0.0.1:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/api/x?a=1&b=2,301,https://10.0.0.1:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/api/x?a=1&b=2,301,https://10.0.0.1:8999/api/x?a=1&b=2,,
+10.0.0.1:8998,GET,8999,"/api/q""r",301,https://10.0.0.1:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,"/api/q""r",301,https://10.0.0.1:8999/api/q%22r,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,"/api/q""r",301,https://10.0.0.1:8999/api/q%22r,,
+10.0.0.1:8998,GET,8999,/api/s<t,301,https://10.0.0.1:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,8999,/api/s<t,301,https://10.0.0.1:8999/api/s%3Ct,text/html; charset=utf-8,
+10.0.0.1:8998,POST,8999,/api/s<t,301,https://10.0.0.1:8999/api/s%3Ct,,
+example.com:8999,GET,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,"<a href=""https://example.com:8999/"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,
+example.com:8999,POST,8999,/,301,https://example.com:8999/,,
+example.com:8999,GET,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,
+example.com:8999,POST,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,,
+example.com:8999,GET,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:8999,POST,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,,
+example.com:8999,GET,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:8999,POST,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,,
+example.com:8999,GET,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:8999/a%20b"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,
+example.com:8999,POST,8999,/a%20b,301,https://example.com:8999/a%20b,,
+example.com:8999,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:8999,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:8999,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:8999,GET,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:8999,POST,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,,
+example.com:8999,GET,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,
+example.com:8999,POST,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,,
+example.com:8999,GET,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,"<a href=""https://example.com:8999/api//x"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,
+example.com:8999,POST,8999,/api//x,301,https://example.com:8999/api//x,,
+example.com:8999,GET,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:8999,POST,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,,
+example.com:8999,GET,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,
+example.com:8999,POST,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,,
+example.com:8999,GET,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,
+example.com:8999,POST,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,,
+,GET,8999,/,301,https://localhost:8999/,text/html; charset=utf-8,"<a href=""https://localhost:8999/"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/,301,https://localhost:8999/,text/html; charset=utf-8,
+,POST,8999,/,301,https://localhost:8999/,,
+,GET,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://localhost:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,text/html; charset=utf-8,
+,POST,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,,
+,GET,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://localhost:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,text/html; charset=utf-8,
+,POST,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,,
+,GET,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+,POST,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,,
+,GET,8999,/a%20b,301,https://localhost:8999/a%20b,text/html; charset=utf-8,"<a href=""https://localhost:8999/a%20b"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/a%20b,301,https://localhost:8999/a%20b,text/html; charset=utf-8,
+,POST,8999,/a%20b,301,https://localhost:8999/a%20b,,
+,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+,GET,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+,POST,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,,
+,GET,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,text/html; charset=utf-8,
+,POST,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,,
+,GET,8999,/api//x,301,https://localhost:8999/api//x,text/html; charset=utf-8,"<a href=""https://localhost:8999/api//x"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/api//x,301,https://localhost:8999/api//x,text/html; charset=utf-8,
+,POST,8999,/api//x,301,https://localhost:8999/api//x,,
+,GET,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+,POST,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,,
+,GET,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+,HEAD,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,text/html; charset=utf-8,
+,POST,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,,
+,GET,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+,HEAD,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,text/html; charset=utf-8,
+,POST,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,,
+example.com:,GET,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,"<a href=""https://example.com:8999/"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,
+example.com:,POST,8999,/,301,https://example.com:8999/,,
+example.com:,GET,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,
+example.com:,POST,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,,
+example.com:,GET,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:,POST,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,,
+example.com:,GET,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:,POST,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,,
+example.com:,GET,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:8999/a%20b"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,
+example.com:,POST,8999,/a%20b,301,https://example.com:8999/a%20b,,
+example.com:,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:,GET,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:,POST,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,,
+example.com:,GET,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,
+example.com:,POST,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,,
+example.com:,GET,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,"<a href=""https://example.com:8999/api//x"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,
+example.com:,POST,8999,/api//x,301,https://example.com:8999/api//x,,
+example.com:,GET,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:,POST,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,,
+example.com:,GET,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,
+example.com:,POST,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,,
+example.com:,GET,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,
+example.com:,POST,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,,
+:8998,GET,8999,/,301,https://localhost:8999/,text/html; charset=utf-8,"<a href=""https://localhost:8999/"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/,301,https://localhost:8999/,text/html; charset=utf-8,
+:8998,POST,8999,/,301,https://localhost:8999/,,
+:8998,GET,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://localhost:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,text/html; charset=utf-8,
+:8998,POST,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,,
+:8998,GET,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://localhost:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,text/html; charset=utf-8,
+:8998,POST,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,,
+:8998,GET,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+:8998,POST,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,,
+:8998,GET,8999,/a%20b,301,https://localhost:8999/a%20b,text/html; charset=utf-8,"<a href=""https://localhost:8999/a%20b"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/a%20b,301,https://localhost:8999/a%20b,text/html; charset=utf-8,
+:8998,POST,8999,/a%20b,301,https://localhost:8999/a%20b,,
+:8998,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+:8998,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+:8998,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+:8998,GET,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+:8998,POST,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,,
+:8998,GET,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,text/html; charset=utf-8,
+:8998,POST,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,,
+:8998,GET,8999,/api//x,301,https://localhost:8999/api//x,text/html; charset=utf-8,"<a href=""https://localhost:8999/api//x"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/api//x,301,https://localhost:8999/api//x,text/html; charset=utf-8,
+:8998,POST,8999,/api//x,301,https://localhost:8999/api//x,,
+:8998,GET,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+:8998,POST,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,,
+:8998,GET,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,text/html; charset=utf-8,
+:8998,POST,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,,
+:8998,GET,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+:8998,HEAD,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,text/html; charset=utf-8,
+:8998,POST,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,,
+[::1]:8080,GET,8999,/,301,https://::1:8999/,text/html; charset=utf-8,"<a href=""https://::1:8999/"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/,301,https://::1:8999/,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/,301,https://::1:8999/,,
+[::1]:8080,GET,8999,/admin-abc/containers,301,https://::1:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://::1:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/admin-abc/containers,301,https://::1:8999/admin-abc/containers,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/admin-abc/containers,301,https://::1:8999/admin-abc/containers,,
+[::1]:8080,GET,8999,/login?next=%2Fuser,301,https://::1:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://::1:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/login?next=%2Fuser,301,https://::1:8999/login?next=%2Fuser,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/login?next=%2Fuser,301,https://::1:8999/login?next=%2Fuser,,
+[::1]:8080,GET,8999,/api/a%2Fb?x=1,301,https://::1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://::1:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/api/a%2Fb?x=1,301,https://::1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/api/a%2Fb?x=1,301,https://::1:8999/api/a%2Fb?x=1,,
+[::1]:8080,GET,8999,/a%20b,301,https://::1:8999/a%20b,text/html; charset=utf-8,"<a href=""https://::1:8999/a%20b"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/a%20b,301,https://::1:8999/a%20b,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/a%20b,301,https://::1:8999/a%20b,,
+[::1]:8080,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1]:8080,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1]:8080,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1]:8080,GET,8999,/api/登录,301,https://::1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://::1:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/api/登录,301,https://::1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/api/登录,301,https://::1:8999/api/%E7%99%BB%E5%BD%95,,
+[::1]:8080,GET,8999,/api/a#frag,301,https://::1:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://::1:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/api/a#frag,301,https://::1:8999/api/a%23frag,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/api/a#frag,301,https://::1:8999/api/a%23frag,,
+[::1]:8080,GET,8999,/api//x,301,https://::1:8999/api//x,text/html; charset=utf-8,"<a href=""https://::1:8999/api//x"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/api//x,301,https://::1:8999/api//x,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/api//x,301,https://::1:8999/api//x,,
+[::1]:8080,GET,8999,/api/x?a=1&b=2,301,https://::1:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://::1:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/api/x?a=1&b=2,301,https://::1:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/api/x?a=1&b=2,301,https://::1:8999/api/x?a=1&b=2,,
+[::1]:8080,GET,8999,"/api/q""r",301,https://::1:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://::1:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,"/api/q""r",301,https://::1:8999/api/q%22r,text/html; charset=utf-8,
+[::1]:8080,POST,8999,"/api/q""r",301,https://::1:8999/api/q%22r,,
+[::1]:8080,GET,8999,/api/s<t,301,https://::1:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://::1:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,8999,/api/s<t,301,https://::1:8999/api/s%3Ct,text/html; charset=utf-8,
+[::1]:8080,POST,8999,/api/s<t,301,https://::1:8999/api/s%3Ct,,
+[::1],GET,8999,/,301,https://[::1]:8999/,text/html; charset=utf-8,"<a href=""https://[::1]:8999/"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/,301,https://[::1]:8999/,text/html; charset=utf-8,
+[::1],POST,8999,/,301,https://[::1]:8999/,,
+[::1],GET,8999,/admin-abc/containers,301,https://[::1]:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://[::1]:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/admin-abc/containers,301,https://[::1]:8999/admin-abc/containers,text/html; charset=utf-8,
+[::1],POST,8999,/admin-abc/containers,301,https://[::1]:8999/admin-abc/containers,,
+[::1],GET,8999,/login?next=%2Fuser,301,https://[::1]:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://[::1]:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/login?next=%2Fuser,301,https://[::1]:8999/login?next=%2Fuser,text/html; charset=utf-8,
+[::1],POST,8999,/login?next=%2Fuser,301,https://[::1]:8999/login?next=%2Fuser,,
+[::1],GET,8999,/api/a%2Fb?x=1,301,https://[::1]:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://[::1]:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/api/a%2Fb?x=1,301,https://[::1]:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+[::1],POST,8999,/api/a%2Fb?x=1,301,https://[::1]:8999/api/a%2Fb?x=1,,
+[::1],GET,8999,/a%20b,301,https://[::1]:8999/a%20b,text/html; charset=utf-8,"<a href=""https://[::1]:8999/a%20b"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/a%20b,301,https://[::1]:8999/a%20b,text/html; charset=utf-8,
+[::1],POST,8999,/a%20b,301,https://[::1]:8999/a%20b,,
+[::1],GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1],HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1],POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1],GET,8999,/api/登录,301,https://[::1]:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://[::1]:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/api/登录,301,https://[::1]:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+[::1],POST,8999,/api/登录,301,https://[::1]:8999/api/%E7%99%BB%E5%BD%95,,
+[::1],GET,8999,/api/a#frag,301,https://[::1]:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://[::1]:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/api/a#frag,301,https://[::1]:8999/api/a%23frag,text/html; charset=utf-8,
+[::1],POST,8999,/api/a#frag,301,https://[::1]:8999/api/a%23frag,,
+[::1],GET,8999,/api//x,301,https://[::1]:8999/api//x,text/html; charset=utf-8,"<a href=""https://[::1]:8999/api//x"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/api//x,301,https://[::1]:8999/api//x,text/html; charset=utf-8,
+[::1],POST,8999,/api//x,301,https://[::1]:8999/api//x,,
+[::1],GET,8999,/api/x?a=1&b=2,301,https://[::1]:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://[::1]:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/api/x?a=1&b=2,301,https://[::1]:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+[::1],POST,8999,/api/x?a=1&b=2,301,https://[::1]:8999/api/x?a=1&b=2,,
+[::1],GET,8999,"/api/q""r",301,https://[::1]:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://[::1]:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,"/api/q""r",301,https://[::1]:8999/api/q%22r,text/html; charset=utf-8,
+[::1],POST,8999,"/api/q""r",301,https://[::1]:8999/api/q%22r,,
+[::1],GET,8999,/api/s<t,301,https://[::1]:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://[::1]:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+[::1],HEAD,8999,/api/s<t,301,https://[::1]:8999/api/s%3Ct,text/html; charset=utf-8,
+[::1],POST,8999,/api/s<t,301,https://[::1]:8999/api/s%3Ct,,
+::1,GET,8999,/,301,https://::1:8999/,text/html; charset=utf-8,"<a href=""https://::1:8999/"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/,301,https://::1:8999/,text/html; charset=utf-8,
+::1,POST,8999,/,301,https://::1:8999/,,
+::1,GET,8999,/admin-abc/containers,301,https://::1:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://::1:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/admin-abc/containers,301,https://::1:8999/admin-abc/containers,text/html; charset=utf-8,
+::1,POST,8999,/admin-abc/containers,301,https://::1:8999/admin-abc/containers,,
+::1,GET,8999,/login?next=%2Fuser,301,https://::1:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://::1:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/login?next=%2Fuser,301,https://::1:8999/login?next=%2Fuser,text/html; charset=utf-8,
+::1,POST,8999,/login?next=%2Fuser,301,https://::1:8999/login?next=%2Fuser,,
+::1,GET,8999,/api/a%2Fb?x=1,301,https://::1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://::1:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/api/a%2Fb?x=1,301,https://::1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+::1,POST,8999,/api/a%2Fb?x=1,301,https://::1:8999/api/a%2Fb?x=1,,
+::1,GET,8999,/a%20b,301,https://::1:8999/a%20b,text/html; charset=utf-8,"<a href=""https://::1:8999/a%20b"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/a%20b,301,https://::1:8999/a%20b,text/html; charset=utf-8,
+::1,POST,8999,/a%20b,301,https://::1:8999/a%20b,,
+::1,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+::1,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+::1,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+::1,GET,8999,/api/登录,301,https://::1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://::1:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/api/登录,301,https://::1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+::1,POST,8999,/api/登录,301,https://::1:8999/api/%E7%99%BB%E5%BD%95,,
+::1,GET,8999,/api/a#frag,301,https://::1:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://::1:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/api/a#frag,301,https://::1:8999/api/a%23frag,text/html; charset=utf-8,
+::1,POST,8999,/api/a#frag,301,https://::1:8999/api/a%23frag,,
+::1,GET,8999,/api//x,301,https://::1:8999/api//x,text/html; charset=utf-8,"<a href=""https://::1:8999/api//x"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/api//x,301,https://::1:8999/api//x,text/html; charset=utf-8,
+::1,POST,8999,/api//x,301,https://::1:8999/api//x,,
+::1,GET,8999,/api/x?a=1&b=2,301,https://::1:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://::1:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/api/x?a=1&b=2,301,https://::1:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+::1,POST,8999,/api/x?a=1&b=2,301,https://::1:8999/api/x?a=1&b=2,,
+::1,GET,8999,"/api/q""r",301,https://::1:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://::1:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,"/api/q""r",301,https://::1:8999/api/q%22r,text/html; charset=utf-8,
+::1,POST,8999,"/api/q""r",301,https://::1:8999/api/q%22r,,
+::1,GET,8999,/api/s<t,301,https://::1:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://::1:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+::1,HEAD,8999,/api/s<t,301,https://::1:8999/api/s%3Ct,text/html; charset=utf-8,
+::1,POST,8999,/api/s<t,301,https://::1:8999/api/s%3Ct,,
+a:b:c,GET,8999,/,301,https://a:b:c:8999/,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/,301,https://a:b:c:8999/,text/html; charset=utf-8,
+a:b:c,POST,8999,/,301,https://a:b:c:8999/,,
+a:b:c,GET,8999,/admin-abc/containers,301,https://a:b:c:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/admin-abc/containers,301,https://a:b:c:8999/admin-abc/containers,text/html; charset=utf-8,
+a:b:c,POST,8999,/admin-abc/containers,301,https://a:b:c:8999/admin-abc/containers,,
+a:b:c,GET,8999,/login?next=%2Fuser,301,https://a:b:c:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/login?next=%2Fuser,301,https://a:b:c:8999/login?next=%2Fuser,text/html; charset=utf-8,
+a:b:c,POST,8999,/login?next=%2Fuser,301,https://a:b:c:8999/login?next=%2Fuser,,
+a:b:c,GET,8999,/api/a%2Fb?x=1,301,https://a:b:c:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/api/a%2Fb?x=1,301,https://a:b:c:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+a:b:c,POST,8999,/api/a%2Fb?x=1,301,https://a:b:c:8999/api/a%2Fb?x=1,,
+a:b:c,GET,8999,/a%20b,301,https://a:b:c:8999/a%20b,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/a%20b"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/a%20b,301,https://a:b:c:8999/a%20b,text/html; charset=utf-8,
+a:b:c,POST,8999,/a%20b,301,https://a:b:c:8999/a%20b,,
+a:b:c,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+a:b:c,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+a:b:c,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+a:b:c,GET,8999,/api/登录,301,https://a:b:c:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/api/登录,301,https://a:b:c:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+a:b:c,POST,8999,/api/登录,301,https://a:b:c:8999/api/%E7%99%BB%E5%BD%95,,
+a:b:c,GET,8999,/api/a#frag,301,https://a:b:c:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/api/a#frag,301,https://a:b:c:8999/api/a%23frag,text/html; charset=utf-8,
+a:b:c,POST,8999,/api/a#frag,301,https://a:b:c:8999/api/a%23frag,,
+a:b:c,GET,8999,/api//x,301,https://a:b:c:8999/api//x,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/api//x"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/api//x,301,https://a:b:c:8999/api//x,text/html; charset=utf-8,
+a:b:c,POST,8999,/api//x,301,https://a:b:c:8999/api//x,,
+a:b:c,GET,8999,/api/x?a=1&b=2,301,https://a:b:c:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/api/x?a=1&b=2,301,https://a:b:c:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+a:b:c,POST,8999,/api/x?a=1&b=2,301,https://a:b:c:8999/api/x?a=1&b=2,,
+a:b:c,GET,8999,"/api/q""r",301,https://a:b:c:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,"/api/q""r",301,https://a:b:c:8999/api/q%22r,text/html; charset=utf-8,
+a:b:c,POST,8999,"/api/q""r",301,https://a:b:c:8999/api/q%22r,,
+a:b:c,GET,8999,/api/s<t,301,https://a:b:c:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://a:b:c:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,8999,/api/s<t,301,https://a:b:c:8999/api/s%3Ct,text/html; charset=utf-8,
+a:b:c,POST,8999,/api/s<t,301,https://a:b:c:8999/api/s%3Ct,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/,301,https://UPPER.EXAMPLE.COM:8999/,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/,301,https://UPPER.EXAMPLE.COM:8999/,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/,301,https://UPPER.EXAMPLE.COM:8999/,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/admin-abc/containers,301,https://UPPER.EXAMPLE.COM:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/admin-abc/containers,301,https://UPPER.EXAMPLE.COM:8999/admin-abc/containers,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/admin-abc/containers,301,https://UPPER.EXAMPLE.COM:8999/admin-abc/containers,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/login?next=%2Fuser,301,https://UPPER.EXAMPLE.COM:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/login?next=%2Fuser,301,https://UPPER.EXAMPLE.COM:8999/login?next=%2Fuser,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/login?next=%2Fuser,301,https://UPPER.EXAMPLE.COM:8999/login?next=%2Fuser,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/api/a%2Fb?x=1,301,https://UPPER.EXAMPLE.COM:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/api/a%2Fb?x=1,301,https://UPPER.EXAMPLE.COM:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/api/a%2Fb?x=1,301,https://UPPER.EXAMPLE.COM:8999/api/a%2Fb?x=1,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/a%20b,301,https://UPPER.EXAMPLE.COM:8999/a%20b,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/a%20b"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/a%20b,301,https://UPPER.EXAMPLE.COM:8999/a%20b,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/a%20b,301,https://UPPER.EXAMPLE.COM:8999/a%20b,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+UPPER.EXAMPLE.COM:8443,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+UPPER.EXAMPLE.COM:8443,GET,8999,/api/登录,301,https://UPPER.EXAMPLE.COM:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/api/登录,301,https://UPPER.EXAMPLE.COM:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/api/登录,301,https://UPPER.EXAMPLE.COM:8999/api/%E7%99%BB%E5%BD%95,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/api/a#frag,301,https://UPPER.EXAMPLE.COM:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/api/a#frag,301,https://UPPER.EXAMPLE.COM:8999/api/a%23frag,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/api/a#frag,301,https://UPPER.EXAMPLE.COM:8999/api/a%23frag,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/api//x,301,https://UPPER.EXAMPLE.COM:8999/api//x,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/api//x"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/api//x,301,https://UPPER.EXAMPLE.COM:8999/api//x,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/api//x,301,https://UPPER.EXAMPLE.COM:8999/api//x,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/api/x?a=1&b=2,301,https://UPPER.EXAMPLE.COM:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/api/x?a=1&b=2,301,https://UPPER.EXAMPLE.COM:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/api/x?a=1&b=2,301,https://UPPER.EXAMPLE.COM:8999/api/x?a=1&b=2,,
+UPPER.EXAMPLE.COM:8443,GET,8999,"/api/q""r",301,https://UPPER.EXAMPLE.COM:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,"/api/q""r",301,https://UPPER.EXAMPLE.COM:8999/api/q%22r,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,"/api/q""r",301,https://UPPER.EXAMPLE.COM:8999/api/q%22r,,
+UPPER.EXAMPLE.COM:8443,GET,8999,/api/s<t,301,https://UPPER.EXAMPLE.COM:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,8999,/api/s<t,301,https://UPPER.EXAMPLE.COM:8999/api/s%3Ct,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,8999,/api/s<t,301,https://UPPER.EXAMPLE.COM:8999/api/s%3Ct,,
+" 10.0.0.1:8998 ",GET,8999,/,301,https://10.0.0.1:8999/,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/,301,https://10.0.0.1:8999/,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/,301,https://10.0.0.1:8999/,,
+" 10.0.0.1:8998 ",GET,8999,/admin-abc/containers,301,https://10.0.0.1:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/admin-abc/containers,301,https://10.0.0.1:8999/admin-abc/containers,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/admin-abc/containers,301,https://10.0.0.1:8999/admin-abc/containers,,
+" 10.0.0.1:8998 ",GET,8999,/login?next=%2Fuser,301,https://10.0.0.1:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/login?next=%2Fuser,301,https://10.0.0.1:8999/login?next=%2Fuser,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/login?next=%2Fuser,301,https://10.0.0.1:8999/login?next=%2Fuser,,
+" 10.0.0.1:8998 ",GET,8999,/api/a%2Fb?x=1,301,https://10.0.0.1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/api/a%2Fb?x=1,301,https://10.0.0.1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/api/a%2Fb?x=1,301,https://10.0.0.1:8999/api/a%2Fb?x=1,,
+" 10.0.0.1:8998 ",GET,8999,/a%20b,301,https://10.0.0.1:8999/a%20b,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/a%20b"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/a%20b,301,https://10.0.0.1:8999/a%20b,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/a%20b,301,https://10.0.0.1:8999/a%20b,,
+" 10.0.0.1:8998 ",GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+" 10.0.0.1:8998 ",HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+" 10.0.0.1:8998 ",POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+" 10.0.0.1:8998 ",GET,8999,/api/登录,301,https://10.0.0.1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/api/登录,301,https://10.0.0.1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/api/登录,301,https://10.0.0.1:8999/api/%E7%99%BB%E5%BD%95,,
+" 10.0.0.1:8998 ",GET,8999,/api/a#frag,301,https://10.0.0.1:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/api/a#frag,301,https://10.0.0.1:8999/api/a%23frag,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/api/a#frag,301,https://10.0.0.1:8999/api/a%23frag,,
+" 10.0.0.1:8998 ",GET,8999,/api//x,301,https://10.0.0.1:8999/api//x,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api//x"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/api//x,301,https://10.0.0.1:8999/api//x,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/api//x,301,https://10.0.0.1:8999/api//x,,
+" 10.0.0.1:8998 ",GET,8999,/api/x?a=1&b=2,301,https://10.0.0.1:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/api/x?a=1&b=2,301,https://10.0.0.1:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/api/x?a=1&b=2,301,https://10.0.0.1:8999/api/x?a=1&b=2,,
+" 10.0.0.1:8998 ",GET,8999,"/api/q""r",301,https://10.0.0.1:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,"/api/q""r",301,https://10.0.0.1:8999/api/q%22r,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,"/api/q""r",301,https://10.0.0.1:8999/api/q%22r,,
+" 10.0.0.1:8998 ",GET,8999,/api/s<t,301,https://10.0.0.1:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://10.0.0.1:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,8999,/api/s<t,301,https://10.0.0.1:8999/api/s%3Ct,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,8999,/api/s<t,301,https://10.0.0.1:8999/api/s%3Ct,,
+[fe80::1%eth0]:443,GET,8999,/,301,https://fe80::1%eth0:8999/,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/,301,https://fe80::1%eth0:8999/,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/,301,https://fe80::1%eth0:8999/,,
+[fe80::1%eth0]:443,GET,8999,/admin-abc/containers,301,https://fe80::1%eth0:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/admin-abc/containers,301,https://fe80::1%eth0:8999/admin-abc/containers,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/admin-abc/containers,301,https://fe80::1%eth0:8999/admin-abc/containers,,
+[fe80::1%eth0]:443,GET,8999,/login?next=%2Fuser,301,https://fe80::1%eth0:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/login?next=%2Fuser,301,https://fe80::1%eth0:8999/login?next=%2Fuser,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/login?next=%2Fuser,301,https://fe80::1%eth0:8999/login?next=%2Fuser,,
+[fe80::1%eth0]:443,GET,8999,/api/a%2Fb?x=1,301,https://fe80::1%eth0:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/api/a%2Fb?x=1,301,https://fe80::1%eth0:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/api/a%2Fb?x=1,301,https://fe80::1%eth0:8999/api/a%2Fb?x=1,,
+[fe80::1%eth0]:443,GET,8999,/a%20b,301,https://fe80::1%eth0:8999/a%20b,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/a%20b"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/a%20b,301,https://fe80::1%eth0:8999/a%20b,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/a%20b,301,https://fe80::1%eth0:8999/a%20b,,
+[fe80::1%eth0]:443,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[fe80::1%eth0]:443,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[fe80::1%eth0]:443,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[fe80::1%eth0]:443,GET,8999,/api/登录,301,https://fe80::1%eth0:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/api/登录,301,https://fe80::1%eth0:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/api/登录,301,https://fe80::1%eth0:8999/api/%E7%99%BB%E5%BD%95,,
+[fe80::1%eth0]:443,GET,8999,/api/a#frag,301,https://fe80::1%eth0:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/api/a#frag,301,https://fe80::1%eth0:8999/api/a%23frag,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/api/a#frag,301,https://fe80::1%eth0:8999/api/a%23frag,,
+[fe80::1%eth0]:443,GET,8999,/api//x,301,https://fe80::1%eth0:8999/api//x,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/api//x"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/api//x,301,https://fe80::1%eth0:8999/api//x,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/api//x,301,https://fe80::1%eth0:8999/api//x,,
+[fe80::1%eth0]:443,GET,8999,/api/x?a=1&b=2,301,https://fe80::1%eth0:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/api/x?a=1&b=2,301,https://fe80::1%eth0:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/api/x?a=1&b=2,301,https://fe80::1%eth0:8999/api/x?a=1&b=2,,
+[fe80::1%eth0]:443,GET,8999,"/api/q""r",301,https://fe80::1%eth0:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,"/api/q""r",301,https://fe80::1%eth0:8999/api/q%22r,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,"/api/q""r",301,https://fe80::1%eth0:8999/api/q%22r,,
+[fe80::1%eth0]:443,GET,8999,/api/s<t,301,https://fe80::1%eth0:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,8999,/api/s<t,301,https://fe80::1%eth0:8999/api/s%3Ct,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,8999,/api/s<t,301,https://fe80::1%eth0:8999/api/s%3Ct,,
+example.com:0,GET,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,"<a href=""https://example.com:8999/"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,
+example.com:0,POST,8999,/,301,https://example.com:8999/,,
+example.com:0,GET,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,
+example.com:0,POST,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,,
+example.com:0,GET,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:0,POST,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,,
+example.com:0,GET,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:0,POST,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,,
+example.com:0,GET,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:8999/a%20b"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,
+example.com:0,POST,8999,/a%20b,301,https://example.com:8999/a%20b,,
+example.com:0,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:0,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:0,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:0,GET,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:0,POST,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,,
+example.com:0,GET,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,
+example.com:0,POST,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,,
+example.com:0,GET,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,"<a href=""https://example.com:8999/api//x"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,
+example.com:0,POST,8999,/api//x,301,https://example.com:8999/api//x,,
+example.com:0,GET,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:0,POST,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,,
+example.com:0,GET,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,
+example.com:0,POST,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,,
+example.com:0,GET,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,
+example.com:0,POST,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,,
+example.com:65536,GET,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,"<a href=""https://example.com:8999/"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,
+example.com:65536,POST,8999,/,301,https://example.com:8999/,,
+example.com:65536,GET,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,
+example.com:65536,POST,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,,
+example.com:65536,GET,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:65536,POST,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,,
+example.com:65536,GET,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:65536,POST,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,,
+example.com:65536,GET,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:8999/a%20b"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,
+example.com:65536,POST,8999,/a%20b,301,https://example.com:8999/a%20b,,
+example.com:65536,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:65536,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:65536,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:65536,GET,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:65536,POST,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,,
+example.com:65536,GET,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,
+example.com:65536,POST,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,,
+example.com:65536,GET,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,"<a href=""https://example.com:8999/api//x"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,
+example.com:65536,POST,8999,/api//x,301,https://example.com:8999/api//x,,
+example.com:65536,GET,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:65536,POST,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,,
+example.com:65536,GET,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,
+example.com:65536,POST,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,,
+example.com:65536,GET,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,
+example.com:65536,POST,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,,
+example.com:port,GET,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,"<a href=""https://example.com:8999/"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/,301,https://example.com:8999/,text/html; charset=utf-8,
+example.com:port,POST,8999,/,301,https://example.com:8999/,,
+example.com:port,GET,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,text/html; charset=utf-8,
+example.com:port,POST,8999,/admin-abc/containers,301,https://example.com:8999/admin-abc/containers,,
+example.com:port,GET,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:port,POST,8999,/login?next=%2Fuser,301,https://example.com:8999/login?next=%2Fuser,,
+example.com:port,GET,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:port,POST,8999,/api/a%2Fb?x=1,301,https://example.com:8999/api/a%2Fb?x=1,,
+example.com:port,GET,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:8999/a%20b"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/a%20b,301,https://example.com:8999/a%20b,text/html; charset=utf-8,
+example.com:port,POST,8999,/a%20b,301,https://example.com:8999/a%20b,,
+example.com:port,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:port,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:port,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:port,GET,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:port,POST,8999,/api/登录,301,https://example.com:8999/api/%E7%99%BB%E5%BD%95,,
+example.com:port,GET,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,text/html; charset=utf-8,
+example.com:port,POST,8999,/api/a#frag,301,https://example.com:8999/api/a%23frag,,
+example.com:port,GET,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,"<a href=""https://example.com:8999/api//x"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/api//x,301,https://example.com:8999/api//x,text/html; charset=utf-8,
+example.com:port,POST,8999,/api//x,301,https://example.com:8999/api//x,,
+example.com:port,GET,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:port,POST,8999,/api/x?a=1&b=2,301,https://example.com:8999/api/x?a=1&b=2,,
+example.com:port,GET,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,text/html; charset=utf-8,
+example.com:port,POST,8999,"/api/q""r",301,https://example.com:8999/api/q%22r,,
+example.com:port,GET,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,text/html; charset=utf-8,
+example.com:port,POST,8999,/api/s<t,301,https://example.com:8999/api/s%3Ct,,
+[::1,GET,8999,/,301,https://[::1:8999/,text/html; charset=utf-8,"<a href=""https://[::1:8999/"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/,301,https://[::1:8999/,text/html; charset=utf-8,
+[::1,POST,8999,/,301,https://[::1:8999/,,
+[::1,GET,8999,/admin-abc/containers,301,https://[::1:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://[::1:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/admin-abc/containers,301,https://[::1:8999/admin-abc/containers,text/html; charset=utf-8,
+[::1,POST,8999,/admin-abc/containers,301,https://[::1:8999/admin-abc/containers,,
+[::1,GET,8999,/login?next=%2Fuser,301,https://[::1:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://[::1:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/login?next=%2Fuser,301,https://[::1:8999/login?next=%2Fuser,text/html; charset=utf-8,
+[::1,POST,8999,/login?next=%2Fuser,301,https://[::1:8999/login?next=%2Fuser,,
+[::1,GET,8999,/api/a%2Fb?x=1,301,https://[::1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://[::1:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/api/a%2Fb?x=1,301,https://[::1:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+[::1,POST,8999,/api/a%2Fb?x=1,301,https://[::1:8999/api/a%2Fb?x=1,,
+[::1,GET,8999,/a%20b,301,https://[::1:8999/a%20b,text/html; charset=utf-8,"<a href=""https://[::1:8999/a%20b"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/a%20b,301,https://[::1:8999/a%20b,text/html; charset=utf-8,
+[::1,POST,8999,/a%20b,301,https://[::1:8999/a%20b,,
+[::1,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1,GET,8999,/api/登录,301,https://[::1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://[::1:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/api/登录,301,https://[::1:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+[::1,POST,8999,/api/登录,301,https://[::1:8999/api/%E7%99%BB%E5%BD%95,,
+[::1,GET,8999,/api/a#frag,301,https://[::1:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://[::1:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/api/a#frag,301,https://[::1:8999/api/a%23frag,text/html; charset=utf-8,
+[::1,POST,8999,/api/a#frag,301,https://[::1:8999/api/a%23frag,,
+[::1,GET,8999,/api//x,301,https://[::1:8999/api//x,text/html; charset=utf-8,"<a href=""https://[::1:8999/api//x"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/api//x,301,https://[::1:8999/api//x,text/html; charset=utf-8,
+[::1,POST,8999,/api//x,301,https://[::1:8999/api//x,,
+[::1,GET,8999,/api/x?a=1&b=2,301,https://[::1:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://[::1:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/api/x?a=1&b=2,301,https://[::1:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+[::1,POST,8999,/api/x?a=1&b=2,301,https://[::1:8999/api/x?a=1&b=2,,
+[::1,GET,8999,"/api/q""r",301,https://[::1:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://[::1:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,"/api/q""r",301,https://[::1:8999/api/q%22r,text/html; charset=utf-8,
+[::1,POST,8999,"/api/q""r",301,https://[::1:8999/api/q%22r,,
+[::1,GET,8999,/api/s<t,301,https://[::1:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://[::1:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+[::1,HEAD,8999,/api/s<t,301,https://[::1:8999/api/s%3Ct,text/html; charset=utf-8,
+[::1,POST,8999,/api/s<t,301,https://[::1:8999/api/s%3Ct,,
+localhost],GET,8999,/,301,https://localhost]:8999/,text/html; charset=utf-8,"<a href=""https://localhost]:8999/"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/,301,https://localhost]:8999/,text/html; charset=utf-8,
+localhost],POST,8999,/,301,https://localhost]:8999/,,
+localhost],GET,8999,/admin-abc/containers,301,https://localhost]:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://localhost]:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/admin-abc/containers,301,https://localhost]:8999/admin-abc/containers,text/html; charset=utf-8,
+localhost],POST,8999,/admin-abc/containers,301,https://localhost]:8999/admin-abc/containers,,
+localhost],GET,8999,/login?next=%2Fuser,301,https://localhost]:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://localhost]:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/login?next=%2Fuser,301,https://localhost]:8999/login?next=%2Fuser,text/html; charset=utf-8,
+localhost],POST,8999,/login?next=%2Fuser,301,https://localhost]:8999/login?next=%2Fuser,,
+localhost],GET,8999,/api/a%2Fb?x=1,301,https://localhost]:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://localhost]:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/api/a%2Fb?x=1,301,https://localhost]:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+localhost],POST,8999,/api/a%2Fb?x=1,301,https://localhost]:8999/api/a%2Fb?x=1,,
+localhost],GET,8999,/a%20b,301,https://localhost]:8999/a%20b,text/html; charset=utf-8,"<a href=""https://localhost]:8999/a%20b"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/a%20b,301,https://localhost]:8999/a%20b,text/html; charset=utf-8,
+localhost],POST,8999,/a%20b,301,https://localhost]:8999/a%20b,,
+localhost],GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost],HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost],POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost],GET,8999,/api/登录,301,https://localhost]:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://localhost]:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/api/登录,301,https://localhost]:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+localhost],POST,8999,/api/登录,301,https://localhost]:8999/api/%E7%99%BB%E5%BD%95,,
+localhost],GET,8999,/api/a#frag,301,https://localhost]:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://localhost]:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/api/a#frag,301,https://localhost]:8999/api/a%23frag,text/html; charset=utf-8,
+localhost],POST,8999,/api/a#frag,301,https://localhost]:8999/api/a%23frag,,
+localhost],GET,8999,/api//x,301,https://localhost]:8999/api//x,text/html; charset=utf-8,"<a href=""https://localhost]:8999/api//x"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/api//x,301,https://localhost]:8999/api//x,text/html; charset=utf-8,
+localhost],POST,8999,/api//x,301,https://localhost]:8999/api//x,,
+localhost],GET,8999,/api/x?a=1&b=2,301,https://localhost]:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://localhost]:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/api/x?a=1&b=2,301,https://localhost]:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+localhost],POST,8999,/api/x?a=1&b=2,301,https://localhost]:8999/api/x?a=1&b=2,,
+localhost],GET,8999,"/api/q""r",301,https://localhost]:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://localhost]:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,"/api/q""r",301,https://localhost]:8999/api/q%22r,text/html; charset=utf-8,
+localhost],POST,8999,"/api/q""r",301,https://localhost]:8999/api/q%22r,,
+localhost],GET,8999,/api/s<t,301,https://localhost]:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://localhost]:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+localhost],HEAD,8999,/api/s<t,301,https://localhost]:8999/api/s%3Ct,text/html; charset=utf-8,
+localhost],POST,8999,/api/s<t,301,https://localhost]:8999/api/s%3Ct,,
+localhost,GET,8999,/,301,https://localhost:8999/,text/html; charset=utf-8,"<a href=""https://localhost:8999/"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/,301,https://localhost:8999/,text/html; charset=utf-8,
+localhost,POST,8999,/,301,https://localhost:8999/,,
+localhost,GET,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://localhost:8999/admin-abc/containers"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,text/html; charset=utf-8,
+localhost,POST,8999,/admin-abc/containers,301,https://localhost:8999/admin-abc/containers,,
+localhost,GET,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://localhost:8999/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,text/html; charset=utf-8,
+localhost,POST,8999,/login?next=%2Fuser,301,https://localhost:8999/login?next=%2Fuser,,
+localhost,GET,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,text/html; charset=utf-8,
+localhost,POST,8999,/api/a%2Fb?x=1,301,https://localhost:8999/api/a%2Fb?x=1,,
+localhost,GET,8999,/a%20b,301,https://localhost:8999/a%20b,text/html; charset=utf-8,"<a href=""https://localhost:8999/a%20b"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/a%20b,301,https://localhost:8999/a%20b,text/html; charset=utf-8,
+localhost,POST,8999,/a%20b,301,https://localhost:8999/a%20b,,
+localhost,GET,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost,HEAD,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost,POST,8999,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost,GET,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+localhost,POST,8999,/api/登录,301,https://localhost:8999/api/%E7%99%BB%E5%BD%95,,
+localhost,GET,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/a%23frag"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,text/html; charset=utf-8,
+localhost,POST,8999,/api/a#frag,301,https://localhost:8999/api/a%23frag,,
+localhost,GET,8999,/api//x,301,https://localhost:8999/api//x,text/html; charset=utf-8,"<a href=""https://localhost:8999/api//x"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/api//x,301,https://localhost:8999/api//x,text/html; charset=utf-8,
+localhost,POST,8999,/api//x,301,https://localhost:8999/api//x,,
+localhost,GET,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,text/html; charset=utf-8,
+localhost,POST,8999,/api/x?a=1&b=2,301,https://localhost:8999/api/x?a=1&b=2,,
+localhost,GET,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/q%22r"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,text/html; charset=utf-8,
+localhost,POST,8999,"/api/q""r",301,https://localhost:8999/api/q%22r,,
+localhost,GET,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://localhost:8999/api/s%3Ct"">Moved Permanently</a>.\n\n"
+localhost,HEAD,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,text/html; charset=utf-8,
+localhost,POST,8999,/api/s<t,301,https://localhost:8999/api/s%3Ct,,
+154.16.173.136:8998,GET,9443,/,301,https://154.16.173.136:9443/,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/,301,https://154.16.173.136:9443/,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/,301,https://154.16.173.136:9443/,,
+154.16.173.136:8998,GET,9443,/admin-abc/containers,301,https://154.16.173.136:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/admin-abc/containers,301,https://154.16.173.136:9443/admin-abc/containers,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/admin-abc/containers,301,https://154.16.173.136:9443/admin-abc/containers,,
+154.16.173.136:8998,GET,9443,/login?next=%2Fuser,301,https://154.16.173.136:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/login?next=%2Fuser,301,https://154.16.173.136:9443/login?next=%2Fuser,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/login?next=%2Fuser,301,https://154.16.173.136:9443/login?next=%2Fuser,,
+154.16.173.136:8998,GET,9443,/api/a%2Fb?x=1,301,https://154.16.173.136:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/api/a%2Fb?x=1,301,https://154.16.173.136:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/api/a%2Fb?x=1,301,https://154.16.173.136:9443/api/a%2Fb?x=1,,
+154.16.173.136:8998,GET,9443,/a%20b,301,https://154.16.173.136:9443/a%20b,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/a%20b"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/a%20b,301,https://154.16.173.136:9443/a%20b,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/a%20b,301,https://154.16.173.136:9443/a%20b,,
+154.16.173.136:8998,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+154.16.173.136:8998,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+154.16.173.136:8998,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+154.16.173.136:8998,GET,9443,/api/登录,301,https://154.16.173.136:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/api/登录,301,https://154.16.173.136:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/api/登录,301,https://154.16.173.136:9443/api/%E7%99%BB%E5%BD%95,,
+154.16.173.136:8998,GET,9443,/api/a#frag,301,https://154.16.173.136:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/api/a#frag,301,https://154.16.173.136:9443/api/a%23frag,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/api/a#frag,301,https://154.16.173.136:9443/api/a%23frag,,
+154.16.173.136:8998,GET,9443,/api//x,301,https://154.16.173.136:9443/api//x,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/api//x"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/api//x,301,https://154.16.173.136:9443/api//x,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/api//x,301,https://154.16.173.136:9443/api//x,,
+154.16.173.136:8998,GET,9443,/api/x?a=1&b=2,301,https://154.16.173.136:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/api/x?a=1&b=2,301,https://154.16.173.136:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/api/x?a=1&b=2,301,https://154.16.173.136:9443/api/x?a=1&b=2,,
+154.16.173.136:8998,GET,9443,"/api/q""r",301,https://154.16.173.136:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,"/api/q""r",301,https://154.16.173.136:9443/api/q%22r,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,"/api/q""r",301,https://154.16.173.136:9443/api/q%22r,,
+154.16.173.136:8998,GET,9443,/api/s<t,301,https://154.16.173.136:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://154.16.173.136:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+154.16.173.136:8998,HEAD,9443,/api/s<t,301,https://154.16.173.136:9443/api/s%3Ct,text/html; charset=utf-8,
+154.16.173.136:8998,POST,9443,/api/s<t,301,https://154.16.173.136:9443/api/s%3Ct,,
+panel.example.com,GET,9443,/,301,https://panel.example.com:9443/,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/,301,https://panel.example.com:9443/,text/html; charset=utf-8,
+panel.example.com,POST,9443,/,301,https://panel.example.com:9443/,,
+panel.example.com,GET,9443,/admin-abc/containers,301,https://panel.example.com:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/admin-abc/containers,301,https://panel.example.com:9443/admin-abc/containers,text/html; charset=utf-8,
+panel.example.com,POST,9443,/admin-abc/containers,301,https://panel.example.com:9443/admin-abc/containers,,
+panel.example.com,GET,9443,/login?next=%2Fuser,301,https://panel.example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/login?next=%2Fuser,301,https://panel.example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,
+panel.example.com,POST,9443,/login?next=%2Fuser,301,https://panel.example.com:9443/login?next=%2Fuser,,
+panel.example.com,GET,9443,/api/a%2Fb?x=1,301,https://panel.example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/api/a%2Fb?x=1,301,https://panel.example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+panel.example.com,POST,9443,/api/a%2Fb?x=1,301,https://panel.example.com:9443/api/a%2Fb?x=1,,
+panel.example.com,GET,9443,/a%20b,301,https://panel.example.com:9443/a%20b,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/a%20b"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/a%20b,301,https://panel.example.com:9443/a%20b,text/html; charset=utf-8,
+panel.example.com,POST,9443,/a%20b,301,https://panel.example.com:9443/a%20b,,
+panel.example.com,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+panel.example.com,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+panel.example.com,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+panel.example.com,GET,9443,/api/登录,301,https://panel.example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/api/登录,301,https://panel.example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+panel.example.com,POST,9443,/api/登录,301,https://panel.example.com:9443/api/%E7%99%BB%E5%BD%95,,
+panel.example.com,GET,9443,/api/a#frag,301,https://panel.example.com:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/api/a#frag,301,https://panel.example.com:9443/api/a%23frag,text/html; charset=utf-8,
+panel.example.com,POST,9443,/api/a#frag,301,https://panel.example.com:9443/api/a%23frag,,
+panel.example.com,GET,9443,/api//x,301,https://panel.example.com:9443/api//x,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/api//x"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/api//x,301,https://panel.example.com:9443/api//x,text/html; charset=utf-8,
+panel.example.com,POST,9443,/api//x,301,https://panel.example.com:9443/api//x,,
+panel.example.com,GET,9443,/api/x?a=1&b=2,301,https://panel.example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/api/x?a=1&b=2,301,https://panel.example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+panel.example.com,POST,9443,/api/x?a=1&b=2,301,https://panel.example.com:9443/api/x?a=1&b=2,,
+panel.example.com,GET,9443,"/api/q""r",301,https://panel.example.com:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,"/api/q""r",301,https://panel.example.com:9443/api/q%22r,text/html; charset=utf-8,
+panel.example.com,POST,9443,"/api/q""r",301,https://panel.example.com:9443/api/q%22r,,
+panel.example.com,GET,9443,/api/s<t,301,https://panel.example.com:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://panel.example.com:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+panel.example.com,HEAD,9443,/api/s<t,301,https://panel.example.com:9443/api/s%3Ct,text/html; charset=utf-8,
+panel.example.com,POST,9443,/api/s<t,301,https://panel.example.com:9443/api/s%3Ct,,
+10.0.0.1:8998,GET,9443,/,301,https://10.0.0.1:9443/,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/,301,https://10.0.0.1:9443/,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/,301,https://10.0.0.1:9443/,,
+10.0.0.1:8998,GET,9443,/admin-abc/containers,301,https://10.0.0.1:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/admin-abc/containers,301,https://10.0.0.1:9443/admin-abc/containers,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/admin-abc/containers,301,https://10.0.0.1:9443/admin-abc/containers,,
+10.0.0.1:8998,GET,9443,/login?next=%2Fuser,301,https://10.0.0.1:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/login?next=%2Fuser,301,https://10.0.0.1:9443/login?next=%2Fuser,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/login?next=%2Fuser,301,https://10.0.0.1:9443/login?next=%2Fuser,,
+10.0.0.1:8998,GET,9443,/api/a%2Fb?x=1,301,https://10.0.0.1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/api/a%2Fb?x=1,301,https://10.0.0.1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/api/a%2Fb?x=1,301,https://10.0.0.1:9443/api/a%2Fb?x=1,,
+10.0.0.1:8998,GET,9443,/a%20b,301,https://10.0.0.1:9443/a%20b,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/a%20b"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/a%20b,301,https://10.0.0.1:9443/a%20b,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/a%20b,301,https://10.0.0.1:9443/a%20b,,
+10.0.0.1:8998,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+10.0.0.1:8998,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+10.0.0.1:8998,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+10.0.0.1:8998,GET,9443,/api/登录,301,https://10.0.0.1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/api/登录,301,https://10.0.0.1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/api/登录,301,https://10.0.0.1:9443/api/%E7%99%BB%E5%BD%95,,
+10.0.0.1:8998,GET,9443,/api/a#frag,301,https://10.0.0.1:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/api/a#frag,301,https://10.0.0.1:9443/api/a%23frag,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/api/a#frag,301,https://10.0.0.1:9443/api/a%23frag,,
+10.0.0.1:8998,GET,9443,/api//x,301,https://10.0.0.1:9443/api//x,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api//x"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/api//x,301,https://10.0.0.1:9443/api//x,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/api//x,301,https://10.0.0.1:9443/api//x,,
+10.0.0.1:8998,GET,9443,/api/x?a=1&b=2,301,https://10.0.0.1:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/api/x?a=1&b=2,301,https://10.0.0.1:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/api/x?a=1&b=2,301,https://10.0.0.1:9443/api/x?a=1&b=2,,
+10.0.0.1:8998,GET,9443,"/api/q""r",301,https://10.0.0.1:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,"/api/q""r",301,https://10.0.0.1:9443/api/q%22r,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,"/api/q""r",301,https://10.0.0.1:9443/api/q%22r,,
+10.0.0.1:8998,GET,9443,/api/s<t,301,https://10.0.0.1:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+10.0.0.1:8998,HEAD,9443,/api/s<t,301,https://10.0.0.1:9443/api/s%3Ct,text/html; charset=utf-8,
+10.0.0.1:8998,POST,9443,/api/s<t,301,https://10.0.0.1:9443/api/s%3Ct,,
+example.com:8999,GET,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,"<a href=""https://example.com:9443/"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,
+example.com:8999,POST,9443,/,301,https://example.com:9443/,,
+example.com:8999,GET,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,
+example.com:8999,POST,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,,
+example.com:8999,GET,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:8999,POST,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,,
+example.com:8999,GET,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:8999,POST,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,,
+example.com:8999,GET,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:9443/a%20b"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,
+example.com:8999,POST,9443,/a%20b,301,https://example.com:9443/a%20b,,
+example.com:8999,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:8999,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:8999,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:8999,GET,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:8999,POST,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,,
+example.com:8999,GET,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,
+example.com:8999,POST,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,,
+example.com:8999,GET,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,"<a href=""https://example.com:9443/api//x"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,
+example.com:8999,POST,9443,/api//x,301,https://example.com:9443/api//x,,
+example.com:8999,GET,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:8999,POST,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,,
+example.com:8999,GET,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,
+example.com:8999,POST,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,,
+example.com:8999,GET,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:8999,HEAD,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,
+example.com:8999,POST,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,,
+,GET,9443,/,301,https://localhost:9443/,text/html; charset=utf-8,"<a href=""https://localhost:9443/"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/,301,https://localhost:9443/,text/html; charset=utf-8,
+,POST,9443,/,301,https://localhost:9443/,,
+,GET,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://localhost:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,text/html; charset=utf-8,
+,POST,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,,
+,GET,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://localhost:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,text/html; charset=utf-8,
+,POST,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,,
+,GET,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+,POST,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,,
+,GET,9443,/a%20b,301,https://localhost:9443/a%20b,text/html; charset=utf-8,"<a href=""https://localhost:9443/a%20b"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/a%20b,301,https://localhost:9443/a%20b,text/html; charset=utf-8,
+,POST,9443,/a%20b,301,https://localhost:9443/a%20b,,
+,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+,GET,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+,POST,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,,
+,GET,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,text/html; charset=utf-8,
+,POST,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,,
+,GET,9443,/api//x,301,https://localhost:9443/api//x,text/html; charset=utf-8,"<a href=""https://localhost:9443/api//x"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/api//x,301,https://localhost:9443/api//x,text/html; charset=utf-8,
+,POST,9443,/api//x,301,https://localhost:9443/api//x,,
+,GET,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+,POST,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,,
+,GET,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+,HEAD,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,text/html; charset=utf-8,
+,POST,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,,
+,GET,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+,HEAD,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,text/html; charset=utf-8,
+,POST,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,,
+example.com:,GET,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,"<a href=""https://example.com:9443/"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,
+example.com:,POST,9443,/,301,https://example.com:9443/,,
+example.com:,GET,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,
+example.com:,POST,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,,
+example.com:,GET,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:,POST,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,,
+example.com:,GET,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:,POST,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,,
+example.com:,GET,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:9443/a%20b"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,
+example.com:,POST,9443,/a%20b,301,https://example.com:9443/a%20b,,
+example.com:,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:,GET,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:,POST,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,,
+example.com:,GET,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,
+example.com:,POST,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,,
+example.com:,GET,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,"<a href=""https://example.com:9443/api//x"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,
+example.com:,POST,9443,/api//x,301,https://example.com:9443/api//x,,
+example.com:,GET,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:,POST,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,,
+example.com:,GET,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,
+example.com:,POST,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,,
+example.com:,GET,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:,HEAD,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,
+example.com:,POST,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,,
+:8998,GET,9443,/,301,https://localhost:9443/,text/html; charset=utf-8,"<a href=""https://localhost:9443/"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/,301,https://localhost:9443/,text/html; charset=utf-8,
+:8998,POST,9443,/,301,https://localhost:9443/,,
+:8998,GET,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://localhost:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,text/html; charset=utf-8,
+:8998,POST,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,,
+:8998,GET,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://localhost:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,text/html; charset=utf-8,
+:8998,POST,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,,
+:8998,GET,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+:8998,POST,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,,
+:8998,GET,9443,/a%20b,301,https://localhost:9443/a%20b,text/html; charset=utf-8,"<a href=""https://localhost:9443/a%20b"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/a%20b,301,https://localhost:9443/a%20b,text/html; charset=utf-8,
+:8998,POST,9443,/a%20b,301,https://localhost:9443/a%20b,,
+:8998,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+:8998,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+:8998,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+:8998,GET,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+:8998,POST,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,,
+:8998,GET,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,text/html; charset=utf-8,
+:8998,POST,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,,
+:8998,GET,9443,/api//x,301,https://localhost:9443/api//x,text/html; charset=utf-8,"<a href=""https://localhost:9443/api//x"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/api//x,301,https://localhost:9443/api//x,text/html; charset=utf-8,
+:8998,POST,9443,/api//x,301,https://localhost:9443/api//x,,
+:8998,GET,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+:8998,POST,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,,
+:8998,GET,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,text/html; charset=utf-8,
+:8998,POST,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,,
+:8998,GET,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+:8998,HEAD,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,text/html; charset=utf-8,
+:8998,POST,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,,
+[::1]:8080,GET,9443,/,301,https://::1:9443/,text/html; charset=utf-8,"<a href=""https://::1:9443/"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/,301,https://::1:9443/,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/,301,https://::1:9443/,,
+[::1]:8080,GET,9443,/admin-abc/containers,301,https://::1:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://::1:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/admin-abc/containers,301,https://::1:9443/admin-abc/containers,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/admin-abc/containers,301,https://::1:9443/admin-abc/containers,,
+[::1]:8080,GET,9443,/login?next=%2Fuser,301,https://::1:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://::1:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/login?next=%2Fuser,301,https://::1:9443/login?next=%2Fuser,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/login?next=%2Fuser,301,https://::1:9443/login?next=%2Fuser,,
+[::1]:8080,GET,9443,/api/a%2Fb?x=1,301,https://::1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://::1:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/api/a%2Fb?x=1,301,https://::1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/api/a%2Fb?x=1,301,https://::1:9443/api/a%2Fb?x=1,,
+[::1]:8080,GET,9443,/a%20b,301,https://::1:9443/a%20b,text/html; charset=utf-8,"<a href=""https://::1:9443/a%20b"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/a%20b,301,https://::1:9443/a%20b,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/a%20b,301,https://::1:9443/a%20b,,
+[::1]:8080,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1]:8080,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1]:8080,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1]:8080,GET,9443,/api/登录,301,https://::1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://::1:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/api/登录,301,https://::1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/api/登录,301,https://::1:9443/api/%E7%99%BB%E5%BD%95,,
+[::1]:8080,GET,9443,/api/a#frag,301,https://::1:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://::1:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/api/a#frag,301,https://::1:9443/api/a%23frag,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/api/a#frag,301,https://::1:9443/api/a%23frag,,
+[::1]:8080,GET,9443,/api//x,301,https://::1:9443/api//x,text/html; charset=utf-8,"<a href=""https://::1:9443/api//x"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/api//x,301,https://::1:9443/api//x,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/api//x,301,https://::1:9443/api//x,,
+[::1]:8080,GET,9443,/api/x?a=1&b=2,301,https://::1:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://::1:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/api/x?a=1&b=2,301,https://::1:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/api/x?a=1&b=2,301,https://::1:9443/api/x?a=1&b=2,,
+[::1]:8080,GET,9443,"/api/q""r",301,https://::1:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://::1:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,"/api/q""r",301,https://::1:9443/api/q%22r,text/html; charset=utf-8,
+[::1]:8080,POST,9443,"/api/q""r",301,https://::1:9443/api/q%22r,,
+[::1]:8080,GET,9443,/api/s<t,301,https://::1:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://::1:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+[::1]:8080,HEAD,9443,/api/s<t,301,https://::1:9443/api/s%3Ct,text/html; charset=utf-8,
+[::1]:8080,POST,9443,/api/s<t,301,https://::1:9443/api/s%3Ct,,
+[::1],GET,9443,/,301,https://[::1]:9443/,text/html; charset=utf-8,"<a href=""https://[::1]:9443/"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/,301,https://[::1]:9443/,text/html; charset=utf-8,
+[::1],POST,9443,/,301,https://[::1]:9443/,,
+[::1],GET,9443,/admin-abc/containers,301,https://[::1]:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://[::1]:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/admin-abc/containers,301,https://[::1]:9443/admin-abc/containers,text/html; charset=utf-8,
+[::1],POST,9443,/admin-abc/containers,301,https://[::1]:9443/admin-abc/containers,,
+[::1],GET,9443,/login?next=%2Fuser,301,https://[::1]:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://[::1]:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/login?next=%2Fuser,301,https://[::1]:9443/login?next=%2Fuser,text/html; charset=utf-8,
+[::1],POST,9443,/login?next=%2Fuser,301,https://[::1]:9443/login?next=%2Fuser,,
+[::1],GET,9443,/api/a%2Fb?x=1,301,https://[::1]:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://[::1]:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/api/a%2Fb?x=1,301,https://[::1]:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+[::1],POST,9443,/api/a%2Fb?x=1,301,https://[::1]:9443/api/a%2Fb?x=1,,
+[::1],GET,9443,/a%20b,301,https://[::1]:9443/a%20b,text/html; charset=utf-8,"<a href=""https://[::1]:9443/a%20b"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/a%20b,301,https://[::1]:9443/a%20b,text/html; charset=utf-8,
+[::1],POST,9443,/a%20b,301,https://[::1]:9443/a%20b,,
+[::1],GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1],HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1],POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1],GET,9443,/api/登录,301,https://[::1]:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://[::1]:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/api/登录,301,https://[::1]:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+[::1],POST,9443,/api/登录,301,https://[::1]:9443/api/%E7%99%BB%E5%BD%95,,
+[::1],GET,9443,/api/a#frag,301,https://[::1]:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://[::1]:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/api/a#frag,301,https://[::1]:9443/api/a%23frag,text/html; charset=utf-8,
+[::1],POST,9443,/api/a#frag,301,https://[::1]:9443/api/a%23frag,,
+[::1],GET,9443,/api//x,301,https://[::1]:9443/api//x,text/html; charset=utf-8,"<a href=""https://[::1]:9443/api//x"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/api//x,301,https://[::1]:9443/api//x,text/html; charset=utf-8,
+[::1],POST,9443,/api//x,301,https://[::1]:9443/api//x,,
+[::1],GET,9443,/api/x?a=1&b=2,301,https://[::1]:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://[::1]:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/api/x?a=1&b=2,301,https://[::1]:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+[::1],POST,9443,/api/x?a=1&b=2,301,https://[::1]:9443/api/x?a=1&b=2,,
+[::1],GET,9443,"/api/q""r",301,https://[::1]:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://[::1]:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,"/api/q""r",301,https://[::1]:9443/api/q%22r,text/html; charset=utf-8,
+[::1],POST,9443,"/api/q""r",301,https://[::1]:9443/api/q%22r,,
+[::1],GET,9443,/api/s<t,301,https://[::1]:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://[::1]:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+[::1],HEAD,9443,/api/s<t,301,https://[::1]:9443/api/s%3Ct,text/html; charset=utf-8,
+[::1],POST,9443,/api/s<t,301,https://[::1]:9443/api/s%3Ct,,
+::1,GET,9443,/,301,https://::1:9443/,text/html; charset=utf-8,"<a href=""https://::1:9443/"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/,301,https://::1:9443/,text/html; charset=utf-8,
+::1,POST,9443,/,301,https://::1:9443/,,
+::1,GET,9443,/admin-abc/containers,301,https://::1:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://::1:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/admin-abc/containers,301,https://::1:9443/admin-abc/containers,text/html; charset=utf-8,
+::1,POST,9443,/admin-abc/containers,301,https://::1:9443/admin-abc/containers,,
+::1,GET,9443,/login?next=%2Fuser,301,https://::1:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://::1:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/login?next=%2Fuser,301,https://::1:9443/login?next=%2Fuser,text/html; charset=utf-8,
+::1,POST,9443,/login?next=%2Fuser,301,https://::1:9443/login?next=%2Fuser,,
+::1,GET,9443,/api/a%2Fb?x=1,301,https://::1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://::1:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/api/a%2Fb?x=1,301,https://::1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+::1,POST,9443,/api/a%2Fb?x=1,301,https://::1:9443/api/a%2Fb?x=1,,
+::1,GET,9443,/a%20b,301,https://::1:9443/a%20b,text/html; charset=utf-8,"<a href=""https://::1:9443/a%20b"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/a%20b,301,https://::1:9443/a%20b,text/html; charset=utf-8,
+::1,POST,9443,/a%20b,301,https://::1:9443/a%20b,,
+::1,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+::1,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+::1,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+::1,GET,9443,/api/登录,301,https://::1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://::1:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/api/登录,301,https://::1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+::1,POST,9443,/api/登录,301,https://::1:9443/api/%E7%99%BB%E5%BD%95,,
+::1,GET,9443,/api/a#frag,301,https://::1:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://::1:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/api/a#frag,301,https://::1:9443/api/a%23frag,text/html; charset=utf-8,
+::1,POST,9443,/api/a#frag,301,https://::1:9443/api/a%23frag,,
+::1,GET,9443,/api//x,301,https://::1:9443/api//x,text/html; charset=utf-8,"<a href=""https://::1:9443/api//x"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/api//x,301,https://::1:9443/api//x,text/html; charset=utf-8,
+::1,POST,9443,/api//x,301,https://::1:9443/api//x,,
+::1,GET,9443,/api/x?a=1&b=2,301,https://::1:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://::1:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/api/x?a=1&b=2,301,https://::1:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+::1,POST,9443,/api/x?a=1&b=2,301,https://::1:9443/api/x?a=1&b=2,,
+::1,GET,9443,"/api/q""r",301,https://::1:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://::1:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,"/api/q""r",301,https://::1:9443/api/q%22r,text/html; charset=utf-8,
+::1,POST,9443,"/api/q""r",301,https://::1:9443/api/q%22r,,
+::1,GET,9443,/api/s<t,301,https://::1:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://::1:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+::1,HEAD,9443,/api/s<t,301,https://::1:9443/api/s%3Ct,text/html; charset=utf-8,
+::1,POST,9443,/api/s<t,301,https://::1:9443/api/s%3Ct,,
+a:b:c,GET,9443,/,301,https://a:b:c:9443/,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/,301,https://a:b:c:9443/,text/html; charset=utf-8,
+a:b:c,POST,9443,/,301,https://a:b:c:9443/,,
+a:b:c,GET,9443,/admin-abc/containers,301,https://a:b:c:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/admin-abc/containers,301,https://a:b:c:9443/admin-abc/containers,text/html; charset=utf-8,
+a:b:c,POST,9443,/admin-abc/containers,301,https://a:b:c:9443/admin-abc/containers,,
+a:b:c,GET,9443,/login?next=%2Fuser,301,https://a:b:c:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/login?next=%2Fuser,301,https://a:b:c:9443/login?next=%2Fuser,text/html; charset=utf-8,
+a:b:c,POST,9443,/login?next=%2Fuser,301,https://a:b:c:9443/login?next=%2Fuser,,
+a:b:c,GET,9443,/api/a%2Fb?x=1,301,https://a:b:c:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/api/a%2Fb?x=1,301,https://a:b:c:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+a:b:c,POST,9443,/api/a%2Fb?x=1,301,https://a:b:c:9443/api/a%2Fb?x=1,,
+a:b:c,GET,9443,/a%20b,301,https://a:b:c:9443/a%20b,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/a%20b"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/a%20b,301,https://a:b:c:9443/a%20b,text/html; charset=utf-8,
+a:b:c,POST,9443,/a%20b,301,https://a:b:c:9443/a%20b,,
+a:b:c,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+a:b:c,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+a:b:c,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+a:b:c,GET,9443,/api/登录,301,https://a:b:c:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/api/登录,301,https://a:b:c:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+a:b:c,POST,9443,/api/登录,301,https://a:b:c:9443/api/%E7%99%BB%E5%BD%95,,
+a:b:c,GET,9443,/api/a#frag,301,https://a:b:c:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/api/a#frag,301,https://a:b:c:9443/api/a%23frag,text/html; charset=utf-8,
+a:b:c,POST,9443,/api/a#frag,301,https://a:b:c:9443/api/a%23frag,,
+a:b:c,GET,9443,/api//x,301,https://a:b:c:9443/api//x,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/api//x"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/api//x,301,https://a:b:c:9443/api//x,text/html; charset=utf-8,
+a:b:c,POST,9443,/api//x,301,https://a:b:c:9443/api//x,,
+a:b:c,GET,9443,/api/x?a=1&b=2,301,https://a:b:c:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/api/x?a=1&b=2,301,https://a:b:c:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+a:b:c,POST,9443,/api/x?a=1&b=2,301,https://a:b:c:9443/api/x?a=1&b=2,,
+a:b:c,GET,9443,"/api/q""r",301,https://a:b:c:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,"/api/q""r",301,https://a:b:c:9443/api/q%22r,text/html; charset=utf-8,
+a:b:c,POST,9443,"/api/q""r",301,https://a:b:c:9443/api/q%22r,,
+a:b:c,GET,9443,/api/s<t,301,https://a:b:c:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://a:b:c:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+a:b:c,HEAD,9443,/api/s<t,301,https://a:b:c:9443/api/s%3Ct,text/html; charset=utf-8,
+a:b:c,POST,9443,/api/s<t,301,https://a:b:c:9443/api/s%3Ct,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/,301,https://UPPER.EXAMPLE.COM:9443/,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/,301,https://UPPER.EXAMPLE.COM:9443/,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/,301,https://UPPER.EXAMPLE.COM:9443/,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/admin-abc/containers,301,https://UPPER.EXAMPLE.COM:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/admin-abc/containers,301,https://UPPER.EXAMPLE.COM:9443/admin-abc/containers,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/admin-abc/containers,301,https://UPPER.EXAMPLE.COM:9443/admin-abc/containers,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/login?next=%2Fuser,301,https://UPPER.EXAMPLE.COM:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/login?next=%2Fuser,301,https://UPPER.EXAMPLE.COM:9443/login?next=%2Fuser,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/login?next=%2Fuser,301,https://UPPER.EXAMPLE.COM:9443/login?next=%2Fuser,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/api/a%2Fb?x=1,301,https://UPPER.EXAMPLE.COM:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/api/a%2Fb?x=1,301,https://UPPER.EXAMPLE.COM:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/api/a%2Fb?x=1,301,https://UPPER.EXAMPLE.COM:9443/api/a%2Fb?x=1,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/a%20b,301,https://UPPER.EXAMPLE.COM:9443/a%20b,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/a%20b"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/a%20b,301,https://UPPER.EXAMPLE.COM:9443/a%20b,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/a%20b,301,https://UPPER.EXAMPLE.COM:9443/a%20b,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+UPPER.EXAMPLE.COM:8443,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+UPPER.EXAMPLE.COM:8443,GET,9443,/api/登录,301,https://UPPER.EXAMPLE.COM:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/api/登录,301,https://UPPER.EXAMPLE.COM:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/api/登录,301,https://UPPER.EXAMPLE.COM:9443/api/%E7%99%BB%E5%BD%95,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/api/a#frag,301,https://UPPER.EXAMPLE.COM:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/api/a#frag,301,https://UPPER.EXAMPLE.COM:9443/api/a%23frag,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/api/a#frag,301,https://UPPER.EXAMPLE.COM:9443/api/a%23frag,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/api//x,301,https://UPPER.EXAMPLE.COM:9443/api//x,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/api//x"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/api//x,301,https://UPPER.EXAMPLE.COM:9443/api//x,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/api//x,301,https://UPPER.EXAMPLE.COM:9443/api//x,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/api/x?a=1&b=2,301,https://UPPER.EXAMPLE.COM:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/api/x?a=1&b=2,301,https://UPPER.EXAMPLE.COM:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/api/x?a=1&b=2,301,https://UPPER.EXAMPLE.COM:9443/api/x?a=1&b=2,,
+UPPER.EXAMPLE.COM:8443,GET,9443,"/api/q""r",301,https://UPPER.EXAMPLE.COM:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,"/api/q""r",301,https://UPPER.EXAMPLE.COM:9443/api/q%22r,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,"/api/q""r",301,https://UPPER.EXAMPLE.COM:9443/api/q%22r,,
+UPPER.EXAMPLE.COM:8443,GET,9443,/api/s<t,301,https://UPPER.EXAMPLE.COM:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://UPPER.EXAMPLE.COM:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+UPPER.EXAMPLE.COM:8443,HEAD,9443,/api/s<t,301,https://UPPER.EXAMPLE.COM:9443/api/s%3Ct,text/html; charset=utf-8,
+UPPER.EXAMPLE.COM:8443,POST,9443,/api/s<t,301,https://UPPER.EXAMPLE.COM:9443/api/s%3Ct,,
+" 10.0.0.1:8998 ",GET,9443,/,301,https://10.0.0.1:9443/,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/,301,https://10.0.0.1:9443/,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/,301,https://10.0.0.1:9443/,,
+" 10.0.0.1:8998 ",GET,9443,/admin-abc/containers,301,https://10.0.0.1:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/admin-abc/containers,301,https://10.0.0.1:9443/admin-abc/containers,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/admin-abc/containers,301,https://10.0.0.1:9443/admin-abc/containers,,
+" 10.0.0.1:8998 ",GET,9443,/login?next=%2Fuser,301,https://10.0.0.1:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/login?next=%2Fuser,301,https://10.0.0.1:9443/login?next=%2Fuser,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/login?next=%2Fuser,301,https://10.0.0.1:9443/login?next=%2Fuser,,
+" 10.0.0.1:8998 ",GET,9443,/api/a%2Fb?x=1,301,https://10.0.0.1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/api/a%2Fb?x=1,301,https://10.0.0.1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/api/a%2Fb?x=1,301,https://10.0.0.1:9443/api/a%2Fb?x=1,,
+" 10.0.0.1:8998 ",GET,9443,/a%20b,301,https://10.0.0.1:9443/a%20b,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/a%20b"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/a%20b,301,https://10.0.0.1:9443/a%20b,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/a%20b,301,https://10.0.0.1:9443/a%20b,,
+" 10.0.0.1:8998 ",GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+" 10.0.0.1:8998 ",HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+" 10.0.0.1:8998 ",POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+" 10.0.0.1:8998 ",GET,9443,/api/登录,301,https://10.0.0.1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/api/登录,301,https://10.0.0.1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/api/登录,301,https://10.0.0.1:9443/api/%E7%99%BB%E5%BD%95,,
+" 10.0.0.1:8998 ",GET,9443,/api/a#frag,301,https://10.0.0.1:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/api/a#frag,301,https://10.0.0.1:9443/api/a%23frag,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/api/a#frag,301,https://10.0.0.1:9443/api/a%23frag,,
+" 10.0.0.1:8998 ",GET,9443,/api//x,301,https://10.0.0.1:9443/api//x,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api//x"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/api//x,301,https://10.0.0.1:9443/api//x,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/api//x,301,https://10.0.0.1:9443/api//x,,
+" 10.0.0.1:8998 ",GET,9443,/api/x?a=1&b=2,301,https://10.0.0.1:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/api/x?a=1&b=2,301,https://10.0.0.1:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/api/x?a=1&b=2,301,https://10.0.0.1:9443/api/x?a=1&b=2,,
+" 10.0.0.1:8998 ",GET,9443,"/api/q""r",301,https://10.0.0.1:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,"/api/q""r",301,https://10.0.0.1:9443/api/q%22r,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,"/api/q""r",301,https://10.0.0.1:9443/api/q%22r,,
+" 10.0.0.1:8998 ",GET,9443,/api/s<t,301,https://10.0.0.1:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://10.0.0.1:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+" 10.0.0.1:8998 ",HEAD,9443,/api/s<t,301,https://10.0.0.1:9443/api/s%3Ct,text/html; charset=utf-8,
+" 10.0.0.1:8998 ",POST,9443,/api/s<t,301,https://10.0.0.1:9443/api/s%3Ct,,
+[fe80::1%eth0]:443,GET,9443,/,301,https://fe80::1%eth0:9443/,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/,301,https://fe80::1%eth0:9443/,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/,301,https://fe80::1%eth0:9443/,,
+[fe80::1%eth0]:443,GET,9443,/admin-abc/containers,301,https://fe80::1%eth0:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/admin-abc/containers,301,https://fe80::1%eth0:9443/admin-abc/containers,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/admin-abc/containers,301,https://fe80::1%eth0:9443/admin-abc/containers,,
+[fe80::1%eth0]:443,GET,9443,/login?next=%2Fuser,301,https://fe80::1%eth0:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/login?next=%2Fuser,301,https://fe80::1%eth0:9443/login?next=%2Fuser,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/login?next=%2Fuser,301,https://fe80::1%eth0:9443/login?next=%2Fuser,,
+[fe80::1%eth0]:443,GET,9443,/api/a%2Fb?x=1,301,https://fe80::1%eth0:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/api/a%2Fb?x=1,301,https://fe80::1%eth0:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/api/a%2Fb?x=1,301,https://fe80::1%eth0:9443/api/a%2Fb?x=1,,
+[fe80::1%eth0]:443,GET,9443,/a%20b,301,https://fe80::1%eth0:9443/a%20b,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/a%20b"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/a%20b,301,https://fe80::1%eth0:9443/a%20b,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/a%20b,301,https://fe80::1%eth0:9443/a%20b,,
+[fe80::1%eth0]:443,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[fe80::1%eth0]:443,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[fe80::1%eth0]:443,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[fe80::1%eth0]:443,GET,9443,/api/登录,301,https://fe80::1%eth0:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/api/登录,301,https://fe80::1%eth0:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/api/登录,301,https://fe80::1%eth0:9443/api/%E7%99%BB%E5%BD%95,,
+[fe80::1%eth0]:443,GET,9443,/api/a#frag,301,https://fe80::1%eth0:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/api/a#frag,301,https://fe80::1%eth0:9443/api/a%23frag,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/api/a#frag,301,https://fe80::1%eth0:9443/api/a%23frag,,
+[fe80::1%eth0]:443,GET,9443,/api//x,301,https://fe80::1%eth0:9443/api//x,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/api//x"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/api//x,301,https://fe80::1%eth0:9443/api//x,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/api//x,301,https://fe80::1%eth0:9443/api//x,,
+[fe80::1%eth0]:443,GET,9443,/api/x?a=1&b=2,301,https://fe80::1%eth0:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/api/x?a=1&b=2,301,https://fe80::1%eth0:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/api/x?a=1&b=2,301,https://fe80::1%eth0:9443/api/x?a=1&b=2,,
+[fe80::1%eth0]:443,GET,9443,"/api/q""r",301,https://fe80::1%eth0:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,"/api/q""r",301,https://fe80::1%eth0:9443/api/q%22r,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,"/api/q""r",301,https://fe80::1%eth0:9443/api/q%22r,,
+[fe80::1%eth0]:443,GET,9443,/api/s<t,301,https://fe80::1%eth0:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://fe80::1%eth0:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+[fe80::1%eth0]:443,HEAD,9443,/api/s<t,301,https://fe80::1%eth0:9443/api/s%3Ct,text/html; charset=utf-8,
+[fe80::1%eth0]:443,POST,9443,/api/s<t,301,https://fe80::1%eth0:9443/api/s%3Ct,,
+example.com:0,GET,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,"<a href=""https://example.com:9443/"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,
+example.com:0,POST,9443,/,301,https://example.com:9443/,,
+example.com:0,GET,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,
+example.com:0,POST,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,,
+example.com:0,GET,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:0,POST,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,,
+example.com:0,GET,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:0,POST,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,,
+example.com:0,GET,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:9443/a%20b"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,
+example.com:0,POST,9443,/a%20b,301,https://example.com:9443/a%20b,,
+example.com:0,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:0,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:0,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:0,GET,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:0,POST,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,,
+example.com:0,GET,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,
+example.com:0,POST,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,,
+example.com:0,GET,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,"<a href=""https://example.com:9443/api//x"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,
+example.com:0,POST,9443,/api//x,301,https://example.com:9443/api//x,,
+example.com:0,GET,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:0,POST,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,,
+example.com:0,GET,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,
+example.com:0,POST,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,,
+example.com:0,GET,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:0,HEAD,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,
+example.com:0,POST,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,,
+example.com:65536,GET,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,"<a href=""https://example.com:9443/"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,
+example.com:65536,POST,9443,/,301,https://example.com:9443/,,
+example.com:65536,GET,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,
+example.com:65536,POST,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,,
+example.com:65536,GET,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:65536,POST,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,,
+example.com:65536,GET,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:65536,POST,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,,
+example.com:65536,GET,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:9443/a%20b"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,
+example.com:65536,POST,9443,/a%20b,301,https://example.com:9443/a%20b,,
+example.com:65536,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:65536,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:65536,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:65536,GET,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:65536,POST,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,,
+example.com:65536,GET,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,
+example.com:65536,POST,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,,
+example.com:65536,GET,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,"<a href=""https://example.com:9443/api//x"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,
+example.com:65536,POST,9443,/api//x,301,https://example.com:9443/api//x,,
+example.com:65536,GET,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:65536,POST,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,,
+example.com:65536,GET,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,
+example.com:65536,POST,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,,
+example.com:65536,GET,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:65536,HEAD,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,
+example.com:65536,POST,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,,
+example.com:port,GET,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,"<a href=""https://example.com:9443/"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/,301,https://example.com:9443/,text/html; charset=utf-8,
+example.com:port,POST,9443,/,301,https://example.com:9443/,,
+example.com:port,GET,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://example.com:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,text/html; charset=utf-8,
+example.com:port,POST,9443,/admin-abc/containers,301,https://example.com:9443/admin-abc/containers,,
+example.com:port,GET,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://example.com:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,text/html; charset=utf-8,
+example.com:port,POST,9443,/login?next=%2Fuser,301,https://example.com:9443/login?next=%2Fuser,,
+example.com:port,GET,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+example.com:port,POST,9443,/api/a%2Fb?x=1,301,https://example.com:9443/api/a%2Fb?x=1,,
+example.com:port,GET,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,"<a href=""https://example.com:9443/a%20b"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/a%20b,301,https://example.com:9443/a%20b,text/html; charset=utf-8,
+example.com:port,POST,9443,/a%20b,301,https://example.com:9443/a%20b,,
+example.com:port,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:port,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:port,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+example.com:port,GET,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+example.com:port,POST,9443,/api/登录,301,https://example.com:9443/api/%E7%99%BB%E5%BD%95,,
+example.com:port,GET,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,text/html; charset=utf-8,
+example.com:port,POST,9443,/api/a#frag,301,https://example.com:9443/api/a%23frag,,
+example.com:port,GET,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,"<a href=""https://example.com:9443/api//x"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/api//x,301,https://example.com:9443/api//x,text/html; charset=utf-8,
+example.com:port,POST,9443,/api//x,301,https://example.com:9443/api//x,,
+example.com:port,GET,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+example.com:port,POST,9443,/api/x?a=1&b=2,301,https://example.com:9443/api/x?a=1&b=2,,
+example.com:port,GET,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,text/html; charset=utf-8,
+example.com:port,POST,9443,"/api/q""r",301,https://example.com:9443/api/q%22r,,
+example.com:port,GET,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://example.com:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+example.com:port,HEAD,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,text/html; charset=utf-8,
+example.com:port,POST,9443,/api/s<t,301,https://example.com:9443/api/s%3Ct,,
+[::1,GET,9443,/,301,https://[::1:9443/,text/html; charset=utf-8,"<a href=""https://[::1:9443/"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/,301,https://[::1:9443/,text/html; charset=utf-8,
+[::1,POST,9443,/,301,https://[::1:9443/,,
+[::1,GET,9443,/admin-abc/containers,301,https://[::1:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://[::1:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/admin-abc/containers,301,https://[::1:9443/admin-abc/containers,text/html; charset=utf-8,
+[::1,POST,9443,/admin-abc/containers,301,https://[::1:9443/admin-abc/containers,,
+[::1,GET,9443,/login?next=%2Fuser,301,https://[::1:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://[::1:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/login?next=%2Fuser,301,https://[::1:9443/login?next=%2Fuser,text/html; charset=utf-8,
+[::1,POST,9443,/login?next=%2Fuser,301,https://[::1:9443/login?next=%2Fuser,,
+[::1,GET,9443,/api/a%2Fb?x=1,301,https://[::1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://[::1:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/api/a%2Fb?x=1,301,https://[::1:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+[::1,POST,9443,/api/a%2Fb?x=1,301,https://[::1:9443/api/a%2Fb?x=1,,
+[::1,GET,9443,/a%20b,301,https://[::1:9443/a%20b,text/html; charset=utf-8,"<a href=""https://[::1:9443/a%20b"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/a%20b,301,https://[::1:9443/a%20b,text/html; charset=utf-8,
+[::1,POST,9443,/a%20b,301,https://[::1:9443/a%20b,,
+[::1,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+[::1,GET,9443,/api/登录,301,https://[::1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://[::1:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/api/登录,301,https://[::1:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+[::1,POST,9443,/api/登录,301,https://[::1:9443/api/%E7%99%BB%E5%BD%95,,
+[::1,GET,9443,/api/a#frag,301,https://[::1:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://[::1:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/api/a#frag,301,https://[::1:9443/api/a%23frag,text/html; charset=utf-8,
+[::1,POST,9443,/api/a#frag,301,https://[::1:9443/api/a%23frag,,
+[::1,GET,9443,/api//x,301,https://[::1:9443/api//x,text/html; charset=utf-8,"<a href=""https://[::1:9443/api//x"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/api//x,301,https://[::1:9443/api//x,text/html; charset=utf-8,
+[::1,POST,9443,/api//x,301,https://[::1:9443/api//x,,
+[::1,GET,9443,/api/x?a=1&b=2,301,https://[::1:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://[::1:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/api/x?a=1&b=2,301,https://[::1:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+[::1,POST,9443,/api/x?a=1&b=2,301,https://[::1:9443/api/x?a=1&b=2,,
+[::1,GET,9443,"/api/q""r",301,https://[::1:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://[::1:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,"/api/q""r",301,https://[::1:9443/api/q%22r,text/html; charset=utf-8,
+[::1,POST,9443,"/api/q""r",301,https://[::1:9443/api/q%22r,,
+[::1,GET,9443,/api/s<t,301,https://[::1:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://[::1:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+[::1,HEAD,9443,/api/s<t,301,https://[::1:9443/api/s%3Ct,text/html; charset=utf-8,
+[::1,POST,9443,/api/s<t,301,https://[::1:9443/api/s%3Ct,,
+localhost],GET,9443,/,301,https://localhost]:9443/,text/html; charset=utf-8,"<a href=""https://localhost]:9443/"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/,301,https://localhost]:9443/,text/html; charset=utf-8,
+localhost],POST,9443,/,301,https://localhost]:9443/,,
+localhost],GET,9443,/admin-abc/containers,301,https://localhost]:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://localhost]:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/admin-abc/containers,301,https://localhost]:9443/admin-abc/containers,text/html; charset=utf-8,
+localhost],POST,9443,/admin-abc/containers,301,https://localhost]:9443/admin-abc/containers,,
+localhost],GET,9443,/login?next=%2Fuser,301,https://localhost]:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://localhost]:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/login?next=%2Fuser,301,https://localhost]:9443/login?next=%2Fuser,text/html; charset=utf-8,
+localhost],POST,9443,/login?next=%2Fuser,301,https://localhost]:9443/login?next=%2Fuser,,
+localhost],GET,9443,/api/a%2Fb?x=1,301,https://localhost]:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://localhost]:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/api/a%2Fb?x=1,301,https://localhost]:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+localhost],POST,9443,/api/a%2Fb?x=1,301,https://localhost]:9443/api/a%2Fb?x=1,,
+localhost],GET,9443,/a%20b,301,https://localhost]:9443/a%20b,text/html; charset=utf-8,"<a href=""https://localhost]:9443/a%20b"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/a%20b,301,https://localhost]:9443/a%20b,text/html; charset=utf-8,
+localhost],POST,9443,/a%20b,301,https://localhost]:9443/a%20b,,
+localhost],GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost],HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost],POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost],GET,9443,/api/登录,301,https://localhost]:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://localhost]:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/api/登录,301,https://localhost]:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+localhost],POST,9443,/api/登录,301,https://localhost]:9443/api/%E7%99%BB%E5%BD%95,,
+localhost],GET,9443,/api/a#frag,301,https://localhost]:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://localhost]:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/api/a#frag,301,https://localhost]:9443/api/a%23frag,text/html; charset=utf-8,
+localhost],POST,9443,/api/a#frag,301,https://localhost]:9443/api/a%23frag,,
+localhost],GET,9443,/api//x,301,https://localhost]:9443/api//x,text/html; charset=utf-8,"<a href=""https://localhost]:9443/api//x"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/api//x,301,https://localhost]:9443/api//x,text/html; charset=utf-8,
+localhost],POST,9443,/api//x,301,https://localhost]:9443/api//x,,
+localhost],GET,9443,/api/x?a=1&b=2,301,https://localhost]:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://localhost]:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/api/x?a=1&b=2,301,https://localhost]:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+localhost],POST,9443,/api/x?a=1&b=2,301,https://localhost]:9443/api/x?a=1&b=2,,
+localhost],GET,9443,"/api/q""r",301,https://localhost]:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://localhost]:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,"/api/q""r",301,https://localhost]:9443/api/q%22r,text/html; charset=utf-8,
+localhost],POST,9443,"/api/q""r",301,https://localhost]:9443/api/q%22r,,
+localhost],GET,9443,/api/s<t,301,https://localhost]:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://localhost]:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+localhost],HEAD,9443,/api/s<t,301,https://localhost]:9443/api/s%3Ct,text/html; charset=utf-8,
+localhost],POST,9443,/api/s<t,301,https://localhost]:9443/api/s%3Ct,,
+localhost,GET,9443,/,301,https://localhost:9443/,text/html; charset=utf-8,"<a href=""https://localhost:9443/"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/,301,https://localhost:9443/,text/html; charset=utf-8,
+localhost,POST,9443,/,301,https://localhost:9443/,,
+localhost,GET,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,text/html; charset=utf-8,"<a href=""https://localhost:9443/admin-abc/containers"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,text/html; charset=utf-8,
+localhost,POST,9443,/admin-abc/containers,301,https://localhost:9443/admin-abc/containers,,
+localhost,GET,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,text/html; charset=utf-8,"<a href=""https://localhost:9443/login?next=%2Fuser"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,text/html; charset=utf-8,
+localhost,POST,9443,/login?next=%2Fuser,301,https://localhost:9443/login?next=%2Fuser,,
+localhost,GET,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/a%2Fb?x=1"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,text/html; charset=utf-8,
+localhost,POST,9443,/api/a%2Fb?x=1,301,https://localhost:9443/api/a%2Fb?x=1,,
+localhost,GET,9443,/a%20b,301,https://localhost:9443/a%20b,text/html; charset=utf-8,"<a href=""https://localhost:9443/a%20b"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/a%20b,301,https://localhost:9443/a%20b,text/html; charset=utf-8,
+localhost,POST,9443,/a%20b,301,https://localhost:9443/a%20b,,
+localhost,GET,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost,HEAD,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost,POST,9443,/api/%,rejected,,,"panic:invalid NewRequest arguments; parse ""/api/%"": invalid URL escape ""%"""
+localhost,GET,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/%E7%99%BB%E5%BD%95"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,text/html; charset=utf-8,
+localhost,POST,9443,/api/登录,301,https://localhost:9443/api/%E7%99%BB%E5%BD%95,,
+localhost,GET,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/a%23frag"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,text/html; charset=utf-8,
+localhost,POST,9443,/api/a#frag,301,https://localhost:9443/api/a%23frag,,
+localhost,GET,9443,/api//x,301,https://localhost:9443/api//x,text/html; charset=utf-8,"<a href=""https://localhost:9443/api//x"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/api//x,301,https://localhost:9443/api//x,text/html; charset=utf-8,
+localhost,POST,9443,/api//x,301,https://localhost:9443/api//x,,
+localhost,GET,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/x?a=1&amp;b=2"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,text/html; charset=utf-8,
+localhost,POST,9443,/api/x?a=1&b=2,301,https://localhost:9443/api/x?a=1&b=2,,
+localhost,GET,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/q%22r"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,text/html; charset=utf-8,
+localhost,POST,9443,"/api/q""r",301,https://localhost:9443/api/q%22r,,
+localhost,GET,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,text/html; charset=utf-8,"<a href=""https://localhost:9443/api/s%3Ct"">Moved Permanently</a>.\n\n"
+localhost,HEAD,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,text/html; charset=utf-8,
+localhost,POST,9443,/api/s<t,301,https://localhost:9443/api/s%3Ct,,

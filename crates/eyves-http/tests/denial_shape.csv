@@ -1,0 +1,86 @@
+policy,path,remote,xff,real_ip,cf,status,content_type,cache_control,nosniff,body,reached_next
+empty,/api/version,192.0.2.8:50000,,,,204,,,,,true
+empty,/api/version,198.51.100.8:50000,,,,204,,,,,true
+empty,/api/v2/instances,198.51.100.8:50000,,,,204,,,,,true
+empty,/api,198.51.100.8:50000,,,,204,,,,,true
+empty,/api/,198.51.100.8:50000,,,,204,,,,,true
+empty,/APX/version,198.51.100.8:50000,,,,204,,,,,true
+empty,/login,198.51.100.8:50000,,,,204,,,,,true
+empty,/,198.51.100.8:50000,,,,204,,,,,true
+empty,/assets/app.js,198.51.100.8:50000,,,,204,,,,,true
+empty,/api/version,127.0.0.1:40000,,,,204,,,,,true
+empty,/api/version,[::1]:40000,,,,204,,,,,true
+empty,/api/version,10.0.0.1:55555,"203.0.113.7, 10.0.0.1",,,204,,,,,true
+empty,/api/version,10.0.0.1:55555,198.51.100.8,,,204,,,,,true
+empty,/api/version,10.0.0.1:55555,,203.0.113.7,,204,,,,,true
+empty,/api/version,10.0.0.1:55555,,,203.0.113.7,204,,,,,true
+empty,/api/version,garbage,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+empty,/api/version,192.0.2.8,,,,204,,,,,true
+whitelist,/api/version,192.0.2.8:50000,,,,204,,,,,true
+whitelist,/api/version,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+whitelist,/api/v2/instances,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+whitelist,/api,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+whitelist,/api/,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+whitelist,/APX/version,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+whitelist,/login,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+whitelist,/,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+whitelist,/assets/app.js,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+whitelist,/api/version,127.0.0.1:40000,,,,204,,,,,true
+whitelist,/api/version,[::1]:40000,,,,204,,,,,true
+whitelist,/api/version,10.0.0.1:55555,"203.0.113.7, 10.0.0.1",,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+whitelist,/api/version,10.0.0.1:55555,198.51.100.8,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+whitelist,/api/version,10.0.0.1:55555,,203.0.113.7,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+whitelist,/api/version,10.0.0.1:55555,,,203.0.113.7,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+whitelist,/api/version,garbage,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+whitelist,/api/version,192.0.2.8,,,,204,,,,,true
+blocklist,/api/version,192.0.2.8:50000,,,,204,,,,,true
+blocklist,/api/version,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied: source address is blocked by panel policy"",""success"":false}\n",false
+blocklist,/api/v2/instances,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied: source address is blocked by panel policy"",""success"":false}\n",false
+blocklist,/api,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+blocklist,/api/,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied: source address is blocked by panel policy"",""success"":false}\n",false
+blocklist,/APX/version,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+blocklist,/login,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+blocklist,/,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+blocklist,/assets/app.js,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+blocklist,/api/version,127.0.0.1:40000,,,,204,,,,,true
+blocklist,/api/version,[::1]:40000,,,,204,,,,,true
+blocklist,/api/version,10.0.0.1:55555,"203.0.113.7, 10.0.0.1",,,204,,,,,true
+blocklist,/api/version,10.0.0.1:55555,198.51.100.8,,,204,,,,,true
+blocklist,/api/version,10.0.0.1:55555,,203.0.113.7,,204,,,,,true
+blocklist,/api/version,10.0.0.1:55555,,,203.0.113.7,204,,,,,true
+blocklist,/api/version,garbage,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+blocklist,/api/version,192.0.2.8,,,,204,,,,,true
+both,/api/version,192.0.2.8:50000,,,,204,,,,,true
+both,/api/version,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied: source address is blocked by panel policy"",""success"":false}\n",false
+both,/api/v2/instances,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied: source address is blocked by panel policy"",""success"":false}\n",false
+both,/api,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+both,/api/,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied: source address is blocked by panel policy"",""success"":false}\n",false
+both,/APX/version,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+both,/login,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+both,/,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+both,/assets/app.js,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied: source address is blocked by panel policy\n,false
+both,/api/version,127.0.0.1:40000,,,,204,,,,,true
+both,/api/version,[::1]:40000,,,,204,,,,,true
+both,/api/version,10.0.0.1:55555,"203.0.113.7, 10.0.0.1",,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+both,/api/version,10.0.0.1:55555,198.51.100.8,,,403,application/json,no-store,,"{""message"":""Access denied: source address is blocked by panel policy"",""success"":false}\n",false
+both,/api/version,10.0.0.1:55555,,203.0.113.7,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+both,/api/version,10.0.0.1:55555,,,203.0.113.7,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+both,/api/version,garbage,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+both,/api/version,192.0.2.8,,,,204,,,,,true
+loopback-allowed-when-whitelist,/api/version,192.0.2.8:50000,,,,204,,,,,true
+loopback-allowed-when-whitelist,/api/version,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+loopback-allowed-when-whitelist,/api/v2/instances,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+loopback-allowed-when-whitelist,/api,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+loopback-allowed-when-whitelist,/api/,198.51.100.8:50000,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+loopback-allowed-when-whitelist,/APX/version,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+loopback-allowed-when-whitelist,/login,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+loopback-allowed-when-whitelist,/,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+loopback-allowed-when-whitelist,/assets/app.js,198.51.100.8:50000,,,,403,text/plain; charset=utf-8,no-store,nosniff,Access denied by panel source policy\n,false
+loopback-allowed-when-whitelist,/api/version,127.0.0.1:40000,,,,204,,,,,true
+loopback-allowed-when-whitelist,/api/version,[::1]:40000,,,,204,,,,,true
+loopback-allowed-when-whitelist,/api/version,10.0.0.1:55555,"203.0.113.7, 10.0.0.1",,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+loopback-allowed-when-whitelist,/api/version,10.0.0.1:55555,198.51.100.8,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+loopback-allowed-when-whitelist,/api/version,10.0.0.1:55555,,203.0.113.7,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+loopback-allowed-when-whitelist,/api/version,10.0.0.1:55555,,,203.0.113.7,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+loopback-allowed-when-whitelist,/api/version,garbage,,,,403,application/json,no-store,,"{""message"":""Access denied by panel source policy"",""success"":false}\n",false
+loopback-allowed-when-whitelist,/api/version,192.0.2.8,,,,204,,,,,true

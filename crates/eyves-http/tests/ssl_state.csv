@@ -1,0 +1,18 @@
+case,ready,err
+disabled-flag-off,false,
+disabled-flag-off-selfsigned,false,
+mode-disabled-but-enabled,false,SSL 路径无效：SSL is disabled
+selfsigned-missing-files,false,SSL 证书不可读（@DIR@/ssl/cert.pem）：stat @DIR@/ssl/cert.pem: no such file or directory
+selfsigned-present,true,
+selfsigned-cert-only,false,SSL 私钥不可读（@DIR@/ssl/key.pem）：stat @DIR@/ssl/key.pem: no such file or directory
+selfsigned-key-only,false,SSL 证书不可读（@DIR@/ssl/cert.pem）：stat @DIR@/ssl/cert.pem: no such file or directory
+selfsigned-cert-is-dir,true,
+uploaded-explicit-pair,true,
+uploaded-outside-allowed,false,SSL 路径无效：SSL path is outside allowed certificate directories
+uploaded-traversal,false,SSL 路径无效：SSL path is outside allowed certificate directories
+uploaded-empty-pair,false,SSL 证书不可读（@DIR@/ssl/cert.pem）：stat @DIR@/ssl/cert.pem: no such file or directory
+letsencrypt-no-target,false,SSL 证书不可读（@DIR@/ssl/cert.pem）：stat @DIR@/ssl/cert.pem: no such file or directory
+letsencrypt-target-only,false,SSL 证书不可读（/etc/letsencrypt/live/panel.example.com/fullchain.pem）：stat /etc/letsencrypt/live/panel.example.com/fullchain.pem: no such file or directory
+letsencrypt-target-and-pair,false,SSL 证书不可读（/etc/letsencrypt/live/panel.example.com/fullchain.pem）：stat /etc/letsencrypt/live/panel.example.com/fullchain.pem: no such file or directory
+unknown-mode,false,SSL 路径无效：SSL is disabled
+data-dir-missing,false,SSL 证书不可读（@DIR@/ssl/cert.pem）：stat @DIR@/ssl/cert.pem: no such file or directory

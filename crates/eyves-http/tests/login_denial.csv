@@ -1,0 +1,7 @@
+case,ops,denied,status,content_type,body_hex
+clean-identity,p|frozen-body-key,false,200,,
+four-live-failures-still-allows,"s|frozen-body-key|-60000,-120000,-180000,-240000;p|frozen-body-key",false,200,,
+five-live-failures-denies,"s|frozen-body-key|-60000,-120000,-180000,-240000,-300000;p|frozen-body-key",true,429,application/json,7b2273756363657373223a66616c73652c226d657373616765223a22e799bbe5bd95e5b09de8af95e8bf87e4ba8ee9a291e7b981efbc8ce8afb7e7a88de5908ee5868de8af95227d0a
+four-live-plus-one-expired-allows,"s|frozen-body-key|-60000,-120000,-180000,-240000,-700000;p|frozen-body-key",false,200,,
+six-live-failures-denies,"s|frozen-body-key|-60000,-120000,-180000,-240000,-300000,-360000;p|frozen-body-key",true,429,application/json,7b2273756363657373223a66616c73652c226d657373616765223a22e799bbe5bd95e5b09de8af95e8bf87e4ba8ee9a291e7b981efbc8ce8afb7e7a88de5908ee5868de8af95227d0a
+recorded-failures-then-denial,f|frozen-body-key;f|frozen-body-key;f|frozen-body-key;f|frozen-body-key;f|frozen-body-key;p|frozen-body-key,true,429,application/json,7b2273756363657373223a66616c73652c226d657373616765223a22e799bbe5bd95e5b09de8af95e8bf87e4ba8ee9a291e7b981efbc8ce8afb7e7a88de5908ee5868de8af95227d0a

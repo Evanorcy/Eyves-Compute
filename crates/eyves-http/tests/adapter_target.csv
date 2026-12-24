@@ -1,0 +1,113 @@
+target,read_err,scheme,opaque,u_host,path,raw_path,escaped_path,raw_query,request_uri,req_host,pattern,verdict,location,method
+/api/login,,,,,/api/login,,/api/login,,/api/login,panel.test,/api/login,route,,GET
+/api/login?x=1,,,,,/api/login,,/api/login,x=1,/api/login?x=1,panel.test,/api/login,route,,GET
+/api/login?a=1&a=2,,,,,/api/login,,/api/login,a=1&a=2,/api/login?a=1&a=2,panel.test,/api/login,route,,GET
+/,,,,,/,,/,,/,panel.test,/,route,,GET
+*,,,,,*,,*,,*,panel.test,/,307,/%2A,GET
+//api/agent/tasks,,,,,//api/agent/tasks,,//api/agent/tasks,,//api/agent/tasks,panel.test,/api/agent/tasks/,307,/api/agent/tasks/,GET
+/api//agent/tasks,,,,,/api//agent/tasks,,/api//agent/tasks,,/api//agent/tasks,panel.test,/api/agent/tasks/,307,/api/agent/tasks/,GET
+/api/./agent/tasks,,,,,/api/./agent/tasks,,/api/./agent/tasks,,/api/./agent/tasks,panel.test,/api/agent/tasks/,307,/api/agent/tasks/,GET
+/api/%2e%2e/./login,,,,,/api/.././login,/api/%2e%2e/./login,/api/%2e%2e/./login,,/api/%2e%2e/./login,panel.test,/,307,/api/%252e%252e/login,GET
+/api/x/../%2F,,,,,/api/x/..//,/api/x/../%2F,/api/x/../%2F,,/api/x/../%2F,panel.test,/,307,/api/%252F,GET
+/api//%2e%2e/,,,,,/api//../,/api//%2e%2e/,/api//%2e%2e/,,/api//%2e%2e/,panel.test,/,307,/api/%252e%252e/,GET
+/api/login/%2E,,,,,/api/login/.,/api/login/%2E,/api/login/%2E,,/api/login/%2E,panel.test,/,route,,GET
+/api/a%2Fb,,,,,/api/a/b,/api/a%2Fb,/api/a%2Fb,,/api/a%2Fb,panel.test,/,route,,GET
+/api/%,"parse ""/api/%"": invalid URL escape ""%""",,,,,,,,,,,unparsed,,GET
+/api/%41,,,,,/api/A,/api/%41,/api/%41,,/api/%41,panel.test,/,route,,GET
+/api/a%20b,,,,,/api/a b,,/api/a%20b,,/api/a%20b,panel.test,/,route,,GET
+/api/a+b,,,,,/api/a+b,,/api/a+b,,/api/a+b,panel.test,/,route,,GET
+/api/a#frag,,,,,/api/a#frag,/api/a#frag,/api/a%23frag,,/api/a%23frag,panel.test,/,route,,GET
+/api/a?b=c#d,,,,,/api/a,,/api/a,b=c#d,/api/a?b=c#d,panel.test,/,route,,GET
+/api/登录/./x,,,,,/api/登录/./x,/api/登录/./x,/api/%E7%99%BB%E5%BD%95/./x,,/api/%E7%99%BB%E5%BD%95/./x,panel.test,/,307,/api/%25E7%2599%25BB%25E5%25BD%2595/x,GET
+/api/;p=1,,,,,/api/;p=1,,/api/;p=1,,/api/;p=1,panel.test,/,route,,GET
+/api/a[b],,,,,/api/a[b],/api/a[b],/api/a[b],,/api/a[b],panel.test,/,route,,GET
+/api/a^b,,,,,/api/a^b,/api/a^b,/api/a%5Eb,,/api/a%5Eb,panel.test,/,route,,GET
+/api/..%2f/,,,,,/api/..//,/api/..%2f/,/api/..%2f/,,/api/..%2f/,panel.test,/,route,,GET
+/unix/../etc/passwd,,,,,/unix/../etc/passwd,,/unix/../etc/passwd,,/unix/../etc/passwd,panel.test,/,307,/etc/passwd,GET
+/api\\login,,,,,/api\\login,/api\\login,/api%5Clogin,,/api%5Clogin,panel.test,/,route,,GET
+/api%00login,,,,,/api\x00login,,/api%00login,,/api%00login,panel.test,/,route,,GET
+/api/%C0%80,,,,,/api/\xC0\x80,,/api/%C0%80,,/api/%C0%80,panel.test,/,route,,GET
+http://evil.test/api/login,,http,,evil.test,/api/login,,/api/login,,/api/login,evil.test,/api/login,route,,GET
+https://evil.test:8443/api/x?a=1,,https,,evil.test:8443,/api/x,,/api/x,a=1,/api/x?a=1,evil.test:8443,/,route,,GET
+//evil.test/api,,,,,//evil.test/api,,//evil.test/api,,//evil.test/api,panel.test,/,307,/evil.test/api,GET
+http://evil.test,,http,,evil.test,,,,,/,evil.test,/,307,/,GET
+mailto:x@evil,,mailto,x@evil,,,,,,x@evil,panel.test,/,307,/,GET
+relative/path,"parse ""relative/path"": invalid URI for request",,,,,,,,,,,unparsed,,GET
+foo,"parse ""foo"": invalid URI for request",,,,,,,,,,,unparsed,,GET
+,"parse """": empty url",,,,,,,,,,,unparsed,,GET
+/api/tasks/,,,,,/api/tasks/,,/api/tasks/,,/api/tasks/,panel.test,/api/tasks/,route,,GET
+/api/agent/tasks,,,,,/api/agent/tasks,,/api/agent/tasks,,/api/agent/tasks,panel.test,/api/agent/tasks/,307,/api/agent/tasks/,GET
+/api/v1/swap,,,,,/api/v1/swap,,/api/v1/swap,,/api/v1/swap,panel.test,/api/v1/swap,route,,GET
+/api/custom-image-blob/x/y,,,,,/api/custom-image-blob/x/y,,/api/custom-image-blob/x/y,,/api/custom-image-blob/x/y,panel.test,/api/custom-image-blob/,route,,GET
+/assets/app.abcdef12.js,,,,,/assets/app.abcdef12.js,,/assets/app.abcdef12.js,,/assets/app.abcdef12.js,panel.test,/,route,,GET
+/,,,,,/,,/,,/,panel.test,/,route,,GET
+/api/x?,,,,,/api/x,,/api/x,,/api/x?,panel.test,/,route,,GET
+/api/x?a=,,,,,/api/x,,/api/x,a=,/api/x?a=,panel.test,/,route,,GET
+/api/%c0%80,,,,,/api/\xC0\x80,/api/%c0%80,/api/%c0%80,,/api/%c0%80,panel.test,/,route,,GET
+/api/%zz,"parse ""/api/%zz"": invalid URL escape ""%zz""",,,,,,,,,,,unparsed,,GET
+/api/%2,"parse ""/api/%2"": invalid URL escape ""%2""",,,,,,,,,,,unparsed,,GET
+?x=1,"parse ""?x=1"": invalid URI for request",,,,,,,,,,,unparsed,,GET
+#frag,"parse ""#frag"": invalid URI for request",,,,,,,,,,,unparsed,,GET
+/api/*,,,,,/api/*,/api/*,/api/*,,/api/*,panel.test,/,route,,GET
+/api/!,,,,,/api/!,/api/!,/api/!,,/api/!,panel.test,/,route,,GET
+/api/'q,,,,,/api/'q,/api/'q,/api/'q,,/api/'q,panel.test,/,route,,GET
+"/api/a""b",,,,,"/api/a""b","/api/a""b",/api/a%22b,,/api/a%22b,panel.test,/,route,,GET
+/\\,,,,,/\\,/\\,/%5C,,/%5C,panel.test,/,route,,GET
+//,,,,,//,,//,,//,panel.test,/,307,/,GET
+/./x,,,,,/./x,,/./x,,/./x,panel.test,/,307,/x,GET
+/api/%25,,,,,/api/%,,/api/%25,,/api/%25,panel.test,/,route,,GET
+/../x,,,,,/../x,,/../x,,/../x,panel.test,/,307,/x,GET
+*extra,"parse ""*extra"": invalid URI for request",,,,,,,,,,,unparsed,,GET
+mailto:/x,,mailto,,,/x,,/x,,/x,panel.test,/,route,,GET
+http://,,http,,,,,,,/,panel.test,/,307,/,GET
+http:///x,,http,,,/x,,/x,,/x,panel.test,/,route,,GET
+ftp://h/p,,ftp,,h,/p,,/p,,/p,h,/,route,,GET
+HTTPS://H/P,,https,,H,/P,,/P,,/P,H,/,route,,GET
+/api/a?b=c?d,,,,,/api/a,,/api/a,b=c?d,/api/a?b=c?d,panel.test,/,route,,GET
+/api/%2e/,,,,,/api/./,/api/%2e/,/api/%2e/,,/api/%2e/,panel.test,/,route,,GET
+/api/;p=1?q=1,,,,,/api/;p=1,,/api/;p=1,q=1,/api/;p=1?q=1,panel.test,/,route,,GET
+/api/a%23b,,,,,/api/a#b,,/api/a%23b,,/api/a%23b,panel.test,/,route,,GET
+/api/agent/tasks,,,,,/api/agent/tasks,,/api/agent/tasks,,/api/agent/tasks,panel.test,/api/agent/tasks/,307,/api/agent/tasks/,GET
+/api/agent/tasks?a=日本,,,,,/api/agent/tasks,,/api/agent/tasks,a=日本,/api/agent/tasks?a=日本,panel.test,/api/agent/tasks/,307,/api/agent/tasks/?a=%e6%97%a5%e6%9c%ac,GET
+/api/agent/tasks?a=\xFF,,,,,/api/agent/tasks,,/api/agent/tasks,a=\xFF,/api/agent/tasks?a=\xFF,panel.test,/api/agent/tasks/,307,/api/agent/tasks/?a=%ff,GET
+/api/agent/tasks?a=b\xFFc,,,,,/api/agent/tasks,,/api/agent/tasks,a=b\xFFc,/api/agent/tasks?a=b\xFFc,panel.test,/api/agent/tasks/,307,/api/agent/tasks/?a=b%ffc,GET
+/api/agent/tasks?a=%FF,,,,,/api/agent/tasks,,/api/agent/tasks,a=%FF,/api/agent/tasks?a=%FF,panel.test,/api/agent/tasks/,307,/api/agent/tasks/?a=%FF,GET
+/api/agent/tasks*,,,,,/api/agent/tasks*,/api/agent/tasks*,/api/agent/tasks*,,/api/agent/tasks*,panel.test,/,route,,GET
+/api/agent/tasks*x?a=1,,,,,/api/agent/tasks*x,/api/agent/tasks*x,/api/agent/tasks*x,a=1,/api/agent/tasks*x?a=1,panel.test,/,route,,GET
+/api/v1/tasks,,,,,/api/v1/tasks,,/api/v1/tasks,,/api/v1/tasks,panel.test,/api/v1/tasks,route,,GET
+/api/custom-image-blob,,,,,/api/custom-image-blob,,/api/custom-image-blob,,/api/custom-image-blob,panel.test,/api/custom-image-blob/,307,/api/custom-image-blob/,GET
+/api/agent/tasks/..?x=1&y=日本,,,,,/api/agent/tasks/..,,/api/agent/tasks/..,x=1&y=日本,/api/agent/tasks/..?x=1&y=日本,panel.test,/,307,/api/agent?x=1&y=%e6%97%a5%e6%9c%ac,GET
+/api/agent/tasks?a=1#2,,,,,/api/agent/tasks,,/api/agent/tasks,a=1#2,/api/agent/tasks?a=1#2,panel.test,/api/agent/tasks/,307,/api/agent/tasks/?a=1#2,GET
+/api//agent/tasks?a=日本,,,,,/api//agent/tasks,,/api//agent/tasks,a=日本,/api//agent/tasks?a=日本,panel.test,/api/agent/tasks/,307,/api/agent/tasks/?a=%e6%97%a5%e6%9c%ac,GET
+/*,,,,,/*,/*,/*,,/*,panel.test,/,route,,GET
+/api/!*'()x,,,,,/api/!*'()x,/api/!*'()x,/api/!*'()x,,/api/!*'()x,panel.test,/,route,,GET
+http://[::1/x,"parse ""http://[::1/x"": missing ']' in host",,,,,,,,,,,unparsed,,GET
+http://%zz/,"parse ""http://%zz/"": invalid URL escape ""%zz""",,,,,,,,,,,unparsed,,GET
+http://a:b/c,"parse ""http://a:b/c"": invalid port "":b"" after host",,,,,,,,,,,unparsed,,GET
+http://user@[::1]:80/p,,http,,[::1]:80,/p,,/p,,/p,[::1]:80,/,route,,GET
+http://[fe80::1%25eth0]/p,,http,,[fe80::1%eth0],/p,,/p,,/p,[fe80::1%eth0],/,route,,GET
+//%zz,"parse ""//%zz"": invalid URL escape ""%zz""",,,,,,,,,,,unparsed,,GET
+http://x.test:/p,,http,,x.test:,/p,,/p,,/p,x.test:,/,route,,GET
+http://x.test:0/p,,http,,x.test:0,/p,,/p,,/p,x.test:0,/,route,,GET
+HTTP://X.TEST/P,,http,,X.TEST,/P,,/P,,/P,X.TEST,/,route,,GET
+/x?y=%zz,,,,,/x,,/x,y=%zz,/x?y=%zz,panel.test,/,route,,GET
+/api/[x],,,,,/api/[x],/api/[x],/api/[x],,/api/[x],panel.test,/,route,,GET
+evil.test:443,,,,evil.test:443,,,,,/,evil.test:443,,404,,CONNECT
+x.test:,,,,x.test:,,,,,/,x.test:,,404,,CONNECT
+no:,,,,no:,,,,,/,no:,,404,,CONNECT
+[::1]:80,,,,[::1]:80,,,,,/,[::1]:80,,404,,CONNECT
+[::1]:80/x,,,,[::1]:80,/x,,/x,,/x,[::1]:80,/,route,,CONNECT
+[::1,"parse ""http://[::1"": missing ']' in host",,,,,,,,,,,unparsed,,CONNECT
+%zz,"parse ""http://%zz"": invalid URL escape ""%zz""",,,,,,,,,,,unparsed,,CONNECT
+user:pass@host:8080,,,,host:8080,,,,,/,host:8080,,404,,CONNECT
+1.2.3.4,,,,1.2.3.4,,,,,/,1.2.3.4,,404,,CONNECT
+/api/login,,,,,/api/login,,/api/login,,/api/login,panel.test,/api/login,route,,CONNECT
+/api/x?a=1,,,,,/api/x,,/api/x,a=1,/api/x?a=1,panel.test,/,route,,CONNECT
+/api/a%2Fb,,,,,/api/a/b,/api/a%2Fb,/api/a%2Fb,,/api/a%2Fb,panel.test,/,route,,CONNECT
+/api/%2e%2e/login,,,,,/api/../login,/api/%2e%2e/login,/api/%2e%2e/login,,/api/%2e%2e/login,panel.test,/,route,,CONNECT
+/api/x#f,,,,,/api/x#f,/api/x#f,/api/x%23f,,/api/x%23f,panel.test,/,route,,CONNECT
+/api/agent%2Ftasks,,,,,/api/agent/tasks,/api/agent%2Ftasks,/api/agent%2Ftasks,,/api/agent%2Ftasks,panel.test,/,route,,CONNECT
+/api/agent%2Ftasks/x,,,,,/api/agent/tasks/x,/api/agent%2Ftasks/x,/api/agent%2Ftasks/x,,/api/agent%2Ftasks/x,panel.test,/,route,,CONNECT
+/api/%zz,"parse ""/api/%zz"": invalid URL escape ""%zz""",,,,,,,,,,,unparsed,,CONNECT
+//evil.test/x,,,,,//evil.test/x,,//evil.test/x,,//evil.test/x,panel.test,/,route,,CONNECT
+,,,,,,,,,/,panel.test,,404,,CONNECT

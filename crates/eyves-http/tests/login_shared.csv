@@ -1,0 +1,25 @@
+script,plan,ops,trace,mem,commands
+missing-key-allows-and-touches-nothing,eyves:rl:login:u=nil,a|u;p|u,"true,true",0,GET eyves:rl:login:u GET eyves:rl:login:u
+count-below-limit-allows,eyves:rl:login:u=bulk:4,a|u,true,0,GET eyves:rl:login:u
+count-at-limit-denies,eyves:rl:login:u=bulk:5,a|u,false,0,GET eyves:rl:login:u
+count-above-limit-denies,eyves:rl:login:u=bulk:99,a|u,false,0,GET eyves:rl:login:u
+negative-count-allows,eyves:rl:login:u=bulk:-3,a|u,true,0,GET eyves:rl:login:u
+non-numeric-count-allows,eyves:rl:login:u=bulk:abc,a|u,true,0,GET eyves:rl:login:u
+empty-value-is-not-an-integer,eyves:rl:login:u=bulk:,a|u,true,0,GET eyves:rl:login:u
+leading-plus-count-is-parsed,eyves:rl:login:u=bulk:+2,a|u,true,0,GET eyves:rl:login:u
+spaced-count-is-not-an-integer,eyves:rl:login:u=bulk: 3,a|u,true,0,GET eyves:rl:login:u
+out-of-range-count-is-not-an-integer,eyves:rl:login:u=bulk:9223372036854775808,a|u,true,0,GET eyves:rl:login:u
+record-fail-increments-with-a-600-second-window,eyves:rl:login:u=int:1,f|u;f|u;a|u,true,0,EVAL keys=1 eyves:rl:login:u ttl=600 EVAL keys=1 eyves:rl:login:u ttl=600 GET eyves:rl:login:u
+reset-deletes-the-window-key,eyves:rl:login:u=int:1,r|u,,0,DEL eyves:rl:login:u
+shared-count-at-limit-denies-the-next-attempt,EVAL eyves:rl:login:u=int:5;eyves:rl:login:u=bulk:5,f|u;a|u;a|u,"false,false",0,EVAL keys=1 eyves:rl:login:u ttl=600 GET eyves:rl:login:u GET eyves:rl:login:u
+integer-reply-to-get-is-not-a-string,eyves:rl:login:u=int:7,a|u,true,0,GET eyves:rl:login:u
+get-error-falls-back-to-the-memory-window,eyves:rl:login:u=err:DOWN 1,a|u;f|u;p|u,"true,true",1,GET eyves:rl:login:u EVAL keys=1 eyves:rl:login:u ttl=600 GET eyves:rl:login:u
+redis-error-on-a-full-memory-bucket-still-denies,eyves:rl:login:u=err:DOWN 1,"a|u|-1000,-2000,-3000,-4000,-5000;p|u","false,false",1,GET eyves:rl:login:u GET eyves:rl:login:u
+redis-error-after-five-recorded-failures-denies,eyves:rl:login:u=err:READONLY,f|u;f|u;f|u;f|u;f|u;p|u,false,1,EVAL keys=1 eyves:rl:login:u ttl=600 EVAL keys=1 eyves:rl:login:u ttl=600 EVAL keys=1 eyves:rl:login:u ttl=600 EVAL keys=1 eyves:rl:login:u ttl=600 EVAL keys=1 eyves:rl:login:u ttl=600 GET eyves:rl:login:u
+eval-error-falls-back-to-the-memory-window,eyves:rl:login:u=err:READONLY,f|u;f|u;p|u,true,1,EVAL keys=1 eyves:rl:login:u ttl=600 EVAL keys=1 eyves:rl:login:u ttl=600 GET eyves:rl:login:u
+del-error-falls-back-to-a-memory-delete,eyves:rl:login:u=err:nope,f|u;r|u;p|u,true,0,EVAL keys=1 eyves:rl:login:u ttl=600 DEL eyves:rl:login:u GET eyves:rl:login:u
+shared-hit-never-grows-the-memory-map,*=nil,a|x;p|x;a|y;p|y;a|z;p|z,"true,true,true,true,true,true",0,GET eyves:rl:login:x GET eyves:rl:login:x GET eyves:rl:login:y GET eyves:rl:login:y GET eyves:rl:login:z GET eyves:rl:login:z
+connection-drop-is-an-error-and-falls-back,eyves:rl:login:u=close,a|u;f|u,true,1,GET eyves:rl:login:u EVAL keys=1 eyves:rl:login:u ttl=600
+array-reply-to-get-is-not-a-string,eyves:rl:login:u=arr,a|u,true,0,GET eyves:rl:login:u
+simple-string-reply-to-get-is-a-value,eyves:rl:login:u=ok,a|u,true,0,GET eyves:rl:login:u
+unknown-key-falls-back-to-the-plan-default,*=bulk:5;eyves:rl:login:u=nil,a|other;a|u,"false,true",0,GET eyves:rl:login:other GET eyves:rl:login:u
