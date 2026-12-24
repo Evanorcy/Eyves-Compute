@@ -1,0 +1,47 @@
+[package]
+name = "panel-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "EyvesCloud control panel — Rust + Dioxus frontend (design tokens, motion system, routed shell)."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# dioxus-web does not compile for non-wasm targets (its web-sys feature requests
+# are target-gated), so the whole renderer stack is a wasm-only dependency. The
+# host build still compiles design/runtime/api/state, which is where the unit
+# tests live — `cargo test -p panel-web` runs on x86, `cargo build --target
+# wasm32-unknown-unknown` produces the shipped bundle.
+[dependencies]
+eyves-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+dioxus = { version = "0.7.10", default-features = false, features = [
+    "web",
+    "router",
+    "macro",
+    "html",
+    "signals",
+    "hooks",
+    "launch",
+    "document",
+    "mounted",
+] }
+# No direct dioxus-router dependency: the `router` feature above pulls it in and
+# re-exports it through `dioxus::prelude`.
+wasm-bindgen = "0.2.130"
+js-sys = "0.3"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "VisibilityState", "Document", "Window", "Location", "Request", "RequestInit",
+    "Response", "Headers", "RequestCredentials", "Element", "HtmlElement", "WebSocket", "console",
+] }
+
+[features]
+default = ["mock"]
+# Standalone demo data. The production build turns this off so every screen must
+# go through api::client, which keeps the 174 deduped call paths honest.
+mock = []
