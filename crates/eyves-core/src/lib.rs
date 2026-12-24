@@ -9,10 +9,14 @@
 //!
 //! | module | question it answers |
 //! |---|---|
+//! | [`cfg_model`] | what does one stored document look like, field for field, and which bytes does
+//! | `json.Marshal` write for it? |
 //! | [`clock`] | what time is it, in the microsecond integer form **A-6** demands? |
 //! | [`error`] | which envelope does this failure leave in, and with which frozen message? |
 //! | [`gofilepath`] | what does Go's `path/filepath` make of these two paths, and is one under the other? |
 //! | [`gonetip`] | what does Go's `net/netip` make of this address, and does that CIDR cover it? |
+//! | [`goenc`] | what does `json.Marshal` write for a **struct** — field-declaration order, exact
+//! | integers, and the same HTML escaper for keys as for values? |
 //! | [`gob64`] | does Go's `base64.StdEncoding` take this blob, and at which byte offset does it
 //! | say it does not? |
 //! | [`gohex`] | does Go's `encoding/hex` take this operator-supplied key, and how does it spell it back? |
@@ -22,6 +26,21 @@
 //! | [`gostrings`] | does Go see this string as blank, as `true`, or as `ACCEPT`? |
 //! | [`gourl`] | what does Go 1.26's `net/url` make of this string, and with which error text? |
 //! | [`ids`] | random hex and the virtual MAC form. |
+//! | [`panel_access`] | may this peer reach the panel at all, and which address *is* "this peer"? |
+//!
+//! [`cfg_model`] and [`panel_access`] are the two modules here that are not standard library ports, and they
+//! are in this crate because RA-1 says `eyves-core` may depend on nothing — so the crate that holds the
+//! document type is the crate every *driver* crate can still reach. `EyvescloudConfig` is what `app_meta`
+//! decodes into, the handlers take it as an argument, and `eyves-configstore` would have to own it otherwise;
+//! RA-2 then forbids a driver crate from owning a type an HTTP handler needs. The cost is that things
+//! invented in `eyves-configstore` have to move here and leave a re-export behind (RD-20 for the copy, RD-22②
+//! for the move being visibility only).
+//!
+//! [`panel_access`] is the first of those moves: it judges a `PanelAccessPolicy`, and a `Vec`-based second
+//! copy of the same Go struct would have been two answers to one question. The rule for this crate is not
+//! "core holds standard libraries" but "core holds what every crate must agree on", and which peers may reach
+//! the control plane is that kind of fact. `eyves_configstore::panel_access` resolves as a re-export until
+//! RS-19 retires it.
 //!
 //! [`gourl`] moved here from `eyves-auth` in RS-07c: the request-line adapter in `eyves-http` needs
 //! the same `net/url` grammar (`parse`, `escape`, `SplitHostPort`) that the origin allowlist does, and
@@ -52,8 +71,10 @@
 //! Three hand-written alphabet tables already exist (`ids`, `eyves_auth::sts`, `eyves_http::serve`) and
 //! each is folded into [`gohex`] when the card that touches it next runs, not as a drive-by edit.
 
+pub mod cfg_model;
 pub mod clock;
 pub mod error;
+pub mod goenc;
 pub mod gob64;
 pub mod gofilepath;
 pub mod gohex;
@@ -63,6 +84,7 @@ pub mod gostr;
 pub mod gostrings;
 pub mod gourl;
 pub mod ids;
+pub mod panel_access;
 
 pub use clock::{format_rfc3339_us, heartbeat_fresh, now_ms, now_rfc3339, now_us, parse_legacy_ts};
 pub use error::{

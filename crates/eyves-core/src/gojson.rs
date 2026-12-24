@@ -1021,7 +1021,7 @@ pub fn json_string(src: &[u8]) -> String {
 /// After the `'e'` write, Go edits the tail by hand: `1e-07` becomes `1e-7` (encode.go:594-600) but
 /// `1e-22` does not, because only a *zero-padded* single digit is shortened. That is why the port
 /// formats through [`crate::gostr::format_float_e`] instead of building the text itself.
-fn append_json_number(out: &mut Vec<u8>, f: f64) -> Result<(), Error> {
+pub(crate) fn append_json_number(out: &mut Vec<u8>, f: f64) -> Result<(), Error> {
     if f.is_nan() {
         return Err(Error::Unsupported("NaN".to_string()));
     }

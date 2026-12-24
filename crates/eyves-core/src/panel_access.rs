@@ -24,6 +24,15 @@
 //!   the IP rate limiter, the allowlist and the audit trail at once. The fields exist on
 //!   [`ForwardedClientHeaders`] because the request does, and they are deliberately unread here.
 //!
+//! # Why this is in `eyves-core`
+//!
+//! The policy is judged on an [`PanelAccessPolicy`], and that type is part of the stored document (RS-04b-2a
+//! put it in [`crate::cfg_model`], where RA-1 says every crate may reach it). Keeping the arithmetic in
+//! `eyves-configstore` would have meant either a second, `Vec`-based copy of the same Go struct — two answers
+//! to one question, which is what RD-20 exists to prevent — or a dependency edge from the document model to
+//! the store. So the module moved whole (RD-22②: visibility and naming only) and `eyves_configstore::panel_access`
+//! is now the re-export it became, to be retired at RS-19's 收口.
+//!
 //! # Facts the corpus pinned
 //!
 //! * Normalisation is idempotent *by construction*: `10.0.0.7/8` and `10.0.0.0/8` collapse to one
@@ -41,20 +50,16 @@
 //!   `direct = current = 127.0.0.1` and `used_forwarded = 0`, and the forwarded resolver reports
 //!   `found = 0` because there is no trusted proxy to consult.
 
-use eyves_core::gonetip::{self, Addr};
-use eyves_core::gourl::{go_quote, net_split_host_port};
+use crate::cfg_model::PanelAccessPolicy;
+use crate::gonetip::{self, Addr};
+use crate::gourl::{go_quote, net_split_host_port};
 
-/// `PanelAccessPolicy` (panel_access.go:12-23).
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct PanelAccessPolicy {
-    /// Whether the source allowlist is in force at all.
-    pub enabled: bool,
-    /// Normalised allowed sources: IPs or CIDRs.
-    pub allowed_sources: Vec<String>,
-    /// Peers whose `X-Forwarded-For` chain may be believed.
-    pub trusted_proxies: Vec<String>,
-    /// Explicitly banned sources, evaluated whether or not [`Self::enabled`] is set.
-    pub blocked_sources: Vec<String>,
+/// One of the policy's three source lists, read the way Go reads a `[]string` field: a nil list and an
+/// empty one are both "no entries", so every judgement below collapses the [`Option`]. The wrapper exists
+/// only because `encoding/json` keeps them apart on the wire (`null` versus `[]`), which is a storage
+/// fact, not an access-control one.
+fn entries(list: &Option<Vec<String>>) -> &[String] {
+    list.as_deref().unwrap_or_default()
 }
 
 /// `ForwardedClientHeaders` (panel_access.go:26-30).
@@ -91,9 +96,9 @@ pub struct PanelAccessDecision {
 pub fn normalize_panel_access_policy(
     policy: &PanelAccessPolicy,
 ) -> Result<PanelAccessPolicy, String> {
-    let allowed = normalize_ip_ranges(&policy.allowed_sources, "allowed source")?;
-    let trusted = normalize_ip_ranges(&policy.trusted_proxies, "trusted proxy")?;
-    let blocked = normalize_ip_ranges(&policy.blocked_sources, "blocked source")?;
+    let allowed = normalize_ip_ranges(entries(&policy.allowed_sources), "allowed source")?;
+    let trusted = normalize_ip_ranges(entries(&policy.trusted_proxies), "trusted proxy")?;
+    let blocked = normalize_ip_ranges(entries(&policy.blocked_sources), "blocked source")?;
     if policy.enabled && allowed.is_empty() {
         return Err("at least one allowed IP address or CIDR is required".to_string());
     }
@@ -103,11 +108,13 @@ pub fn normalize_panel_access_policy(
             go_quote(&dup)
         ));
     }
+    // `normalizeIPRanges` starts from `make([]string, 0, len(values))`, so a normalised list is *never*
+    // nil — an empty one re-marshals as `[]`, where the zero policy returned beside an error is `null`.
     Ok(PanelAccessPolicy {
         enabled: policy.enabled,
-        allowed_sources: allowed,
-        trusted_proxies: trusted,
-        blocked_sources: blocked,
+        allowed_sources: Some(allowed),
+        trusted_proxies: Some(trusted),
+        blocked_sources: Some(blocked),
     })
 }
 
@@ -181,8 +188,9 @@ pub fn evaluate_panel_access(
     decision.current_source = direct.string();
 
     let mut current = direct.clone();
-    if ip_in_ranges(&direct, &policy.trusted_proxies)
-        && let Some(forwarded) = resolve_forwarded_ip(&direct, &policy.trusted_proxies, headers)
+    if ip_in_ranges(&direct, entries(&policy.trusted_proxies))
+        && let Some(forwarded) =
+            resolve_forwarded_ip(&direct, entries(&policy.trusted_proxies), headers)
     {
         current = forwarded;
         decision.current_source = current.string();
@@ -193,7 +201,7 @@ pub fn evaluate_panel_access(
         decision.allowed = true;
         return decision;
     }
-    if ip_in_ranges(&current, &policy.blocked_sources) {
+    if ip_in_ranges(&current, entries(&policy.blocked_sources)) {
         decision.blocked = true;
         return decision;
     }
@@ -201,7 +209,7 @@ pub fn evaluate_panel_access(
         decision.allowed = true;
         return decision;
     }
-    decision.allowed = ip_in_ranges(&current, &policy.allowed_sources);
+    decision.allowed = ip_in_ranges(&current, entries(&policy.allowed_sources));
     decision
 }
 
@@ -266,14 +274,14 @@ pub fn resolve_forwarded_ip_for_request(
     policy: &PanelAccessPolicy,
     headers: &ForwardedClientHeaders,
 ) -> Option<String> {
-    if policy.trusted_proxies.is_empty() {
+    if entries(&policy.trusted_proxies).is_empty() {
         return None;
     }
     let direct_addr = parse_remote_ip(direct)?;
-    if !ip_in_ranges(&direct_addr, &policy.trusted_proxies) {
+    if !ip_in_ranges(&direct_addr, entries(&policy.trusted_proxies)) {
         return None;
     }
-    resolve_forwarded_ip(&direct_addr, &policy.trusted_proxies, headers).map(|a| a.string())
+    resolve_forwarded_ip(&direct_addr, entries(&policy.trusted_proxies), headers).map(|a| a.string())
 }
 
 /// `ipInRanges` (panel_access.go:285-301): does this address hit any entry, CIDR or literal?
@@ -305,12 +313,18 @@ pub fn ip_in_ranges(addr: &Addr, ranges: &[String]) -> bool {
 mod tests {
     use super::*;
 
+    /// A policy list as the Go literal writes it: an absent entry is `nil`, not an empty slice, so the
+    /// `None` arm of [`entries`] is exercised here too.
+    fn list(values: &[&str]) -> Option<Vec<String>> {
+        (!values.is_empty()).then(|| values.iter().map(|s| s.to_string()).collect())
+    }
+
     fn policy(enabled: bool, allowed: &[&str], trusted: &[&str], blocked: &[&str]) -> PanelAccessPolicy {
         PanelAccessPolicy {
             enabled,
-            allowed_sources: allowed.iter().map(|s| s.to_string()).collect(),
-            trusted_proxies: trusted.iter().map(|s| s.to_string()).collect(),
-            blocked_sources: blocked.iter().map(|s| s.to_string()).collect(),
+            allowed_sources: list(allowed),
+            trusted_proxies: list(trusted),
+            blocked_sources: list(blocked),
         }
     }
 

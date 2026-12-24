@@ -11,7 +11,8 @@
 //!
 //! | module | question it answers |
 //! |---|---|
-//! | [`panel_access`] | may this peer reach the panel, and which address is "this peer"? |
+//! | [`panel_access`] | may this peer reach the panel, and which address is "this peer"? (re-exported from |
+//! | `eyves-core` since RS-04b-2a; the corpus below still replays it through this path) |
 //! | [`ssl_paths`] | may this file be read as a certificate, and which pair does the current mode name? |
 //! | [`store_cells`] | which physical database owns this row, and how is that answer encoded? |
 //! | [`store_batch`] | how do thousands of heartbeats become one transaction? |
@@ -41,9 +42,13 @@
 //! `AppConfigMu.RLock`.
 
 pub mod node_token;
-pub mod panel_access;
 pub mod secrets_at_rest;
 pub mod ssl_paths;
 pub mod store_batch;
 pub mod store_cells;
 pub mod store_meta;
+
+// RS-04b-2a moved the whole module to `eyves-core`, because it judges a `PanelAccessPolicy` and that type
+// lives in the document model, which RA-1 puts in the crate every driver can reach. RD-22②: the move
+// changed visibility and path only, and this re-export is a transition state that RS-19 retires.
+pub use eyves_core::panel_access;

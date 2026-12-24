@@ -16,81 +16,19 @@
 //! | `gostrings.csv` | 711 | `strings.TrimSpace`/`EqualFold`, `strings.ToUpper(s) == UPPER`, `utf8.DecodeRune` |
 //!
 //! These are the only RS-04/RS-05 files that belong in `eyves-core`: they test the *standard library*
-//! port, which is where `eyves-core` keeps it. The panel-specific behaviour — the access policy and
-//! the SSL path resolver — lives in `eyves-configstore` and is replayed there.
+//! port, which is where `eyves-core` keeps it. The panel-specific behaviour is replayed where it is
+//! decided — the SSL path resolver in `eyves-configstore/tests/configstore_contract.rs`, and the access
+//! policy there too, although RS-04b-2a moved that module to `eyves-core` and left the corpus reaching it
+//! through the crate's re-export. The document model has its own replay, `cfg_model_corpus.rs`.
 
-use csv::ReaderBuilder;
+mod support;
+
 use eyves_core::gofilepath;
 use eyves_core::gojson;
 use eyves_core::gonetip;
 use eyves_core::gostr;
 use eyves_core::gostrings;
-use std::path::Path;
-
-fn records(name: &str) -> Vec<Vec<String>> {
-    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests").join(name);
-    let file =
-        std::fs::File::open(&path).unwrap_or_else(|e| panic!("missing fixture {}: {e}", path.display()));
-    let mut rdr = ReaderBuilder::new().has_headers(true).from_reader(file);
-    let headers =
-        rdr.headers().unwrap_or_else(|e| panic!("{} headers: {e}", path.display())).clone();
-    let mut out = Vec::new();
-    for (i, result) in rdr.records().enumerate() {
-        let rec = result.unwrap_or_else(|e| panic!("{name} row {i}: {e}"));
-        out.push(
-            (0..headers.len())
-                .map(|c| rec.get(c).unwrap_or_else(|| panic!("{name} row {i} column {c}")).to_string())
-                .collect(),
-        );
-    }
-    out
-}
-
-/// Inverse of the Go harness's `rsEsc`. A cell can hold bytes no `String` can (`\xNN` for every high
-/// byte of a non-UTF-8 path), which is why the reader hands back bytes.
-fn unescape_cell(cell: &str) -> Vec<u8> {
-    let b = cell.as_bytes();
-    let mut out = Vec::with_capacity(b.len());
-    let mut i = 0;
-    while i < b.len() {
-        if b[i] != b'\\' {
-            out.push(b[i]);
-            i += 1;
-            continue;
-        }
-        assert!(i + 1 < b.len(), "cell {cell:?} ends with a lone backslash");
-        match b[i + 1] {
-            b'\\' => {
-                out.push(b'\\');
-                i += 2;
-            }
-            b'n' => {
-                out.push(b'\n');
-                i += 2;
-            }
-            b'r' => {
-                out.push(b'\r');
-                i += 2;
-            }
-            b't' => {
-                out.push(b'\t');
-                i += 2;
-            }
-            b'x' => {
-                assert!(i + 4 <= b.len(), "cell {cell:?} has a truncated \\x escape");
-                let text = std::str::from_utf8(&b[i + 2..i + 4])
-                    .unwrap_or_else(|e| panic!("cell {cell:?} \\x escape: {e}"));
-                out.push(
-                    u8::from_str_radix(text, 16)
-                        .unwrap_or_else(|e| panic!("cell {cell:?} \\x{text}: {e}")),
-                );
-                i += 4;
-            }
-            other => panic!("cell {cell:?}: unknown escape \\{}", other as char),
-        }
-    }
-    out
-}
+use support::{records, unescape_cell};
 
 /// Every RS-04 fixture cell is text — paths and IP literals are ASCII by construction — but the
 /// unescaping is done the byte way anyway so a future row cannot invent an invisible divergence.

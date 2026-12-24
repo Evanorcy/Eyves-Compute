@@ -36,12 +36,10 @@
 //! that only exist if the tree does.
 
 use csv::ReaderBuilder;
-use eyves_configstore::panel_access::{
-    self, ForwardedClientHeaders, PanelAccessPolicy,
-};
+use eyves_configstore::panel_access::{self, ForwardedClientHeaders};
 use eyves_configstore::ssl_paths::{self as ssl, SslPathEnv};
 use eyves_configstore::{node_token, secrets_at_rest, store_batch, store_cells, store_meta};
-use eyves_core::{gofilepath, gohex, gojson, gostr};
+use eyves_core::{cfg_model::PanelAccessPolicy, gofilepath, gohex, gojson, gostr};
 use eyves_core::gostrings::trim_space;
 use std::collections::BTreeMap;
 use std::os::unix::fs::PermissionsExt;
@@ -185,6 +183,20 @@ fn comma_list(raw: &str) -> Vec<String> {
     raw.split(',').map(str::to_string).collect()
 }
 
+/// A policy list column, in the shape the port's `PanelAccessPolicy` stores it.
+///
+/// An empty column is Go's **nil** slice — `normalizeCases`/`accessCases` write `nil` for "no entries" —
+/// and the `Option` exists only because `encoding/json` keeps `null` and `[]` apart. Both mean "no entries"
+/// to the access decision, which is why the port collapses them at every read (RD-20's one answer).
+fn opt_list(values: Vec<String>) -> Option<Vec<String>> {
+    (!values.is_empty()).then_some(values)
+}
+
+/// The read side of the same rule.
+fn list_of(field: &Option<Vec<String>>) -> &[String] {
+    field.as_deref().unwrap_or_default()
+}
+
 fn num(b: bool) -> String {
     if b { "1".to_string() } else { "0".to_string() }
 }
@@ -276,15 +288,15 @@ fn panel_normalize_rows_match_go() {
     for (i, row) in rows.iter().enumerate() {
         let policy = PanelAccessPolicy {
             enabled: row[0] == "1",
-            allowed_sources: cell_list(&row, 1),
-            trusted_proxies: cell_list(&row, 2),
-            blocked_sources: cell_list(&row, 3),
+            allowed_sources: opt_list(cell_list(&row, 1)),
+            trusted_proxies: opt_list(cell_list(&row, 2)),
+            blocked_sources: opt_list(cell_list(&row, 3)),
         };
         let input = format!(
             "enabled={} allowed={} blocked={}",
             row[0],
-            esc_list(&policy.allowed_sources),
-            esc_list(&policy.blocked_sources)
+            esc_list(list_of(&policy.allowed_sources)),
+            esc_list(list_of(&policy.blocked_sources))
         );
         let mut failures_row = Vec::new();
         match panel_access::normalize_panel_access_policy(&policy) {
@@ -294,7 +306,7 @@ fn panel_normalize_rows_match_go() {
                     &mut failures_row,
                     i,
                     "out_allowed",
-                    esc_list(&got.allowed_sources),
+                    esc_list(list_of(&got.allowed_sources)),
                     row[5].clone(),
                     &input,
                 );
@@ -302,7 +314,7 @@ fn panel_normalize_rows_match_go() {
                     &mut failures_row,
                     i,
                     "out_trusted",
-                    esc_list(&got.trusted_proxies),
+                    esc_list(list_of(&got.trusted_proxies)),
                     row[6].clone(),
                     &input,
                 );
@@ -310,7 +322,7 @@ fn panel_normalize_rows_match_go() {
                     &mut failures_row,
                     i,
                     "out_blocked",
-                    esc_list(&got.blocked_sources),
+                    esc_list(list_of(&got.blocked_sources)),
                     row[7].clone(),
                     &input,
                 );
@@ -342,9 +354,9 @@ fn panel_access_rows_match_go() {
     for (i, row) in rows.iter().enumerate() {
         let policy = PanelAccessPolicy {
             enabled: row[0] == "1",
-            allowed_sources: comma_list(&row[1]),
-            trusted_proxies: comma_list(&row[2]),
-            blocked_sources: comma_list(&row[3]),
+            allowed_sources: opt_list(comma_list(&row[1])),
+            trusted_proxies: opt_list(comma_list(&row[2])),
+            blocked_sources: opt_list(comma_list(&row[3])),
         };
         let remote = cell(row, 4);
         let headers = ForwardedClientHeaders {
