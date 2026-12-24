@@ -1,0 +1,16 @@
+[package]
+name = "eyves-auth"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Origin allowlist, CSRF guard, session-cookie rendering and session revocation for the EyvesCloud Rust port."
+
+[dependencies]
+eyves-core.workspace = true
+sha2 = "0.10"
+# RS-06e (RD-15): kms needs AES-256-GCM, license needs Ed25519. `ring` is the only candidate whose
+# whole closure is already in the offline registry — no fetch, no new supply chain. See NOTICE.
+ring = "0.17.14"
+
+[dev-dependencies]
+csv = "1"

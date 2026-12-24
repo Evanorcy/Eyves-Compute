@@ -1,0 +1,11 @@
+index,pos,username,token_version,totp_required,totp_enabled
+1,0,alice,0,false,false
+2,0,alice,3,false,false
+4,0,alice,3,false,false
+5,0,bob,2,true,false
+6,0,bob,2,true,true
+9,0,alice,1,false,false
+13,0,alice,-1,false,false
+15,0,alice,3,false,false
+15,1,bob,2,true,true
+15,2,carol,0,false,false

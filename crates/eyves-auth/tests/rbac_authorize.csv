@@ -1,0 +1,46 @@
+script,ops,trace,allow,source,reason
+role-allow,A|alice|admin|container|c1|container:read,,true,role,"role \""admin\"" grants container:read"
+role-deny,A|alice|readonly|container|c1|container:delete,,false,default-deny,no permission for container:delete on container/c1
+role-missing,A|alice|nope|container|c1|container:read,,false,default-deny,no permission for container:read on container/c1
+role-wildcard-any-perm,A|alice|admin|anything|x|y:z,,true,role,"role \""admin\"" grants y:z"
+role-owner-no-admin-access,A|alice|owner|container|c1|admin:access,,false,default-deny,no permission for admin:access on container/c1
+role-operator-prefix,A|alice|operator|container|c1|container:read,,true,role,"role \""operator\"" grants container:read"
+grant-exact,G|alice|container|c1|container:delete;A|alice|readonly|container|c1|container:delete,G=ok,true,grant,grant on container/c1
+grant-star,G|alice|container||*;A|alice|readonly|container|c1|container:delete,G=ok,true,grant,grant on container/c1
+grant-prefix-not-matched,G|alice|container||container:*;A|alice|readonly|container|c1|container:delete,G=ok,false,default-deny,no permission for container:delete on container/c1
+grant-other-resource-id,G|alice|container|c2|container:delete;A|alice|readonly|container|c1|container:delete,G=ok,false,default-deny,no permission for container:delete on container/c1
+grant-other-subject,G|bob|container||container:delete;A|alice|readonly|container|c1|container:delete,G=ok,false,default-deny,no permission for container:delete on container/c1
+grant-other-type,G|alice|snapshot||container:delete;A|alice|readonly|container|c1|container:delete,G=ok,false,default-deny,no permission for container:delete on container/c1
+grant-empty-type,G|alice|||container:delete;A|alice||container|c1|container:delete,G=rbac: grant resource type required,false,default-deny,no permission for container:delete on container/c1
+grant-empty-perms,G|alice|container|c1;A|alice|readonly|container|c1|container:delete,G=ok,false,default-deny,no permission for container:delete on container/c1
+grant-nbsp-subject,G|alice|\xc2\xa0|container|c1|container:delete;A|alice|readonly|\xc2\xa0|c1|container:delete,G=rbac: grant resource type required,false,default-deny,no permission for container:delete on \xc2\xa0/c1
+role-beats-grant,G|alice|container||container:read;A|alice|admin|container|c1|container:read,G=ok,true,role,"role \""admin\"" grants container:read"
+first-grant-wins,G|alice|container||snapshot:restore;G|alice|container||container:delete;A|alice|readonly|container|c1|container:delete,"G=ok,G=ok",true,grant,grant on container/c1
+new-role-no-console-role,R|tenant|Tenant|container:read;A|alice||container|c1|container:read,R=ok,false,default-deny,no permission for container:read on container/c1
+upsert-overwrite,R|dup|D1|container:read;R|dup|D2|snapshot:read;A|alice|dup|container|c1|container:read,"R=ok,R=ok",false,default-deny,no permission for container:read on container/c1
+upsert-blank-id,R|   |X|container:read;A|alice|   |container|c1|container:read,R=rbac: role id is required,false,default-deny,no permission for container:read on container/c1
+upsert-empty-id,R||X|container:read;Q|;A|alice||container|c1|container:read,"R=rbac: role id is required,Q=false",false,default-deny,no permission for container:read on container/c1
+upsert-padded-id,R| admin |P|container:read;Q| admin ;Q|admin;A|alice| admin |container|c1|container:read,"R=ok,Q=true,Q=true",true,role,"role \"" admin \"" grants container:read"
+upsert-nbsp-id,R|\xc2\xa0|X|container:read;R|a\xc2\xa0b|Y|container:read;Q|a\xc2\xa0b;A|alice|a\xc2\xa0b|container|c1|container:read,"R=rbac: role id is required,R=ok,Q=true",true,role,"role \""a\\u00a0b\"" grants container:read"
+get-builtin,Q|admin;Q|operator;Q|Owner;Q|unreal;A|alice|Owner|container|c1|container:read,"Q=true,Q=true,Q=false,Q=false",false,default-deny,no permission for container:read on container/c1
+grant-blank-subject,G| |container||container:read;G|\xc2\xa0|container||container:read;G|\xc2\x85|container||container:read;A|alice|readonly|container|c1|container:read,"G=rbac: grant subject required,G=rbac: grant subject required,G=rbac: grant subject required",true,role,"role \""readonly\"" grants container:read"
+grant-blank-type,G|alice|\x09|container:read;A|alice|readonly|\x09|c1|container:read,G=rbac: grant resource type required,true,role,"role \""readonly\"" grants container:read"
+reason-quote,"R|we\""ird|Q|container:read;A|alice|we\""ird|container|c1|container:read",R=ok,true,role,"role \""we\\\""ird\"" grants container:read"
+reason-backslash,R|a\\b|Q|container:read;A|alice|a\\b|container|c1|container:read,R=ok,true,role,"role \""a\\\\b\"" grants container:read"
+reason-newline-cr,R|a\nb\rc|Q|container:read;A|alice|a\nb\rc|container|c1|container:read,R=ok,true,role,"role \""a\\nb\\rc\"" grants container:read"
+reason-tab-vtab-ff,R|a\x09b\x0bc\x0cd|Q|container:read;A|alice|a\x09b\x0bc\x0cd|container|c1|container:read,R=ok,true,role,"role \""a\\tb\\vc\\fd\"" grants container:read"
+reason-bel-bs-nul,R|a\x07b\x08c\x00d|Q|container:read;A|alice|a\x07b\x08c\x00d|container|c1|container:read,R=ok,true,role,"role \""a\\ab\\bc\\x00d\"" grants container:read"
+reason-nbsp,R|a\xc2\xa0b|Q|container:read;A|alice|a\xc2\xa0b|container|c1|container:read,R=ok,true,role,"role \""a\\u00a0b\"" grants container:read"
+reason-nel,R|a\xc2\x85b|Q|container:read;A|alice|a\xc2\x85b|container|c1|container:read,R=ok,true,role,"role \""a\\u0085b\"" grants container:read"
+reason-del-and-c1,R|a\x7fb\xc2\x80c\xc2\x9fd|Q|container:read;A|alice|a\x7fb\xc2\x80c\xc2\x9fd|container|c1|container:read,R=ok,true,role,"role \""a\\x7fb\\u0080c\\u009fd\"" grants container:read"
+reason-soft-hyphen,R|a\xc2\xadb|Q|container:read;A|alice|a\xc2\xadb|container|c1|container:read,R=ok,true,role,"role \""a\\u00adb\"" grants container:read"
+reason-ideo-space,R|a\xe3\x80\x80b|Q|container:read;A|alice|a\xe3\x80\x80b|container|c1|container:read,R=ok,true,role,"role \""a\\u3000b\"" grants container:read"
+reason-en-quad,R|a\xe2\x80\x82b|Q|container:read;A|alice|a\xe2\x80\x82b|container|c1|container:read,R=ok,true,role,"role \""a\\u2002b\"" grants container:read"
+reason-ls-ps,R|a\xe2\x80\xa8b\xe2\x80\xa9c|Q|container:read;A|alice|a\xe2\x80\xa8b\xe2\x80\xa9c|container|c1|container:read,R=ok,true,role,"role \""a\\u2028b\\u2029c\"" grants container:read"
+reason-cjk,R|\xe7\xae\xa1\xe7\x90\x86|Q|container:read;A|alice|\xe7\xae\xa1\xe7\x90\x86|container|c1|container:read,R=ok,true,role,"role \""\xe7\xae\xa1\xe7\x90\x86\"" grants container:read"
+reason-emoji,R|a\xf0\x9f\x98\x80b|Q|container:read;A|alice|a\xf0\x9f\x98\x80b|container|c1|container:read,R=ok,true,role,"role \""a\xf0\x9f\x98\x80b\"" grants container:read"
+reason-cyrillic,R|\xd0\xb0dmin|Q|container:read;A|alice|\xd0\xb0dmin|container|c1|container:read,R=ok,true,role,"role \""\xd0\xb0dmin\"" grants container:read"
+reason-latin-accents,R|\xc3\x9cn\xc3\xafc\xc3\xb6d\xc3\xa9|Q|container:read;A|alice|\xc3\x9cn\xc3\xafc\xc3\xb6d\xc3\xa9|container|c1|container:read,R=ok,true,role,"role \""\xc3\x9cn\xc3\xafc\xc3\xb6d\xc3\xa9\"" grants container:read"
+deny-reason-empties,A|||||container:read,,false,default-deny,no permission for container:read on /
+deny-reason-slashes,A|a|b|c/d|e|f:g,,false,default-deny,no permission for f:g on c/d/e
+deny-reason-unicode,A|a\xc2\xa0b|nope|c/d|e|f:g,,false,default-deny,no permission for f:g on c/d/e

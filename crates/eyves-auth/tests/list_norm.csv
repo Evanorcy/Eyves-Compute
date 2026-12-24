@@ -1,0 +1,17 @@
+index,input_join,ok,value_join,err
+0,,true,,
+1,,true,,
+2,https://a.com,true,https://a.com,
+3,https://a.com:443https://a.com,true,https://a.com,
+4,https://a.comftp://bad,false,,Origin scheme must be http or https: ftp://bad
+5,"  	",true,,
+6,https://127.0.0.1:8080http://[::ffff:127.0.0.1]:8080,true,https://127.0.0.1:8080http://127.0.0.1:8080,
+7,https://a.comhttps://a.comHTTPS://A.COM:443,true,https://a.com,
+8,https://a.comhttp://localhosthttps://a.com,true,https://a.comhttp://localhost,
+9,https://a.comftp://badhttps://b.com,false,,Origin scheme must be http or https: ftp://bad
+10,"  https://a.com  https://a.com/",true,https://a.com,
+11,null,false,,Origin must include scheme and host: null
+12,https://a.com:80:90,false,,Origin must include scheme and host: https://a.com:80:90
+13,https://a.comhttps://a.com::80,false,,Origin must include scheme and host: https://a.com::80
+14,http://[010.0.0.1],false,,Origin must include scheme and host: http://[010.0.0.1]
+15,https://a.comhttp://[::ffff:127.0.0.1]https://A.COM.,true,https://a.comhttp://127.0.0.1,

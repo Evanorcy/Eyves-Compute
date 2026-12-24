@@ -1,0 +1,95 @@
+fn,input,ok,out
+console,,true,admin|Administrator|*
+legacy,,true,admin
+console," ",true,admin|Administrator|*
+legacy," ",true,admin
+console,\x09,true,admin|Administrator|*
+legacy,\x09,true,admin
+console,\x0b,true,admin|Administrator|*
+legacy,\x0b,true,admin
+console,\x0c,true,admin|Administrator|*
+legacy,\x0c,true,admin
+console,\xc2\xa0,true,admin|Administrator|*
+legacy,\xc2\xa0,true,admin
+console,\xc2\x85,true,admin|Administrator|*
+legacy,\xc2\x85,true,admin
+console,\xe3\x80\x80,true,admin|Administrator|*
+legacy,\xe3\x80\x80,true,admin
+console,\xe2\x80\xa8,true,admin|Administrator|*
+legacy,\xe2\x80\xa8,true,admin
+console,admin,true,admin|Administrator|*
+legacy,admin,true,admin
+console,ADMIN,true,admin|Administrator|*
+legacy,ADMIN,true,admin
+console," Admin ",true,admin|Administrator|*
+legacy," Admin ",true,admin
+console,\xc4\xb0,false,
+legacy,\xc4\xb0,true,readonly
+console,\xc4\xb0admin,false,
+legacy,\xc4\xb0admin,true,readonly
+console,\xd0\xb0dmin,false,
+legacy,\xd0\xb0dmin,true,readonly
+console,adm\xc4\xb1n,false,
+legacy,adm\xc4\xb1n,true,readonly
+console,operator,true,operator|Operator|container:read|container:power|container:reinstall|container:password|container:account|container:network|container:create|container:delete|container:ssh-key|image:read|template:manage|snapshot:read|snapshot:create|snapshot:delete|snapshot:restore|snapshot:schedule|routing:read|routing:manage|host:read|terminal:ssh|terminal:vnc|audit:read|tenant:read
+legacy,operator,true,operator
+console,Operator,true,operator|Operator|container:read|container:power|container:reinstall|container:password|container:account|container:network|container:create|container:delete|container:ssh-key|image:read|template:manage|snapshot:read|snapshot:create|snapshot:delete|snapshot:restore|snapshot:schedule|routing:read|routing:manage|host:read|terminal:ssh|terminal:vnc|audit:read|tenant:read
+legacy,Operator,true,operator
+console,\x09OPERATOR\n,true,operator|Operator|container:read|container:power|container:reinstall|container:password|container:account|container:network|container:create|container:delete|container:ssh-key|image:read|template:manage|snapshot:read|snapshot:create|snapshot:delete|snapshot:restore|snapshot:schedule|routing:read|routing:manage|host:read|terminal:ssh|terminal:vnc|audit:read|tenant:read
+legacy,\x09OPERATOR\n,true,operator
+console,\x0boperator\x0c,true,operator|Operator|container:read|container:power|container:reinstall|container:password|container:account|container:network|container:create|container:delete|container:ssh-key|image:read|template:manage|snapshot:read|snapshot:create|snapshot:delete|snapshot:restore|snapshot:schedule|routing:read|routing:manage|host:read|terminal:ssh|terminal:vnc|audit:read|tenant:read
+legacy,\x0boperator\x0c,true,operator
+console,OPERATOR\xe3\x80\x80,true,operator|Operator|container:read|container:power|container:reinstall|container:password|container:account|container:network|container:create|container:delete|container:ssh-key|image:read|template:manage|snapshot:read|snapshot:create|snapshot:delete|snapshot:restore|snapshot:schedule|routing:read|routing:manage|host:read|terminal:ssh|terminal:vnc|audit:read|tenant:read
+legacy,OPERATOR\xe3\x80\x80,true,operator
+console,readonly,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,readonly,true,readonly
+console,READONLY,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,READONLY,true,readonly
+console,readonly ,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,readonly ,true,readonly
+console,viewer,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,viewer,true,readonly
+console,VIEWER,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,VIEWER,true,readonly
+console,read,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,read,true,readonly
+console,Read,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,Read,true,readonly
+console,owner,false,
+legacy,owner,true,owner
+console,OWNER,false,
+legacy,OWNER,true,owner
+console,Owner,false,
+legacy,Owner,true,owner
+console,read-only,false,
+legacy,read-only,true,readonly
+console,read_only,false,
+legacy,read_only,true,readonly
+console,administrator,false,
+legacy,administrator,true,readonly
+console,op,false,
+legacy,op,true,readonly
+console,unknown,false,
+legacy,unknown,true,readonly
+console,0,false,
+legacy,0,true,readonly
+console,admin\n,true,admin|Administrator|*
+legacy,admin\n,true,admin
+console,operat\xc3\xb6r,false,
+legacy,operat\xc3\xb6r,true,readonly
+console,_operat\xc3\xb6r_,false,
+legacy,_operat\xc3\xb6r_,true,readonly
+console,\xc2\xa0admin\xc2\xa0,true,admin|Administrator|*
+legacy,\xc2\xa0admin\xc2\xa0,true,admin
+console,\xc2\x90admin,false,
+legacy,\xc2\x90admin,true,readonly
+console,READ\xe1\x90\xa7ONLY,false,
+legacy,READ\xe1\x90\xa7ONLY,true,readonly
+console,\xd0\xb2iewer,false,
+legacy,\xd0\xb2iewer,true,readonly
+console,OWNER\xc2\x85,false,
+legacy,OWNER\xc2\x85,true,owner
+console,V\xc4\xb0ewer,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,V\xc4\xb0ewer,true,readonly
+console,v\xc4\xb0ewer,true,readonly|Read only|container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+legacy,v\xc4\xb0ewer,true,readonly

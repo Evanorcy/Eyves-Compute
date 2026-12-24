@@ -1,0 +1,6 @@
+index,pos,id,username,token_version,disabled
+7,0,A1,carol,1,false
+8,0,A1,carol,1,true
+9,0,A1,carol,1,false
+16,0,A1,carol,1,false
+16,1,A2,dave,0,false

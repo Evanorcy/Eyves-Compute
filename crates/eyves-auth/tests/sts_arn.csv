@@ -1,0 +1,46 @@
+arn,account,role,err
+,,,invalid ARN format: expected 5 segments\x2c got 1
+eyves:iam::acct:role/name,acct,name,
+eyves:iam::acct:role/,,,invalid ARN: role name is empty
+eyves:iam:::role/name,,,invalid ARN: account id is empty
+eyves:iam::acct:group/name,,,invalid ARN resource: group/name
+eyves:iam::acct:role,,,invalid ARN resource: role
+eyves:iam::acct:role/a:b,,,invalid ARN format: expected 5 segments\x2c got 6
+eyves:iam::acct:role/a/b,acct,a/b,
+aws:iam::acct:role/name,,,invalid ARN service: aws:iam
+eyves:sts::acct:role/name,,,invalid ARN service: eyves:sts
+eyves:IAM::acct:role/name,,,invalid ARN service: eyves:IAM
+EYVES:iam::acct:role/name,,,invalid ARN service: EYVES:iam
+Eyves:iam::acct:role/name,,,invalid ARN service: Eyves:iam
+eyves:iam:acct:role/name,,,invalid ARN format: expected 5 segments\x2c got 4
+:iam::acct:role/name,,,invalid ARN service: :iam
+:::,,,invalid ARN format: expected 5 segments\x2c got 4
+::::,,,invalid ARN service: :
+eyves:iam:: acct:role/name," acct",name,
+eyves:iam::acct :role/name,acct ,name,
+eyves:iam::acct:role/ name,acct," name",
+eyves:iam::acct:role/name ,acct,name ,
+eyves:iam::acct:role/\x09name,acct,\x09name,
+eyves:iam::acct:role/ name ,acct," name ",
+eyves:iam::acct:role/ROLE,acct,ROLE,
+eyves:iam::acct:role/Role,acct,Role,
+eyves:iam::acct:role//,acct,/,
+eyves:iam::acct:role//x,acct,/x,
+eyves:iam::acct:role/.,acct,.,
+eyves:iam::acct:role/*,acct,*,
+eyves:iam::acct:role/%20,acct,%20,
+"eyves:iam::acct:role/na\""me",acct,"na\""me",
+eyves:iam::acct:role/na\\me,acct,na\\me,
+eyves:iam::acct:role/n\xc4\x83m\xe1\xba\xbb,acct,n\xc4\x83m\xe1\xba\xbb,
+eyves:iam::\xe8\xb4\xa6\xe6\x88\xb7:role/\xe5\x90\x8d,\xe8\xb4\xa6\xe6\x88\xb7,\xe5\x90\x8d,
+eyves:iam::acct:role/\xc2\xa0name,acct,\xc2\xa0name,
+eyves:iam::acct:role/\xc2\x85name,acct,\xc2\x85name,
+eyves:iam::acct:role/\xf0\x9f\x98\x80,acct,\xf0\x9f\x98\x80,
+eyves:iam::acct:role/\x7f,acct,\x7f,
+" eyves:iam::acct:role/name",,,invalid ARN service:  eyves:iam
+eyves:iam::acct:role/name ,acct,name ,
+eyves:iam::a:role/b:role/c,,,invalid ARN format: expected 5 segments\x2c got 6
+eyves:iam:::role/,,,invalid ARN: account id is empty
+eyves:iam::0:role/0,0,0,
+eyves:iam::::role/name,,,invalid ARN format: expected 5 segments\x2c got 6
+eyves:iam::acct:role/x,acct,x,

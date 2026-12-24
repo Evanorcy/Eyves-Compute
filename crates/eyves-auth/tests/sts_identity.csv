@@ -1,0 +1,15 @@
+role_arn,session_name,id,account,arn,principal_id
+eyves:iam::acct:role/name,sess,sts-0001,acct,eyves:iam::acct:role/name/sess,sts-0001:sess
+eyves:iam::acct:role/name,,sts-0001,acct,eyves:iam::acct:role/name/,sts-0001:
+eyves:iam::acct:role/name,a/b,,acct,eyves:iam::acct:role/name/a/b,:a/b
+eyves:iam::acct:role/name,s:ess,id,acct,eyves:iam::acct:role/name/s:ess,id:s:ess
+eyves:iam::acct:role/name,s\x2cess,id,acct,eyves:iam::acct:role/name/s\x2cess,id:s\x2cess
+eyves:iam::acct:role/name,\xc7\xae,id,acct,eyves:iam::acct:role/name/\xc7\xae,id:\xc7\xae
+eyves:iam::acct:role/name," ",id,acct,eyves:iam::acct:role/name/ ,id: 
+eyves:iam::acct,n,id,,eyves:iam::acct/n,id:n
+eyves:iam::acct:role/n:extra,n,id,,eyves:iam::acct:role/n:extra/n,id:n
+,n,id,,/n,id:n
+:::::,n,id,,:::::/n,id:n
+eyves:iam:::role/n,n,id,,eyves:iam:::role/n/n,id:n
+arn:aws:iam::1:role/n,n,id,,arn:aws:iam::1:role/n/n,id:n
+eyves:iam::acct:role/name,n\n,id,acct,eyves:iam::acct:role/name/n\n,id:n\n

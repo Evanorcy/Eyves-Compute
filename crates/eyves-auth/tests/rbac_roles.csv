@@ -1,0 +1,44 @@
+kind,key,id,name,permissions
+builtin,0,admin,Administrator,*
+builtin,1,owner,Tenant owner,container:read|container:power|container:reinstall|container:password|container:account|container:network|container:delete|container:create|container:ssh-key|image:read|template:manage|snapshot:read|snapshot:create|snapshot:delete|snapshot:restore|snapshot:schedule|routing:read|routing:manage|host:read|terminal:ssh|terminal:vnc|apikey:read|apikey:create|apikey:update|apikey:delete|tenant:read
+builtin,2,operator,Operator,container:read|container:power|container:reinstall|container:password|container:account|container:network|container:ssh-key|image:read|snapshot:read|snapshot:create|snapshot:delete|snapshot:restore|snapshot:schedule|routing:read|host:read|terminal:ssh|terminal:vnc|tenant:read
+builtin,3,readonly,Read only,container:read|image:read|snapshot:read|routing:read|host:read|terminal:ssh|terminal:vnc|tenant:read
+allperms,0,container:read,,
+allperms,1,container:power,,
+allperms,2,container:reinstall,,
+allperms,3,container:password,,
+allperms,4,container:account,,
+allperms,5,container:network,,
+allperms,6,container:delete,,
+allperms,7,container:create,,
+allperms,8,container:ssh-key,,
+allperms,9,image:read,,
+allperms,10,image:manage,,
+allperms,11,template:manage,,
+allperms,12,snapshot:read,,
+allperms,13,snapshot:create,,
+allperms,14,snapshot:delete,,
+allperms,15,snapshot:restore,,
+allperms,16,snapshot:schedule,,
+allperms,17,routing:read,,
+allperms,18,routing:manage,,
+allperms,19,host:read,,
+allperms,20,host:manage,,
+allperms,21,terminal:ssh,,
+allperms,22,terminal:vnc,,
+allperms,23,audit:read,,
+allperms,24,audit:settings,,
+allperms,25,tenant:read,,
+allperms,26,tenant:manage,,
+allperms,27,apikey:read,,
+allperms,28,apikey:create,,
+allperms,29,apikey:update,,
+allperms,30,apikey:delete,,
+allperms,31,system:settings,,
+allperms,32,admin:access,,
+console,,admin,Administrator,*
+console,admin,admin,Administrator,*
+console,operator,operator,Operator,container:read|container:power|container:reinstall|container:password|container:account|container:network|container:create|container:delete|container:ssh-key|image:read|template:manage|snapshot:read|snapshot:create|snapshot:delete|snapshot:restore|snapshot:schedule|routing:read|routing:manage|host:read|terminal:ssh|terminal:vnc|audit:read|tenant:read
+console,readonly,readonly,Read only,container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+console,viewer,readonly,Read only,container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc
+console,read,readonly,Read only,container:read|image:read|snapshot:read|routing:read|host:read|audit:read|tenant:read|terminal:ssh|terminal:vnc

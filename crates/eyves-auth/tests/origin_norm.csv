@@ -1,0 +1,159 @@
+input,parse_err,scheme,host,path,rawquery,fragment,hostname,port,norm_ok,norm_value,norm_err,hostport_443,hostport_80
+,,,,,,,,,true,,,,
+" ",,,," ",,,,,true,,,,
+"	","parse ""\t"": net/url: invalid control character in URL",,,,,,,,true,,,,
+null,,,,null,,,,,false,,Origin must include scheme and host: null,,
+a.com,,,,a.com,,,,,false,,Origin must include scheme and host: a.com,,
+//a.com,,,a.com,,,,a.com,,false,,Origin must include scheme and host: //a.com,a.com,a.com
+///a.com,,,,///a.com,,,,,false,,Origin must include scheme and host: ///a.com,,
+//,,,,,,,,,false,,Origin must include scheme and host: //,,
+/a.com,,,,/a.com,,,,,false,,Origin must include scheme and host: /a.com,,
+:8080,"parse "":8080"": missing protocol scheme",,,,,,,,false,,Origin must include scheme and host: :8080,,
+http://a.com,,http,a.com,,,,a.com,,true,http://a.com,,a.com,a.com
+https://a.com,,https,a.com,,,,a.com,,true,https://a.com,,a.com,a.com
+HTTPS://A.COM,,https,A.COM,,,,A.COM,,true,https://a.com,,a.com,a.com
+https://a.com.,,https,a.com.,,,,a.com.,,true,https://a.com,,a.com,a.com
+https://a.com:443,,https,a.com:443,,,,a.com,443,true,https://a.com,,a.com,a.com:443
+http://a.com:80,,http,a.com:80,,,,a.com,80,true,http://a.com,,a.com:80,a.com
+https://a.com:8443,,https,a.com:8443,,,,a.com,8443,true,https://a.com:8443,,a.com:8443,a.com:8443
+https://a.com/,,https,a.com,/,,,a.com,,true,https://a.com,,a.com,a.com
+https://a.com//,,https,a.com,//,,,a.com,,false,,"Origin must not include path, query, or fragment: https://a.com//",a.com,a.com
+https://a.com/x,,https,a.com,/x,,,a.com,,false,,"Origin must not include path, query, or fragment: https://a.com/x",a.com,a.com
+https://a.com?y,,https,a.com,,y,,a.com,,false,,"Origin must not include path, query, or fragment: https://a.com?y",a.com,a.com
+https://a.com#z,,https,a.com,,,z,a.com,,false,,"Origin must not include path, query, or fragment: https://a.com#z",a.com,a.com
+https://a.com:443/,,https,a.com:443,/,,,a.com,443,true,https://a.com,,a.com,a.com:443
+https://a.com:07,,https,a.com:07,,,,a.com,07,true,https://a.com:07,,a.com:07,a.com:07
+https://a.com:80/x,,https,a.com:80,/x,,,a.com,80,false,,"Origin must not include path, query, or fragment: https://a.com:80/x",a.com:80,a.com
+https://user:pw@a.com,,https,a.com,,,,a.com,,true,https://a.com,,a.com,a.com
+https://@a.com,,https,a.com,,,,a.com,,true,https://a.com,,a.com,a.com
+https://[::1],,https,[::1],,,,::1,,true,https://[::1],,[::1],[::1]
+https://[::1]:8443,,https,[::1]:8443,,,,::1,8443,true,https://[::1]:8443,,[::1]:8443,[::1]:8443
+http://127.0.0.1:8080,,http,127.0.0.1:8080,,,,127.0.0.1,8080,true,http://127.0.0.1:8080,,127.0.0.1:8080,127.0.0.1:8080
+http://127.0.0.1,,http,127.0.0.1,,,,127.0.0.1,,true,http://127.0.0.1,,127.0.0.1,127.0.0.1
+http://[0:0:0:0:0:0:0:1]:80,,http,[0:0:0:0:0:0:0:1]:80,,,,0:0:0:0:0:0:0:1,80,true,http://[::1],,[::1]:80,[::1]
+http://[::ffff:127.0.0.1]:8080,,http,[::ffff:127.0.0.1]:8080,,,,::ffff:127.0.0.1,8080,true,http://127.0.0.1:8080,,127.0.0.1:8080,127.0.0.1:8080
+http://localhost:3000,,http,localhost:3000,,,,localhost,3000,true,http://localhost:3000,,localhost:3000,localhost:3000
+http://LocalHost,,http,LocalHost,,,,LocalHost,,true,http://localhost,,localhost,localhost
+http://127.1,,http,127.1,,,,127.1,,true,http://127.1,,127.1,127.1
+http://0.0.0.0,,http,0.0.0.0,,,,0.0.0.0,,true,http://0.0.0.0,,0.0.0.0,0.0.0.0
+http://[::1],,http,[::1],,,,::1,,true,http://[::1],,[::1],[::1]
+ftp://a.com,,ftp,a.com,,,,a.com,,false,,Origin scheme must be http or https: ftp://a.com,a.com,a.com
+ws://a.com,,ws,a.com,,,,a.com,,false,,Origin scheme must be http or https: ws://a.com,a.com,a.com
+wss://a.com,,wss,a.com,,,,a.com,,false,,Origin scheme must be http or https: wss://a.com,a.com,a.com
+file://a.com,,file,a.com,,,,a.com,,false,,Origin scheme must be http or https: file://a.com,a.com,a.com
+http://a b.com,"parse ""http://a b.com"": invalid character "" "" in host name",,,,,,,,false,,Origin must include scheme and host: http://a b.com,,
+https://a.com:abc,"parse ""https://a.com:abc"": invalid port "":abc"" after host",,,,,,,,false,,Origin must include scheme and host: https://a.com:abc,,
+https://:8443,,https,:8443,,,,,8443,false,,Origin host is required: https://:8443,,
+https://a..com,,https,a..com,,,,a..com,,true,https://a..com,,a..com,a..com
+https://xn--fiqs8s.com,,https,xn--fiqs8s.com,,,,xn--fiqs8s.com,,true,https://xn--fiqs8s.com,,xn--fiqs8s.com,xn--fiqs8s.com
+https://a.com:%38%30,"parse ""https://a.com:%38%30"": invalid port "":%38%30"" after host",,,,,,,,false,,Origin must include scheme and host: https://a.com:%38%30,,
+https://a.com/a?b#c,,https,a.com,/a,b,c,a.com,,false,,"Origin must not include path, query, or fragment: https://a.com/a?b#c",a.com,a.com
+https://a.com?q#,,https,a.com,,q,,a.com,,false,,"Origin must not include path, query, or fragment: https://a.com?q#",a.com,a.com
+HTTPS://[::1]:8443,,https,[::1]:8443,,,,::1,8443,true,https://[::1]:8443,,[::1]:8443,[::1]:8443
+https://а.com,,https,а.com,,,,а.com,,true,https://а.com,,а.com,а.com
+http://a.com:80 ,"parse ""http://a.com:80 "": invalid port "":80 "" after host",,,,,,,,true,http://a.com,,,
+" https://a.com","parse "" https://a.com"": first path segment in URL cannot contain colon",,,,,,,,true,https://a.com,,,
+https://a.com:80?x=1,,https,a.com:80,,x=1,,a.com,80,false,,"Origin must not include path, query, or fragment: https://a.com:80?x=1",a.com:80,a.com
+https://a.com#:x,,https,a.com,,,:x,a.com,,false,,"Origin must not include path, query, or fragment: https://a.com#:x",a.com,a.com
+https://a%30.com,"parse ""https://a%30.com"": invalid URL escape ""%30""",,,,,,,,false,,Origin must include scheme and host: https://a%30.com,,
+https://a%2eb.com,"parse ""https://a%2eb.com"": invalid URL escape ""%2e""",,,,,,,,false,,Origin must include scheme and host: https://a%2eb.com,,
+https://a.com%2fx,"parse ""https://a.com%2fx"": invalid URL escape ""%2f""",,,,,,,,false,,Origin must include scheme and host: https://a.com%2fx,,
+https://a.com%zz,"parse ""https://a.com%zz"": invalid URL escape ""%zz""",,,,,,,,false,,Origin must include scheme and host: https://a.com%zz,,
+https://[fe80::1%25eth0]:8443,,https,[fe80::1%eth0]:8443,,,,fe80::1%eth0,8443,true,https://[fe80::1%eth0]:8443,,[fe80::1%eth0]:8443,[fe80::1%eth0]:8443
+http://[fe80::1%eth0],"parse ""http://[fe80::1%eth0]"": invalid URL escape ""%et""",,,,,,,,false,,Origin must include scheme and host: http://[fe80::1%eth0],,
+https://[fe80::1%25eth0],,https,[fe80::1%eth0],,,,fe80::1%eth0,,true,https://fe80::1%eth0,,fe80::1%eth0,fe80::1%eth0
+https://a.com:0x50,"parse ""https://a.com:0x50"": invalid port "":0x50"" after host",,,,,,,,false,,Origin must include scheme and host: https://a.com:0x50,,
+https://a.com:99999999999999999999,,https,a.com:99999999999999999999,,,,a.com,99999999999999999999,true,https://a.com:99999999999999999999,,a.com:99999999999999999999,a.com:99999999999999999999
+https://a.com:,,https,a.com:,,,,a.com,,true,https://a.com,,a.com,a.com
+https://a.com::80,"parse ""https://a.com::80"": invalid port ""::80"" after host",,,,,,,,false,,Origin must include scheme and host: https://a.com::80,,
+https://a.com:80:90,"parse ""https://a.com:80:90"": invalid port "":80:90"" after host",,,,,,,,false,,Origin must include scheme and host: https://a.com:80:90,,
+https://a.com:-1,"parse ""https://a.com:-1"": invalid port "":-1"" after host",,,,,,,,false,,Origin must include scheme and host: https://a.com:-1,,
+https://a.com: ,"parse ""https://a.com: "": invalid port "": "" after host",,,,,,,,true,https://a.com,,,
+http:///a.com,,http,,/a.com,,,,,false,,Origin must include scheme and host: http:///a.com,,
+https://,,https,,,,,,,false,,Origin must include scheme and host: https://,,
+http://:80,,http,:80,,,,,80,false,,Origin host is required: http://:80,,
+https://a.com\x,"parse ""https://a.com\\x"": invalid character ""\\"" in host name",,,,,,,,false,,Origin must include scheme and host: https://a.com\x,,
+https:\\a.com,,https,,,,,,,false,,Origin must include scheme and host: https:\\a.com,,
+HTTPS://A.COM.:443,,https,A.COM.:443,,,,A.COM.,443,true,https://a.com,,a.com,a.com:443
+https://a.com	,"parse ""https://a.com\t"": net/url: invalid control character in URL",,,,,,,,true,https://a.com,,,
+"ht
+aps://a.com","parse ""ht\naps://a.com"": net/url: invalid control character in URL",,,,,,,,false,,"Origin must include scheme and host: ht
+aps://a.com",,
+https://a.com​,,https,a.com​,,,,a.com​,,true,https://a.com​,,a.com​,a.com​
+http://0177.0.0.1,,http,0177.0.0.1,,,,0177.0.0.1,,true,http://0177.0.0.1,,0177.0.0.1,0177.0.0.1
+http://2130706433,,http,2130706433,,,,2130706433,,true,http://2130706433,,2130706433,2130706433
+http://127.0.0.1:08080,,http,127.0.0.1:08080,,,,127.0.0.1,08080,true,http://127.0.0.1:08080,,127.0.0.1:08080,127.0.0.1:08080
+https://a.com@evil.com,,https,evil.com,,,,evil.com,,true,https://evil.com,,evil.com,evil.com
+https://:@a.com,,https,a.com,,,,a.com,,true,https://a.com,,a.com,a.com
+https://u@s:e@a.com,,https,a.com,,,,a.com,,true,https://a.com,,a.com,a.com
+https://a.com;80,,https,a.com;80,,,,a.com;80,,true,https://a.com;80,,a.com;80,a.com;80
+"http://a.com,80",,http,"a.com,80",,,,"a.com,80",,true,"http://a.com,80",,"a.com,80","a.com,80"
+http://a.com;80/x,,http,a.com;80,/x,,,a.com;80,,false,,"Origin must not include path, query, or fragment: http://a.com;80/x",a.com;80,a.com;80
+http://[::1]:,,http,[::1]:,,,,::1,,true,http://[::1],,[::1],[::1]
+http://[::1]x,"parse ""http://[::1]x"": invalid port ""x"" after host",,,,,,,,false,,Origin must include scheme and host: http://[::1]x,,
+http://[]:80,"parse ""http://[]:80"": invalid host: ParseAddr(""""): unable to parse IP",,,,,,,,false,,Origin must include scheme and host: http://[]:80,,
+HTTP://A.COM,,http,A.COM,,,,A.COM,,true,http://a.com,,a.com,a.com
+HtTpS://a.com,,https,a.com,,,,a.com,,true,https://a.com,,a.com,a.com
+https://a.com:443?#,,https,a.com:443,,,,a.com,443,true,https://a.com,,a.com,a.com:443
+https://a.com#,,https,a.com,,,,a.com,,true,https://a.com,,a.com,a.com
+https://a.com?,,https,a.com,,,,a.com,,true,https://a.com,,a.com,a.com
+https://xn--fiqs8s.com:443,,https,xn--fiqs8s.com:443,,,,xn--fiqs8s.com,443,true,https://xn--fiqs8s.com,,xn--fiqs8s.com,xn--fiqs8s.com:443
+https://a.com.:8443,,https,a.com.:8443,,,,a.com.,8443,true,https://a.com:8443,,a.com:8443,a.com:8443
+//a.com:8443,,,a.com:8443,,,,a.com,8443,false,,Origin must include scheme and host: //a.com:8443,a.com:8443,a.com:8443
+//a.com/,,,a.com,/,,,a.com,,false,,Origin must include scheme and host: //a.com/,a.com,a.com
+http://[1:0:0:1:0:0:0:2],,http,[1:0:0:1:0:0:0:2],,,,1:0:0:1:0:0:0:2,,true,http://[1:0:0:1::2],,[1:0:0:1::2],[1:0:0:1::2]
+http://[1:0:0:1:0:0:1.2.3.4],,http,[1:0:0:1:0:0:1.2.3.4],,,,1:0:0:1:0:0:1.2.3.4,,true,http://[1::1:0:0:102:304],,[1::1:0:0:102:304],[1::1:0:0:102:304]
+http://[0:0:1:0:0:0:0:2],,http,[0:0:1:0:0:0:0:2],,,,0:0:1:0:0:0:0:2,,true,http://[0:0:1::2],,[0:0:1::2],[0:0:1::2]
+http://[1:0:0:0:2:0:0:0],,http,[1:0:0:0:2:0:0:0],,,,1:0:0:0:2:0:0:0,,true,http://[1::2:0:0:0],,[1::2:0:0:0],[1::2:0:0:0]
+http://[0:0:0:1:0:0:0:0],,http,[0:0:0:1:0:0:0:0],,,,0:0:0:1:0:0:0:0,,true,http://[0:0:0:1::],,[0:0:0:1::],[0:0:0:1::]
+http://[::1.2.3.4],,http,[::1.2.3.4],,,,::1.2.3.4,,true,http://[::102:304],,[::102:304],[::102:304]
+http://[1::2:3:4:5:6:7],,http,[1::2:3:4:5:6:7],,,,1::2:3:4:5:6:7,,true,http://[1:0:2:3:4:5:6:7],,[1:0:2:3:4:5:6:7],[1:0:2:3:4:5:6:7]
+http://[0:0:0:0:0:ffff:127.0.0.1],,http,[0:0:0:0:0:ffff:127.0.0.1],,,,0:0:0:0:0:ffff:127.0.0.1,,true,http://127.0.0.1,,127.0.0.1,127.0.0.1
+http://[0::0],,http,[0::0],,,,0::0,,true,http://[::],,[::],[::]
+http://[0:0:0:0:0:0:1.2.3.4],,http,[0:0:0:0:0:0:1.2.3.4],,,,0:0:0:0:0:0:1.2.3.4,,true,http://[::102:304],,[::102:304],[::102:304]
+http://[fe80::1234]:8443,,http,[fe80::1234]:8443,,,,fe80::1234,8443,true,http://[fe80::1234]:8443,,[fe80::1234]:8443,[fe80::1234]:8443
+http://[1:2:3:4:5:6:7:8],,http,[1:2:3:4:5:6:7:8],,,,1:2:3:4:5:6:7:8,,true,http://[1:2:3:4:5:6:7:8],,[1:2:3:4:5:6:7:8],[1:2:3:4:5:6:7:8]
+http://[010.0.0.1],"parse ""http://[010.0.0.1]"": invalid host: ParseAddr(""010.0.0.1""): IPv4 field has octet with leading zero",,,,,,,,false,,Origin must include scheme and host: http://[010.0.0.1],,
+http://[::ffff:0a0a:0a0a],,http,[::ffff:0a0a:0a0a],,,,::ffff:0a0a:0a0a,,true,http://10.10.10.10,,10.10.10.10,10.10.10.10
+http://[0:0:0:0:0:0:0:0],,http,[0:0:0:0:0:0:0:0],,,,0:0:0:0:0:0:0:0,,true,http://[::],,[::],[::]
+http://[0:0:1:0:0:1:0:0],,http,[0:0:1:0:0:1:0:0],,,,0:0:1:0:0:1:0:0,,true,http://[::1:0:0:1:0:0],,[::1:0:0:1:0:0],[::1:0:0:1:0:0]
+http://[1:0:0:0:0:0:0:0],,http,[1:0:0:0:0:0:0:0],,,,1:0:0:0:0:0:0:0,,true,http://[1::],,[1::],[1::]
+http://[0:0:0:0:1:0:0:0],,http,[0:0:0:0:1:0:0:0],,,,0:0:0:0:1:0:0:0,,true,http://[::1:0:0:0],,[::1:0:0:0],[::1:0:0:0]
+http://[1:0:2:3:4:5:6:7],,http,[1:0:2:3:4:5:6:7],,,,1:0:2:3:4:5:6:7,,true,http://[1:0:2:3:4:5:6:7],,[1:0:2:3:4:5:6:7],[1:0:2:3:4:5:6:7]
+http://[0:1:2:3:4:5:6:7],,http,[0:1:2:3:4:5:6:7],,,,0:1:2:3:4:5:6:7,,true,http://[0:1:2:3:4:5:6:7],,[0:1:2:3:4:5:6:7],[0:1:2:3:4:5:6:7]
+http://[1:2:3:4:5:6:7:0],,http,[1:2:3:4:5:6:7:0],,,,1:2:3:4:5:6:7:0,,true,http://[1:2:3:4:5:6:7:0],,[1:2:3:4:5:6:7:0],[1:2:3:4:5:6:7:0]
+http://[1:0:0:2:0:3:4:5],,http,[1:0:0:2:0:3:4:5],,,,1:0:0:2:0:3:4:5,,true,http://[1::2:0:3:4:5],,[1::2:0:3:4:5],[1::2:0:3:4:5]
+http://[1:0:0:2:0:0:4:5],,http,[1:0:0:2:0:0:4:5],,,,1:0:0:2:0:0:4:5,,true,http://[1::2:0:0:4:5],,[1::2:0:0:4:5],[1::2:0:0:4:5]
+https://a[b].com,"parse ""https://a[b].com"": invalid IP-literal",,,,,,,,false,,Origin must include scheme and host: https://a[b].com,,
+http://a.com],,http,a.com],,,,a.com],,true,http://a.com,,a.com,a.com
+http://[],"parse ""http://[]"": invalid host: ParseAddr(""""): unable to parse IP",,,,,,,,false,,Origin must include scheme and host: http://[],,
+http://[1.2.3.4],"parse ""http://[1.2.3.4]"": invalid IP-literal",,,,,,,,false,,Origin must include scheme and host: http://[1.2.3.4],,
+http://[::ffff:1.2.3.4],,http,[::ffff:1.2.3.4],,,,::ffff:1.2.3.4,,true,http://1.2.3.4,,1.2.3.4,1.2.3.4
+http://[::ffff:127.1],"parse ""http://[::ffff:127.1]"": invalid host: ParseAddr(""::ffff:127.1""): IPv4 address too short",,,,,,,,false,,Origin must include scheme and host: http://[::ffff:127.1],,
+http://[::1%25eth0],,http,[::1%eth0],,,,::1%eth0,,true,http://::1%eth0,,::1%eth0,::1%eth0
+http://[::1%eth0],"parse ""http://[::1%eth0]"": invalid URL escape ""%et""",,,,,,,,false,,Origin must include scheme and host: http://[::1%eth0],,
+http://[fe80::1%25zone%20id]:8080,,http,[fe80::1%zone id]:8080,,,,fe80::1%zone id,8080,true,http://[fe80::1%zone id]:8080,,[fe80::1%zone id]:8080,[fe80::1%zone id]:8080
+http://[fe80::1%25%20],,http,[fe80::1% ],,,,fe80::1% ,,true,http://fe80::1% ,,fe80::1% ,fe80::1% 
+http://[%3a%3a1],"parse ""http://[%3a%3a1]"": invalid URL escape ""%3a""",,,,,,,,false,,Origin must include scheme and host: http://[%3a%3a1],,
+http://[1::2::3],"parse ""http://[1::2::3]"": invalid host: ParseAddr(""1::2::3""): multiple :: in address (at "":3"")",,,,,,,,false,,Origin must include scheme and host: http://[1::2::3],,
+http://[::1]80,"parse ""http://[::1]80"": invalid port ""80"" after host",,,,,,,,false,,Origin must include scheme and host: http://[::1]80,,
+http://[::1]:80x,"parse ""http://[::1]:80x"": invalid port "":80x"" after host",,,,,,,,false,,Origin must include scheme and host: http://[::1]:80x,,
+http://[::1]:99999,,http,[::1]:99999,,,,::1,99999,true,http://[::1]:99999,,[::1]:99999,[::1]:99999
+http://[::1]:0,,http,[::1]:0,,,,::1,0,true,http://[::1]:0,,[::1]:0,[::1]:0
+ftp://a.com::80,,ftp,a.com::80,,,,a.com:,80,false,,Origin scheme must be http or https: ftp://a.com::80,a.com::80,a.com::80
+ws://a.com:80:90,,ws,a.com:80:90,,,,a.com:80,90,false,,Origin scheme must be http or https: ws://a.com:80:90,a.com:80:90,a.com:80:90
+"postgres://a.com,b.com:5432",,postgres,"a.com,b.com:5432",,,,"a.com,b.com",5432,false,,"Origin scheme must be http or https: postgres://a.com,b.com:5432","a.com,b.com:5432","a.com,b.com:5432"
+https://a.com:%3830,"parse ""https://a.com:%3830"": invalid port "":%3830"" after host",,,,,,,,false,,Origin must include scheme and host: https://a.com:%3830,,
+https://:80,,https,:80,,,,,80,false,,Origin host is required: https://:80,,
+//a.com::80,,,a.com::80,,,,a.com:,80,false,,Origin must include scheme and host: //a.com::80,a.com::80,a.com::80
+a.com:80:90,,a.com,,,,,,,false,,Origin must include scheme and host: a.com:80:90,,
+http://a.com%2f.com,"parse ""http://a.com%2f.com"": invalid URL escape ""%2f""",,,,,,,,false,,Origin must include scheme and host: http://a.com%2f.com,,
+http://a.com%00.com,"parse ""http://a.com%00.com"": invalid URL escape ""%00""",,,,,,,,false,,Origin must include scheme and host: http://a.com%00.com,,
+https://a.com./,,https,a.com.,/,,,a.com.,,true,https://a.com,,a.com,a.com
+HTTP://[::1],,http,[::1],,,,::1,,true,http://[::1],,[::1],[::1]
+http://[a.com],"parse ""http://[a.com]"": invalid host: ParseAddr(""a.com""): unexpected character (at ""a.com"")",,,,,,,,false,,Origin must include scheme and host: http://[a.com],,
+http://[a.com]:80,"parse ""http://[a.com]:80"": invalid host: ParseAddr(""a.com""): unexpected character (at ""a.com"")",,,,,,,,false,,Origin must include scheme and host: http://[a.com]:80,,
+http://[::1%25,"parse ""http://[::1%25"": missing ']' in host",,,,,,,,false,,Origin must include scheme and host: http://[::1%25,,
+http://[::ffff:300.1.1.1],"parse ""http://[::ffff:300.1.1.1]"": invalid host: ParseAddr(""::ffff:300.1.1.1""): IPv4 field has value >255",,,,,,,,false,,Origin must include scheme and host: http://[::ffff:300.1.1.1],,
+http://[00001::2],"parse ""http://[00001::2]"": invalid host: ParseAddr(""00001::2""): each group must have 4 or less digits (at ""00001::2"")",,,,,,,,false,,Origin must include scheme and host: http://[00001::2],,
+http://[::1%25],"parse ""http://[::1%25]"": invalid host: ParseAddr(""::1%""): zone must be a non-empty string",,,,,,,,false,,Origin must include scheme and host: http://[::1%25],,
