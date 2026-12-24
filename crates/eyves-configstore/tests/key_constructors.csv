@@ -1,0 +1,82 @@
+op,in,fields,arg,out
+entry_json,{},,,{}
+entry_json,"{""b"":1,""a"":2}",,,"{""a"":2,""b"":1}"
+entry_json,"{""k"":""<a>&b"",""n"":1.0,""arr"":[1,[2]],""z"":null,""s"":""é"",""e"":1e-7,""big"":1e21}",,,"{""arr"":[1,[2]],""big"":1e+21,""e"":1e-7,""k"":""\\u003ca\\u003e\\u0026b"",""n"":1,""s"":""é"",""z"":null}"
+entry_json,"{""secret"":""s"",""url"":""u""}",,,"{""secret"":""s"",""url"":""u""}"
+entry_json,"[1,""x"",null,true]",,,"[1,""x"",null,true]"
+entry_json,"""plain string""",,,"""plain string"""
+entry_json,123,,,123
+entry_json,"{""dup"":""x"",""dup"":""y""}",,,"{""dup"":""y""}"
+entry_json,!NaN,,,err:序列化 app_meta[k] 失败: json: unsupported value: NaN
+entry_json,!+Inf,,,err:序列化 app_meta[k] 失败: json: unsupported value: +Inf
+entry_json,!-Inf,,,err:序列化 app_meta[k] 失败: json: unsupported value: -Inf
+entry_secret,,,000102030405060708090a0b,
+entry_secret,,,ffffffffffffffffffffffff,
+sane_secret,,,,1
+entry_secret,p,,000102030405060708090a0b,enc:v1:AAECAwQFBgcICQoL8QckyZAgxCybvbbdHUzU1ys=
+entry_secret,p,,ffffffffffffffffffffffff,enc:v1:////////////////U9Sa0EOw7fCUB66BoJs2p+Q=
+sane_secret,p,,,0
+entry_secret,correct horse battery staple,,000102030405060708090a0b,enc:v1:AAECAwQFBgcICQoL4mvob2OEVijypLtgEp/AoTy4ccyi0FlpyarrqOekE7xpaIXcqEhkyP6TSCw=
+entry_secret,correct horse battery staple,,ffffffffffffffffffffffff,enc:v1:////////////////QOIrWYqMHoy6zRH61MECvZ7i+WyPXsFInxFsklijF0odCRuPGDZ+B1fFhkU=
+sane_secret,correct horse battery staple,,,0
+entry_secret,é漢,,000102030405060708090a0b,enc:v1:AAECAwQFBgcICQoLQq18oaRMU4oO6kw13LeGedZYS0gl
+entry_secret,é漢,,ffffffffffffffffffffffff,enc:v1:////////////////4CS/l02cku80HW7PFUDoLWEsvp6L
+sane_secret,é漢,,,0
+entry_secret,a\xFFb,,000102030405060708090a0b,enc:v1:AAECAwQFBgcICQoL4Pv45RB1Nhi+WgDN66L/xDpzRw==
+entry_secret,a\xFFb,,ffffffffffffffffffffffff,enc:v1:////////////////QnI7NQBTGVRcUo+DscO9t9mjVA==
+sane_secret,a\xFFb,,,0
+entry_secret,enc:v1:ABEiM0RVZneImaq7zreQOb6+k/wPhKWJhGBEB0s=,,000102030405060708090a0b,enc:v1:ABEiM0RVZneImaq7zreQOb6+k/wPhKWJhGBEB0s=
+entry_secret,enc:v1:ABEiM0RVZneImaq7zreQOb6+k/wPhKWJhGBEB0s=,,ffffffffffffffffffffffff,enc:v1:ABEiM0RVZneImaq7zreQOb6+k/wPhKWJhGBEB0s=
+sane_secret,enc:v1:ABEiM0RVZneImaq7zreQOb6+k/wPhKWJhGBEB0s=,,,1
+entry_secret,enc:v1:,,000102030405060708090a0b,enc:v1:
+entry_secret,enc:v1:,,ffffffffffffffffffffffff,enc:v1:
+sane_secret,enc:v1:,,,1
+entry_jsonsecret,"{""secret"":""s"",""url"":""u""}",secret,,"{""secret"":""enc:v1:cw=="",""url"":""u""}"
+sane_jsonsecret,"{""secret"":""s"",""url"":""u""}",secret,,false
+entry_jsonsecret,"{""secret"":""s"",""url"":""u""}",,,"{""secret"":""s"",""url"":""u""}"
+sane_jsonsecret,"{""secret"":""s"",""url"":""u""}",,,true
+entry_jsonsecret,"{""password"":""p"",""smtp_password"":""q""}",password\x1Fsmtp_password,,"{""password"":""enc:v1:cA=="",""smtp_password"":""enc:v1:cQ==""}"
+sane_jsonsecret,"{""password"":""p"",""smtp_password"":""q""}",password\x1Fsmtp_password,,false
+entry_jsonsecret,"{""secret"":""s"",""secret"":""s""}",secret\x1Fsecret,,"{""secret"":""enc:v1:cw==""}"
+sane_jsonsecret,"{""secret"":""s"",""secret"":""s""}",secret\x1Fsecret,,false
+entry_jsonsecret,"{""secret"":{""secret"":""a""}}",secret,,"{""secret"":{""secret"":""enc:v1:YQ==""}}"
+sane_jsonsecret,"{""secret"":{""secret"":""a""}}",secret,,false
+entry_jsonsecret,"{""a"":[{""secret"":""x""},{""secret"":""""},{""url"":""y""}]}",secret,,"{""a"":[{""secret"":""enc:v1:eA==""},{""secret"":""""},{""url"":""y""}]}"
+sane_jsonsecret,"{""a"":[{""secret"":""x""},{""secret"":""""},{""url"":""y""}]}",secret,,false
+entry_jsonsecret,"{""secret"":123,""url"":""u""}",secret,,"{""secret"":123,""url"":""u""}"
+sane_jsonsecret,"{""secret"":123,""url"":""u""}",secret,,true
+entry_jsonsecret,"{""Secret"":""upper""}",secret,,"{""Secret"":""upper""}"
+sane_jsonsecret,"{""Secret"":""upper""}",secret,,true
+entry_jsonsecret,"{""secret"":""<b>&c"",""note"":""\\u0001""}",secret,,"{""note"":""\\u0001"",""secret"":""enc:v1:PGI+JmM=""}"
+sane_jsonsecret,"{""secret"":""<b>&c"",""note"":""\\u0001""}",secret,,false
+entry_jsonsecret,"{""secret"":""enc:v1:ABEiM0RVZneImaq7zreQOb6+k/wPhKWJhGBEB0s=""}",secret,,"{""secret"":""enc:v1:ABEiM0RVZneImaq7zreQOb6+k/wPhKWJhGBEB0s=""}"
+sane_jsonsecret,"{""secret"":""enc:v1:ABEiM0RVZneImaq7zreQOb6+k/wPhKWJhGBEB0s=""}",secret,,true
+entry_jsonsecret,"{""secret"":""a\xFFb""}",secret,,"{""secret"":""enc:v1:Ye+/vWI=""}"
+sane_jsonsecret,"{""secret"":""a\xFFb""}",secret,,false
+entry_jsonsecret,"{""password"":""p"",""secret"":""s""}",password,,"{""password"":""enc:v1:cA=="",""secret"":""s""}"
+sane_jsonsecret,"{""password"":""p"",""secret"":""s""}",password,,false
+guard,text,,,0
+guard,normalized,,,1
+guard,bool,,,0
+guard,int,,,0
+guard,float,,,0
+guard,json,,,0
+guard,secret,,,1
+guard,jsonsecret,,,1
+src_type,"{""b"":1,""a"":2}",,json,map[string]interface {}
+src_type,"{""b"":1,""a"":2}",secret,jsonsecret,map[string]interface {}
+src_type,"[1,2]",,json,[]interface {}
+src_type,"[1,2]",secret,jsonsecret,[]interface {}
+src_type,"""s""",,json,string
+src_type,"""s""",secret,jsonsecret,string
+src_type,1,,json,float64
+src_type,1,secret,jsonsecret,float64
+src_type,1.5,,json,float64
+src_type,1.5,secret,jsonsecret,float64
+src_type,true,,json,bool
+src_type,true,secret,jsonsecret,bool
+src_type,null,,json,<nil>
+src_type,null,secret,jsonsecret,<nil>
+src_type,,,secret,string
+src_type,p,,secret,string
+src_type,enc:v1:,,secret,string

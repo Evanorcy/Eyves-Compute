@@ -1,0 +1,120 @@
+enabled,allowed,trusted,blocked,out_enabled,out_allowed,out_trusted,out_blocked,err
+0,,127.0.0.110.0.0.0/8,,0,,127.0.0.110.0.0.0/8,,
+0,,127.0.0.110.0.0.0/8,10.0.0.1,0,,127.0.0.110.0.0.0/8,10.0.0.1,
+0,,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,127.0.0.110.0.0.0/8,10.0.0.0/8,
+0,,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+0,,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,10.0.0.1,127.0.0.110.0.0.0/8,,1,10.0.0.1,127.0.0.110.0.0.0/8,,
+1,10.0.0.1,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"IP address or CIDR ""10.0.0.1"" appears in both allowed and blocked sources"
+1,10.0.0.1,127.0.0.110.0.0.0/8,10.0.0.7/8,1,10.0.0.1,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1,10.0.0.1,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,10.0.0.1,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1," 10.0.0.1 ",127.0.0.110.0.0.0/8,,1,10.0.0.1,127.0.0.110.0.0.0/8,,
+1," 10.0.0.1 ",127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"IP address or CIDR ""10.0.0.1"" appears in both allowed and blocked sources"
+1," 10.0.0.1 ",127.0.0.110.0.0.0/8,10.0.0.7/8,1,10.0.0.1,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1," 10.0.0.1 ",127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1," 10.0.0.1 ",127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,10.0.0.110.0.0.1,127.0.0.110.0.0.0/8,,1,10.0.0.1,127.0.0.110.0.0.0/8,,
+1,10.0.0.110.0.0.1,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"IP address or CIDR ""10.0.0.1"" appears in both allowed and blocked sources"
+1,10.0.0.110.0.0.1,127.0.0.110.0.0.0/8,10.0.0.7/8,1,10.0.0.1,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1,10.0.0.110.0.0.1,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,10.0.0.110.0.0.1,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,10.0.0.1010.0.0.1,127.0.0.110.0.0.0/8,,0,,,,"invalid allowed source ""010.0.0.1"": ParseAddr(""010.0.0.1""): IPv4 field has octet with leading zero"
+1,10.0.0.1010.0.0.1,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"invalid allowed source ""010.0.0.1"": ParseAddr(""010.0.0.1""): IPv4 field has octet with leading zero"
+1,10.0.0.1010.0.0.1,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"invalid allowed source ""010.0.0.1"": ParseAddr(""010.0.0.1""): IPv4 field has octet with leading zero"
+1,10.0.0.1010.0.0.1,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid allowed source ""010.0.0.1"": ParseAddr(""010.0.0.1""): IPv4 field has octet with leading zero"
+1,10.0.0.1010.0.0.1,127.0.0.110.0.0.0/8,nope,0,,,,"invalid allowed source ""010.0.0.1"": ParseAddr(""010.0.0.1""): IPv4 field has octet with leading zero"
+1,::ffff:10.0.0.1,127.0.0.110.0.0.0/8,,1,10.0.0.1,127.0.0.110.0.0.0/8,,
+1,::ffff:10.0.0.1,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"IP address or CIDR ""10.0.0.1"" appears in both allowed and blocked sources"
+1,::ffff:10.0.0.1,127.0.0.110.0.0.0/8,10.0.0.7/8,1,10.0.0.1,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1,::ffff:10.0.0.1,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,::ffff:10.0.0.1,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,fe80::1%eth0,127.0.0.110.0.0.0/8,,0,,,,"invalid allowed source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,fe80::1%eth0,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"invalid allowed source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,fe80::1%eth0,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"invalid allowed source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,fe80::1%eth0,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid allowed source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,fe80::1%eth0,127.0.0.110.0.0.0/8,nope,0,,,,"invalid allowed source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,fe80::1%,127.0.0.110.0.0.0/8,,0,,,,"invalid allowed source ""fe80::1%"": ParseAddr(""fe80::1%""): zone must be a non-empty string"
+1,fe80::1%,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"invalid allowed source ""fe80::1%"": ParseAddr(""fe80::1%""): zone must be a non-empty string"
+1,fe80::1%,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"invalid allowed source ""fe80::1%"": ParseAddr(""fe80::1%""): zone must be a non-empty string"
+1,fe80::1%,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid allowed source ""fe80::1%"": ParseAddr(""fe80::1%""): zone must be a non-empty string"
+1,fe80::1%,127.0.0.110.0.0.0/8,nope,0,,,,"invalid allowed source ""fe80::1%"": ParseAddr(""fe80::1%""): zone must be a non-empty string"
+1,10.0.0.0/8,127.0.0.110.0.0.0/8,,1,10.0.0.0/8,127.0.0.110.0.0.0/8,,
+1,10.0.0.0/8,127.0.0.110.0.0.0/8,10.0.0.1,1,10.0.0.0/8,127.0.0.110.0.0.0/8,10.0.0.1,
+1,10.0.0.0/8,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"IP address or CIDR ""10.0.0.0/8"" appears in both allowed and blocked sources"
+1,10.0.0.0/8,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,10.0.0.0/8,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,10.0.0.7/8,127.0.0.110.0.0.0/8,,1,10.0.0.0/8,127.0.0.110.0.0.0/8,,
+1,10.0.0.7/8,127.0.0.110.0.0.0/8,10.0.0.1,1,10.0.0.0/8,127.0.0.110.0.0.0/8,10.0.0.1,
+1,10.0.0.7/8,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"IP address or CIDR ""10.0.0.0/8"" appears in both allowed and blocked sources"
+1,10.0.0.7/8,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,10.0.0.7/8,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,2001:0DB8::/32,127.0.0.110.0.0.0/8,,1,2001:db8::/32,127.0.0.110.0.0.0/8,,
+1,2001:0DB8::/32,127.0.0.110.0.0.0/8,10.0.0.1,1,2001:db8::/32,127.0.0.110.0.0.0/8,10.0.0.1,
+1,2001:0DB8::/32,127.0.0.110.0.0.0/8,10.0.0.7/8,1,2001:db8::/32,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1,2001:0DB8::/32,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,2001:0DB8::/32,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,10.0.0.1/33,127.0.0.110.0.0.0/8,,0,,,,"invalid allowed source ""10.0.0.1/33"": netip.ParsePrefix(""10.0.0.1/33""): prefix length out of range"
+1,10.0.0.1/33,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"invalid allowed source ""10.0.0.1/33"": netip.ParsePrefix(""10.0.0.1/33""): prefix length out of range"
+1,10.0.0.1/33,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"invalid allowed source ""10.0.0.1/33"": netip.ParsePrefix(""10.0.0.1/33""): prefix length out of range"
+1,10.0.0.1/33,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid allowed source ""10.0.0.1/33"": netip.ParsePrefix(""10.0.0.1/33""): prefix length out of range"
+1,10.0.0.1/33,127.0.0.110.0.0.0/8,nope,0,,,,"invalid allowed source ""10.0.0.1/33"": netip.ParsePrefix(""10.0.0.1/33""): prefix length out of range"
+1,nope,127.0.0.110.0.0.0/8,,0,,,,"invalid allowed source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,nope,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"invalid allowed source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,nope,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"invalid allowed source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,nope,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid allowed source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,nope,127.0.0.110.0.0.0/8,nope,0,,,,"invalid allowed source ""nope"": ParseAddr(""nope""): unable to parse IP"
+0,,127.0.0.110.0.0.0/8,,0,,127.0.0.110.0.0.0/8,,
+0,,127.0.0.110.0.0.0/8,10.0.0.1,0,,127.0.0.110.0.0.0/8,10.0.0.1,
+0,,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,127.0.0.110.0.0.0/8,10.0.0.0/8,
+0,,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+0,,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+0,"   ",127.0.0.110.0.0.0/8,,0,,127.0.0.110.0.0.0/8,,
+0,"   ",127.0.0.110.0.0.0/8,10.0.0.1,0,,127.0.0.110.0.0.0/8,10.0.0.1,
+0,"   ",127.0.0.110.0.0.0/8,10.0.0.7/8,0,,127.0.0.110.0.0.0/8,10.0.0.0/8,
+0,"   ",127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+0,"   ",127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,1.2.3.4,127.0.0.110.0.0.0/8,,1,1.2.3.4,127.0.0.110.0.0.0/8,,
+1,1.2.3.4,127.0.0.110.0.0.0/8,10.0.0.1,1,1.2.3.4,127.0.0.110.0.0.0/8,10.0.0.1,
+1,1.2.3.4,127.0.0.110.0.0.0/8,10.0.0.7/8,1,1.2.3.4,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1,1.2.3.4,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,1.2.3.4,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,[::1],127.0.0.110.0.0.0/8,,0,,,,"invalid allowed source ""[::1]"": ParseAddr(""[::1]""): each colon-separated field must have at least one digit (at ""[::1]"")"
+1,[::1],127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"invalid allowed source ""[::1]"": ParseAddr(""[::1]""): each colon-separated field must have at least one digit (at ""[::1]"")"
+1,[::1],127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"invalid allowed source ""[::1]"": ParseAddr(""[::1]""): each colon-separated field must have at least one digit (at ""[::1]"")"
+1,[::1],127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid allowed source ""[::1]"": ParseAddr(""[::1]""): each colon-separated field must have at least one digit (at ""[::1]"")"
+1,[::1],127.0.0.110.0.0.0/8,nope,0,,,,"invalid allowed source ""[::1]"": ParseAddr(""[::1]""): each colon-separated field must have at least one digit (at ""[::1]"")"
+1,::1,127.0.0.110.0.0.0/8,,1,::1,127.0.0.110.0.0.0/8,,
+1,::1,127.0.0.110.0.0.0/8,10.0.0.1,1,::1,127.0.0.110.0.0.0/8,10.0.0.1,
+1,::1,127.0.0.110.0.0.0/8,10.0.0.7/8,1,::1,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1,::1,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,::1,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,0.0.0.0/0,127.0.0.110.0.0.0/8,,1,0.0.0.0/0,127.0.0.110.0.0.0/8,,
+1,0.0.0.0/0,127.0.0.110.0.0.0/8,10.0.0.1,1,0.0.0.0/0,127.0.0.110.0.0.0/8,10.0.0.1,
+1,0.0.0.0/0,127.0.0.110.0.0.0/8,10.0.0.7/8,1,0.0.0.0/0,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1,0.0.0.0/0,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,0.0.0.0/0,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,::/0,127.0.0.110.0.0.0/8,,1,::/0,127.0.0.110.0.0.0/8,,
+1,::/0,127.0.0.110.0.0.0/8,10.0.0.1,1,::/0,127.0.0.110.0.0.0/8,10.0.0.1,
+1,::/0,127.0.0.110.0.0.0/8,10.0.0.7/8,1,::/0,127.0.0.110.0.0.0/8,10.0.0.0/8,
+1,::/0,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid blocked source ""fe80::1%eth0"": IPv6 zones are not supported"
+1,::/0,127.0.0.110.0.0.0/8,nope,0,,,,"invalid blocked source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,256.0.0.1,127.0.0.110.0.0.0/8,,0,,,,"invalid allowed source ""256.0.0.1"": ParseAddr(""256.0.0.1""): IPv4 field has value >255"
+1,256.0.0.1,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"invalid allowed source ""256.0.0.1"": ParseAddr(""256.0.0.1""): IPv4 field has value >255"
+1,256.0.0.1,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"invalid allowed source ""256.0.0.1"": ParseAddr(""256.0.0.1""): IPv4 field has value >255"
+1,256.0.0.1,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid allowed source ""256.0.0.1"": ParseAddr(""256.0.0.1""): IPv4 field has value >255"
+1,256.0.0.1,127.0.0.110.0.0.0/8,nope,0,,,,"invalid allowed source ""256.0.0.1"": ParseAddr(""256.0.0.1""): IPv4 field has value >255"
+1,10.0.0.1:80,127.0.0.110.0.0.0/8,,0,,,,"invalid allowed source ""10.0.0.1:80"": ParseAddr(""10.0.0.1:80""): unexpected character (at "":80"")"
+1,10.0.0.1:80,127.0.0.110.0.0.0/8,10.0.0.1,0,,,,"invalid allowed source ""10.0.0.1:80"": ParseAddr(""10.0.0.1:80""): unexpected character (at "":80"")"
+1,10.0.0.1:80,127.0.0.110.0.0.0/8,10.0.0.7/8,0,,,,"invalid allowed source ""10.0.0.1:80"": ParseAddr(""10.0.0.1:80""): unexpected character (at "":80"")"
+1,10.0.0.1:80,127.0.0.110.0.0.0/8,fe80::1%eth0,0,,,,"invalid allowed source ""10.0.0.1:80"": ParseAddr(""10.0.0.1:80""): unexpected character (at "":80"")"
+1,10.0.0.1:80,127.0.0.110.0.0.0/8,nope,0,,,,"invalid allowed source ""10.0.0.1:80"": ParseAddr(""10.0.0.1:80""): unexpected character (at "":80"")"
+1,10.0.0.1,,10.0.0.1,0,,,,"IP address or CIDR ""10.0.0.1"" appears in both allowed and blocked sources"
+1,10.0.0.7/8,,10.0.0.0/8,0,,,,"IP address or CIDR ""10.0.0.0/8"" appears in both allowed and blocked sources"
+1,::ffff:10.0.0.1,,10.0.0.1,0,,,,"IP address or CIDR ""10.0.0.1"" appears in both allowed and blocked sources"
+1,10.0.0.1,,10.0.0.2,1,10.0.0.1,,10.0.0.2,
+1,,,,0,,,,at least one allowed IP address or CIDR is required
+0,,,,0,,,,
+1,10.0.0.1,,,1,10.0.0.1,,,
+0,nope,,,0,,,,"invalid allowed source ""nope"": ParseAddr(""nope""): unable to parse IP"
+1,"  ",,,0,,,,at least one allowed IP address or CIDR is required

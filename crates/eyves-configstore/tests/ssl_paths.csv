@@ -1,0 +1,145 @@
+op,mode,cert,key,target,out_cert,out_key,err
+config,,,,api.example.test,,,SSL is disabled
+config,,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,api.example.test,,,SSL is disabled
+config,,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,api.example.test,,,SSL is disabled
+config,,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,api.example.test,,,SSL is disabled
+config,,/tmp/eyves-rs-fixture-cwd/outside.pem,/tmp/eyves-rs-fixture-cwd/outside.pem,api.example.test,,,SSL is disabled
+config,,relative/cert.pem,relative/key.pem,api.example.test,,,SSL is disabled
+config,,,/tmp/eyves-rs-fixture-data/ssl/only-key.pem,api.example.test,,,SSL is disabled
+config,,/tmp/eyves-rs-fixture-data/ssl/only-cert.pem,,api.example.test,,,SSL is disabled
+config,,/../etc/passwd,/../etc/passwd,api.example.test,,,SSL is disabled
+config,,/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,api.example.test,,,SSL is disabled
+config,uploaded,,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,
+config,uploaded,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,api.example.test,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,
+config,uploaded,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,uploaded,/tmp/eyves-rs-fixture-cwd/outside.pem,/tmp/eyves-rs-fixture-cwd/outside.pem,api.example.test,,,SSL path is outside allowed certificate directories
+config,uploaded,relative/cert.pem,relative/key.pem,api.example.test,,,SSL path is outside allowed certificate directories
+config,uploaded,,/tmp/eyves-rs-fixture-data/ssl/only-key.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,/tmp/eyves-rs-fixture-data/ssl/only-cert.pem,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,/../etc/passwd,/../etc/passwd,api.example.test,,,SSL path is outside allowed certificate directories
+config,uploaded,/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,
+config,self_signed,,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,
+config,self_signed,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,api.example.test,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,
+config,self_signed,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,self_signed,/tmp/eyves-rs-fixture-cwd/outside.pem,/tmp/eyves-rs-fixture-cwd/outside.pem,api.example.test,,,SSL path is outside allowed certificate directories
+config,self_signed,relative/cert.pem,relative/key.pem,api.example.test,,,SSL path is outside allowed certificate directories
+config,self_signed,,/tmp/eyves-rs-fixture-data/ssl/only-key.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,/tmp/eyves-rs-fixture-data/ssl/only-cert.pem,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,/../etc/passwd,/../etc/passwd,api.example.test,,,SSL path is outside allowed certificate directories
+config,self_signed,/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,
+config,letsencrypt,,,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,/tmp/eyves-rs-fixture-cwd/outside.pem,/tmp/eyves-rs-fixture-cwd/outside.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,relative/cert.pem,relative/key.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,,/tmp/eyves-rs-fixture-data/ssl/only-key.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,/tmp/eyves-rs-fixture-data/ssl/only-cert.pem,,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,/../etc/passwd,/../etc/passwd,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,disabled,,,api.example.test,,,SSL is disabled
+config,disabled,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,api.example.test,,,SSL is disabled
+config,disabled,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,api.example.test,,,SSL is disabled
+config,disabled,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,api.example.test,,,SSL is disabled
+config,disabled,/tmp/eyves-rs-fixture-cwd/outside.pem,/tmp/eyves-rs-fixture-cwd/outside.pem,api.example.test,,,SSL is disabled
+config,disabled,relative/cert.pem,relative/key.pem,api.example.test,,,SSL is disabled
+config,disabled,,/tmp/eyves-rs-fixture-data/ssl/only-key.pem,api.example.test,,,SSL is disabled
+config,disabled,/tmp/eyves-rs-fixture-data/ssl/only-cert.pem,,api.example.test,,,SSL is disabled
+config,disabled,/../etc/passwd,/../etc/passwd,api.example.test,,,SSL is disabled
+config,disabled,/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,api.example.test,,,SSL is disabled
+config,UPLOADED,,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,
+config,UPLOADED,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,api.example.test,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,
+config,UPLOADED,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,UPLOADED,/tmp/eyves-rs-fixture-cwd/outside.pem,/tmp/eyves-rs-fixture-cwd/outside.pem,api.example.test,,,SSL path is outside allowed certificate directories
+config,UPLOADED,relative/cert.pem,relative/key.pem,api.example.test,,,SSL path is outside allowed certificate directories
+config,UPLOADED,,/tmp/eyves-rs-fixture-data/ssl/only-key.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,/tmp/eyves-rs-fixture-data/ssl/only-cert.pem,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,/../etc/passwd,/../etc/passwd,api.example.test,,,SSL path is outside allowed certificate directories
+config,UPLOADED,/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,
+config," uploaded ",,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,
+config," uploaded ",/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,api.example.test,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,
+config," uploaded ",/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config," uploaded ",/tmp/eyves-rs-fixture-cwd/outside.pem,/tmp/eyves-rs-fixture-cwd/outside.pem,api.example.test,,,SSL path is outside allowed certificate directories
+config," uploaded ",relative/cert.pem,relative/key.pem,api.example.test,,,SSL path is outside allowed certificate directories
+config," uploaded ",,/tmp/eyves-rs-fixture-data/ssl/only-key.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",/tmp/eyves-rs-fixture-data/ssl/only-cert.pem,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",/../etc/passwd,/../etc/passwd,api.example.test,,,SSL path is outside allowed certificate directories
+config," uploaded ",/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,api.example.test,/tmp/eyves-rs-fixture-data/ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,
+config,bogus,,,api.example.test,,,SSL is disabled
+config,bogus,/tmp/eyves-rs-fixture-data/ssl/custom.pem,/tmp/eyves-rs-fixture-data/ssl/custom-key.pem,api.example.test,,,SSL is disabled
+config,bogus,/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,api.example.test,,,SSL is disabled
+config,bogus,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,api.example.test,,,SSL is disabled
+config,bogus,/tmp/eyves-rs-fixture-cwd/outside.pem,/tmp/eyves-rs-fixture-cwd/outside.pem,api.example.test,,,SSL is disabled
+config,bogus,relative/cert.pem,relative/key.pem,api.example.test,,,SSL is disabled
+config,bogus,,/tmp/eyves-rs-fixture-data/ssl/only-key.pem,api.example.test,,,SSL is disabled
+config,bogus,/tmp/eyves-rs-fixture-data/ssl/only-cert.pem,,api.example.test,,,SSL is disabled
+config,bogus,/../etc/passwd,/../etc/passwd,api.example.test,,,SSL is disabled
+config,bogus,/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,api.example.test,,,SSL is disabled
+config,,,,,,,SSL is disabled
+config,,,,api.example.test,,,SSL is disabled
+config,,,,127.0.0.1,,,SSL is disabled
+config,,,,::1,,,SSL is disabled
+config,,,,example.com.,,,SSL is disabled
+config,,,,a..b,,,SSL is disabled
+config,,,,host-,,,SSL is disabled
+config,,,,ex ample,,,SSL is disabled
+config,uploaded,,,,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,,,127.0.0.1,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,,,::1,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,,,example.com.,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,,,a..b,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,,,host-,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,uploaded,,,ex ample,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,self_signed,,,,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,,,127.0.0.1,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,,,::1,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,,,example.com.,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,,,a..b,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,,,host-,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,self_signed,,,ex ample,/tmp/eyves-rs-fixture-data/ssl/self-signed-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/self-signed-privkey.pem,
+config,letsencrypt,,,,,,SSL target is required
+config,letsencrypt,,,api.example.test,/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/privkey.pem,
+config,letsencrypt,,,127.0.0.1,/etc/letsencrypt/live/127.0.0.1/fullchain.pem,/etc/letsencrypt/live/127.0.0.1/privkey.pem,
+config,letsencrypt,,,::1,/etc/letsencrypt/live/::1/fullchain.pem,/etc/letsencrypt/live/::1/privkey.pem,
+config,letsencrypt,,,example.com.,,,SSL target must be a valid IP address or DNS name
+config,letsencrypt,,,a..b,,,SSL target contains invalid path characters
+config,letsencrypt,,,host-,,,SSL target must be a valid IP address or DNS name
+config,letsencrypt,,,ex ample,,,SSL target must be a valid IP address or DNS name
+config,disabled,,,,,,SSL is disabled
+config,disabled,,,api.example.test,,,SSL is disabled
+config,disabled,,,127.0.0.1,,,SSL is disabled
+config,disabled,,,::1,,,SSL is disabled
+config,disabled,,,example.com.,,,SSL is disabled
+config,disabled,,,a..b,,,SSL is disabled
+config,disabled,,,host-,,,SSL is disabled
+config,disabled,,,ex ample,,,SSL is disabled
+config,UPLOADED,,,,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,,,127.0.0.1,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,,,::1,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,,,example.com.,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,,,a..b,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,,,host-,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,UPLOADED,,,ex ample,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",,,,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",,,api.example.test,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",,,127.0.0.1,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",,,::1,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",,,example.com.,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",,,a..b,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",,,host-,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config," uploaded ",,,ex ample,/tmp/eyves-rs-fixture-data/ssl/uploaded-fullchain.pem,/tmp/eyves-rs-fixture-data/ssl/uploaded-privkey.pem,
+config,bogus,,,,,,SSL is disabled
+config,bogus,,,api.example.test,,,SSL is disabled
+config,bogus,,,127.0.0.1,,,SSL is disabled
+config,bogus,,,::1,,,SSL is disabled
+config,bogus,,,example.com.,,,SSL is disabled
+config,bogus,,,a..b,,,SSL is disabled
+config,bogus,,,host-,,,SSL is disabled
+config,bogus,,,ex ample,,,SSL is disabled

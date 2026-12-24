@@ -1,0 +1,44 @@
+input,out,ids
+,,
+" ",,
+",,,",,
+"  ,  ,,  ",,
+cell-0,,
+cell-0=,,
+=dsn,,
+" =  ",,
+cell-1=dsn,cell-1=dsn,cell-1
+" cell-1 = dsn ",cell-1=dsn,cell-1
+"cell-1=dsn,cell-2=dsn2",cell-1=dsncell-2=dsn2,cell-1cell-2
+cell-1=a=b,cell-1=a=b,cell-1
+"cell-1=host=a,port=5432,cell-2=host=b",cell-1=host=acell-2=host=bport=5432,cell-1cell-2port
+cell-1=postgres://u:p@h:5432/d?sslmode=require&x=y=1,cell-1=postgres://u:p@h:5432/d?sslmode=require&x=y=1,cell-1
+"cell-1=a,cell-1=b",cell-1=b,cell-1
+"cell-1=a,,cell-1=",cell-1=a,cell-1
+"cell-1=,cell-2=x",cell-2=x,cell-2
+cell-1=\tn1\t,cell-1=n1,cell-1
+cell-1= x ,cell-1=x,cell-1
+cell-1=x,cell-1=x,cell-1
+"cell-1=x,cell-2=  ",cell-1=x,cell-1
+"cell-1=x, = ",cell-1=x,cell-1
+cell-1=a=b=c,cell-1=a=b=c,cell-1
+"=,=,=",,
+"cell-1=x=y,=z",cell-1=x=y,cell-1
+cell-1=\\,cell-1=\\,cell-1
+cell-1=a\\b,cell-1=a\\b,cell-1
+"cell-1=x,cell-2=y,cell-3=z",cell-1=xcell-2=ycell-3=z,cell-1cell-2cell-3
+"cell-2=y,cell-1=x",cell-1=xcell-2=y,cell-1cell-2
+"cell-10=a,cell-2=b",cell-10=acell-2=b,cell-10cell-2
+cell-1=dsn#frag,cell-1=dsn#frag,cell-1
+cell-1=dsn space,cell-1=dsn space,cell-1
+cell-1=x\ny,cell-1=x\ny,cell-1
+cell-1=\x01\x02,cell-1=\x01\x02,cell-1
+"cell-1=x,cell-1",cell-1=x,cell-1
+"cell-1=dsn, cell-1 =dsn2",cell-1=dsn2,cell-1
+"cell-1=a=b,cell-2=c",cell-1=a=bcell-2=c,cell-1cell-2
+"cell-1=x=y,cell-2=z=w",cell-1=x=ycell-2=z=w,cell-1cell-2
+a=b=c=d,a=b=c=d,a
+"cell-1=dsn=with=equals,cell-2=other=1",cell-1=dsn=with=equalscell-2=other=1,cell-1cell-2
+cell-1=abc=,cell-1=abc=,cell-1
+cell-1==,cell-1==,cell-1
+=x=y,,

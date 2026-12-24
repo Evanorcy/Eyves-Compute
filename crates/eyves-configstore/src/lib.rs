@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: Apache-2.0
+//
+// Foundational types for the EyvesCloud Rust port.
+//
+// Provenance: behaviour modelled on EyvesCloud v3.6.37 `backend/internal/config` —
+// `panel_access.go`, `ssl_paths.go`, `store_cells.go`, `store_batch.go`, `store_meta.go`,
+// `nodetoken_crypto.go`, `secrets_at_rest.go` (Apache-2.0). See NOTICE.
+
+//! The configuration edge that decides *who*, *where*, and what a stored scalar *means* — no globals,
+//! and no I/O except the one key file [`node_token`] is allowed to read or create, on explicit call.
+//!
+//! | module | question it answers |
+//! |---|---|
+//! | [`panel_access`] | may this peer reach the panel, and which address is "this peer"? |
+//! | [`ssl_paths`] | may this file be read as a certificate, and which pair does the current mode name? |
+//! | [`store_cells`] | which physical database owns this row, and how is that answer encoded? |
+//! | [`store_batch`] | how do thousands of heartbeats become one transaction? |
+//! | [`store_meta`] | what may `saveMeta` skip, and what must it rewrite once? |
+//! | [`node_token`] | does this stored `Node.Token` decrypt, with which key, and where did that key come from? |
+//! | [`secrets_at_rest`] | which fields *inside* a stored JSON value are credentials, and when must the row be rewritten because one is still plaintext? |
+//!
+//! **Why a crate of its own.** `internal/config` is 21,214 non-test lines, and the files ported here are
+//! the only ones every other layer has to agree with before a request can be served: `eyves-http`'s edge
+//! refuses traffic through [`panel_access`]'s decision and starts TLS through [`ssl_paths`]'s three calls,
+//! while the persistence half (`store_cells.go`, `store_rows.go`, `store_batch.go`, `store_meta.go`,
+//! `store_index.go`) sits behind `eyves-db`, which owns the SQL — what is ported here is only the pure
+//! decision half of those files. Keeping both in a crate whose only *internal* dependency is
+//! `eyves-core` — plus `ring`, which [`node_token`] needs for AES-256-GCM and which is already the
+//! workspace's one crypto backend — is what makes the security edge
+//! reviewable as one artefact — and keeps **RA-1**'s rule that the foundation crate knows nothing
+//! about any of its users.
+//!
+//! **`eyves-core` was not enough for [`node_token`], and the alternative was rejected on purpose.**
+//! Reusing `eyves_auth::kms`'s GCM wrapper would have added a configstore → auth edge and imported that
+//! module's AAD (`enc:v1|keyID|version`), which the node-token blob does not use; RD-22 forbids an
+//! invented dependency edge to save a few lines, so [`node_token`] carries its own `Gcm`.
+//!
+//! **Nothing here reads global state.** `AppConfig`, the process working directory and the environment
+//! are arguments or an explicit [`ssl_paths::SslPathEnv`], so a policy snapshot taken during a config
+//! reload cannot observe a half-written `AppConfig` — the reason upstream wraps every read of it in
+//! `AppConfigMu.RLock`.
+
+pub mod node_token;
+pub mod panel_access;
+pub mod secrets_at_rest;
+pub mod ssl_paths;
+pub mod store_batch;
+pub mod store_cells;
+pub mod store_meta;

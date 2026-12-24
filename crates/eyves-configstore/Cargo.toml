@@ -1,0 +1,18 @@
+[package]
+name = "eyves-configstore"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "EyvesCloud configuration edge in Rust: panel access policy and SSL path resolution."
+
+[dependencies]
+# RA-1 keeps `eyves-core` the only internal crate with no dependencies; everything else may use it,
+# and the config edge needs nothing but the Go standard-library ports it is written against.
+eyves-core.workspace = true
+# RS-05b-1 (RD-27): nodetoken_crypto.go is AES-256-GCM. `ring` is the workspace's one crypto backend
+# (see eyves-auth's comment on why: rustls is configured to use it, and it is the audited option).
+ring = "0.17.14"
+
+[dev-dependencies]
+# The corpora in `tests/*.csv` were recorded from the real Go package by `refbackend/internal/rs04oracle`.
+csv = "1"

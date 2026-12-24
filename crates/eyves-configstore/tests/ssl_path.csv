@@ -1,0 +1,18 @@
+input,out,err
+,,path is empty
+"   ",,path is empty
+/etc/passwd,,SSL path is outside allowed certificate directories
+/tmp/eyves-rs-fixture-data/ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,
+/tmp/eyves-rs-fixture-data/ssl,/tmp/eyves-rs-fixture-data/ssl,
+/tmp/eyves-rs-fixture-data/ssl/../ssl/secret.pem,/tmp/eyves-rs-fixture-data/ssl/secret.pem,
+/tmp/eyves-rs-fixture-data/../etc/passwd,,SSL path is outside allowed certificate directories
+/etc/letsencrypt/live/api.example.test/fullchain.pem,/etc/letsencrypt/live/api.example.test/fullchain.pem,
+/etc/letsencrypt/archive/api.example.test/cert1.pem,/etc/letsencrypt/archive/api.example.test/cert1.pem,
+/etc/letsencrypt/live/../../etc/passwd,,SSL path is outside allowed certificate directories
+/tmp/eyves-rs-fixture-cwd/outside.pem,,SSL path is outside allowed certificate directories
+relative.pem,,SSL path is outside allowed certificate directories
+/tmp/eyves-rs-fixture-data/ssl/,/tmp/eyves-rs-fixture-data/ssl,
+/etc/letsencrypt,,SSL path is outside allowed certificate directories
+/etc/letsencrypt/archive,/etc/letsencrypt/archive,
+//tmp/eyves-rs-fixture-data,,SSL path is outside allowed certificate directories
+aaaaa,,SSL path is outside allowed certificate directories

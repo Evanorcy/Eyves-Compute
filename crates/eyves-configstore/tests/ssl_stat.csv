@@ -1,0 +1,14 @@
+input,ok,name,basename,size_dir,err
+/tmp/eyves-rs-fixture-data/ssl/secret.pem,1,secret.pem,secret.pem,8|dir=0,
+/tmp/eyves-rs-fixture-data/ssl/empty.pem,1,empty.pem,empty.pem,0|dir=0,
+/tmp/eyves-rs-fixture-data/ssl,1,ssl,ssl,4096|dir=1,
+/tmp/eyves-rs-fixture-data/ssl/missing.pem,,,,,stat /tmp/eyves-rs-fixture-data/ssl/missing.pem: no such file or directory
+/etc/passwd,,,,,SSL path is outside allowed certificate directories
+/tmp/eyves-rs-fixture-cwd/outside.pem,,,,,SSL path is outside allowed certificate directories
+/tmp/eyves-rs-fixture-data/ssl/loop-a.pem,,,,,stat /tmp/eyves-rs-fixture-data/ssl/loop-a.pem: too many levels of symbolic links
+/proc/self/exe,,,,,SSL path is outside allowed certificate directories
+,,,,,path is empty
+"   ",,,,,path is empty
+/tmp/eyves-rs-fixture-data/ssl/../ssl,1,ssl,ssl,4096|dir=1,
+/etc/shadow,,,,,SSL path is outside allowed certificate directories
+/dev/null,,,,,SSL path is outside allowed certificate directories
