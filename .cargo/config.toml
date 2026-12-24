@@ -1,0 +1,6 @@
+# getrandom 0.3 refuses to build for wasm32-unknown-unknown until the backend is
+# chosen explicitly (see getrandom/docs/webassembly-support). Without this the
+# frontend's `cargo build --target wasm32-unknown-unknown` fails inside `ids.rs`,
+# which pulls `getrandom::fill`. Native targets are untouched.
+[target.wasm32-unknown-unknown]
+rustflags = ['--cfg', 'getrandom_backend="wasm_js"']

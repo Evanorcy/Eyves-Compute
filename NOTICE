@@ -1,0 +1,1058 @@
+eyves-rs — NOTICE
+=================
+Legal attribution for the derivative work in this directory.
+Required by Apache License 2.0, Section 4(b) and 4(d).
+
+License   : Apache License 2.0, Version 2.0, January 2004
+Copyright : EyvesCloud (EyvesCloud v3.6.37), github.com/fenhaolost/eyves-vm-panel
+Updated on: 2026-12-24 (RS-05b-2: secrets_at_rest.go, encoding/json encode.go and
+            strconv.FormatFloat 'e' in eyves-core; RS-05b-1: gostr.rs from
+            internal/taskstore/util.go and internal/api/util.go; RS-05a: gojson.rs,
+            gostime.rs, ipnet.go and url.go into eyves-core; RS-04b-1: token.go,
+            auth_secret.go, keyhash.go into eyves-configstore; RS-04a: configstore
+            store.go, schema.sql, config/sanitized.go; RS-06d: eyves-auth/sts.rs;
+            RS-06c: eyves-auth/ratelimit.rs; RS-06b: eyves-auth/session.rs;
+            RS-06a: eyves-auth/revocation.rs; RT-24: eyves-core/audit.rs,
+            eyves-auth/audit.go alignment; RS-03: eyves-auth/gojwt.rs;
+            RS-02: eyves-auth cookie trust, origin normalisation, RBAC parity and
+            audit-detail redaction; RS-01: eyves-execx; RS-20 prep: eyves-db)
+
+1. Upstream work this is derived from
+-------------------------------------
+  Project : EyvesCloud (EyvesCloud v3.6.37)
+  Repo    : github.com/fenhaolost/eyves-vm-panel
+  Licence : Apache License 2.0
+  Snapshot: taken 2026-12-22
+
+  Portions of this directory are translations, ports or adaptations of the
+  following upstream Go / TypeScript sources, and are therefore derivative
+  works of the above project:
+
+    backend/internal/config/store_db.go, store_index.go, store_postgres.go,
+      config.go
+      -> crates/eyves-db/src/rebind.rs
+         (`?` -> `$n` placeholder rebinding, `store_postgres.go:40-77`)
+      -> crates/eyves-db/src/schema.rs, crates/eyves-db/src/column_migrations.rs
+         (`postgresSchemaStmts`, `schemaColumnMigrations`, lifted verbatim by
+          eyves-impl/tools/extract_schema.py and extract_migrations.py)
+      -> crates/eyves-db/src/migrate.rs
+         (`ensureSchemaMigrationsOn`, `ensureColumnOn`, `columnExistsOn`,
+          `pgColumnDef`, including the seven post-column backfills)
+      -> crates/eyves-db/tests/rebind_corpus.csv
+         (RS-05 differential fixture: 143 SQL literals containing `?`, lifted
+          verbatim from 16 backend files by eyves-impl/tools/rebind_ref, which
+          also runs the upstream `rebind` body to produce the expected column.
+          The expected column was later re-derived from the real function:
+          eyves-impl/refbackend/internal/config/rustoracle_test.go calls
+          internal/config's unexported `rebind` over all 143 statements under
+          GOTOOLCHAIN=go1.26.11 (142 rewritten, 0 mismatches). The statement
+          text is upstream's; the CSV wrapper, digests and ordering are this
+          port's. See also eyves-db/tests/contract.rs)
+      -> crates/eyves-core/src/{clock,ids,error}.rs
+         (microsecond clock convention, identifiers, error envelopes
+          LegacyEnvelope / V2Envelope, code tables)
+
+    backend/internal/config/origins.go:10-141
+    backend/internal/api/session_cookie.go:34-135,159-193
+    Go 1.26.11 stdlib (the version backend/go.mod:3 names): net/url (parse,
+      parseAuthority, parseHost, unescape, shouldEscape via the generated
+      encoding_table.go, validUserinfo, validOptionalPort), net/netip
+      (ParseAddr, parseIPv4Fields, parseIPv6 incl. the %zone rules),
+      net (SplitHostPort, JoinHostPort, ParseIP, IP.String/IsLoopback),
+      net/http (Cookie.String, sanitizeCookieValue, SetCookie)
+      -> crates/eyves-auth/src/{origin,cookie,csrf,gourl,revocation}.rs
+         (Origin allowlist normalisation and matching, the cookie CSRF guard,
+          the exact Set-Cookie rendering for login/logout, the session
+          revocation table with its one-minute sweep and ceiling-rounded TTL,
+          and the Go stdlib subset all four depend on. `origins.go` ships no
+          upstream tests at all; `session_cookie.go` is covered by
+          internal/api/security_fixes_test.go, whose assertions are replayed in
+          eyves-auth/tests/auth_contract.rs. Everything else was taken from the
+          code and the Go stdlib sources, not from a Go test table.)
+      -> crates/eyves-auth/tests/{origin_norm,origin_allow,allowlists,host_norm,list_norm,cookie_corpus,csrf_corpus,revkey_corpus,revocation_corpus}.csv
+         (RS-06 differential fixtures, 9634 records total across 35 files. All but
+          revocation_corpus.csv are the output of the *real* upstream
+          functions, called from eyves-impl/refbackend — an otherwise
+          unmodified copy of backend/ with added test files,
+          internal/config/rustoracle_test.go,
+          internal/api/rustoracle_test.go,
+          internal/api/rustjwt_test.go,
+          internal/api/rustrbac_test.go,
+          internal/apiratelimit/rustoracle_test.go,
+          internal/sts/rustoracle_test.go,
+          internal/kms/rustoracle_test.go and
+          internal/license/rustoracle_test.go, that run under
+          GOTOOLCHAIN=go1.26.11 and either verify the committed corpus or
+          rewrite it under EYVES_RS_GENERATE=1. revocation_corpus.csv comes from
+          eyves-impl/tools/auth_ref instead, which holds a verbatim copy of the
+          two upstream files (its only edits are marked "INLINE DEVIATION" and
+          are always "replace a process-global with a parameter") because the
+          revocation state machine reads time.Now() and a package-global store
+          with no injection point. Input selection, the CSV wrapper and the row
+          choice are this port's; the strings, the verdicts and the error texts
+          are upstream's. See eyves-auth/tests/auth_contract.rs)
+
+    backend/internal/api/auth.go:68-69,273-285,295-392 (JWT_ISSUER, JWT_AUDIENCE,
+      tokenFromRequest, validatedSessionClaims)
+    backend/internal/api/session_cookie.go:34,80-135 (SESSION_COOKIE_NAME,
+      cookieAuthRequest)
+    backend/internal/api/redisgate.go:22,31-33,108-121 (sharedRedis,
+      redisSessionExists-style key prefixes, redisConfirmSharedVersion)
+    backend/internal/config/config.go:1473,4751-4766 (AdminTokenVersion,
+      SubUser.TokenVersion / TOTPRequired / TOTPEnabled)
+    backend/internal/config/store_index.go:147-172,205-218 (FindAdminAccountByID,
+      FindSubUserIndexByNameUnlocked, rebuildSubUserIndexLocked)
+    github.com/golang-jwt/jwt/v5 v5.2.2 (backend/go.mod:6, go.sum) — parser.go,
+      validation.go, map_claims.go, claims.go, hmac.go, none.go, rsa.go,
+      errors.go, rsa_pss.go, ecdsa.go, ed25519.go, signing_method.go
+    Go 1.26.11 stdlib: encoding/json (scanner.go incl. maxNestingDepth,
+      decode.go incl. unquoteBytes and getu4, encode.go incl. appendString/the safeSet and
+      htmlSafeSet tables/the float verb switch and the map key sort), strconv (Atoi, ParseFloat,
+      FormatFloat 'f' and 'e'), strings (TrimSpace, TrimFunc, ContainsAny), unicode
+      (IsSpace), unicode/utf8 (DecodeRune, DecodeLastRune, EncodeRune),
+      crypto/hmac, crypto/subtle (ConstantTimeCompare), crypto.SHA512_256
+      availability
+      -> crates/eyves-core/src/gojson.rs and crates/eyves-auth/src/{gojwt,session}.rs
+         (gojson moved out of eyves-auth in RS-05b-0 under RD-26, because the config
+          store needs the same encoding/json grammar and eyves-configstore may depend on
+          nothing but eyves-core; eyves_auth::gojson is the re-export it became, so the
+          description below still names the same code.)
+         (RS-06b: the JWT verification layer and the session claims policy. The
+          panel's own logic is validatedSessionClaims; everything under gojwt is a
+          port of the vendored dependency, because a claim like `{"exp":"1700000000"}`
+          or `{"aud":[]}` decides access through library behaviour rather than
+          through panel code, and a Rust re-reading of the *intent* would be a new
+          security policy. gojson ports only the encoding/json subset that
+          json.Unmarshal into map[string]interface{} exercises — the scanner state
+          machine, the surrogate-pair unquote rules and the float64 typing — because
+          those determine whether a claim is present, absent, or a type error.
+          Both the decoder and the drop path of its value tree are heap-stack
+          state machines rather than recursion, because maxNestingDepth admits a
+          legal document 10000 containers deep, the Go runtime grows a goroutine
+          stack to match and a 2 MiB tokio worker thread does not.
+          HMAC-SHA256/384/512 is hand-written over the `sha2` crate with a
+          length-then-XOR constant-time compare, and `jsonwebtoken`/`ring` are
+          deliberately *not* dependencies: their validation order and their error
+          vocabulary differ from golang-jwt in ways the corpus would have to absorb
+          as exceptions. Verified against 160 jwt.Parse rows and 1600
+          validatedSessionClaims rows produced by the real upstream code; see
+          eyves-auth/tests/auth_contract.rs)
+      -> crates/eyves-auth/tests/{jwt_parse,policy_tokens,claims_matrix,scenarios,scenario_subs,scenario_admins}.csv
+         (RS-06b differential fixtures: 160 + 96 + 1600 + 17 + 10 + 5 records, all
+          from eyves-impl/refbackend/internal/api/rustjwt_test.go)
+
+    backend/internal/rbac/rbac.go (Permission constants, AllPermissions,
+      Role.HasPermission, BuiltinRoles, Engine.UpsertRole/GetRole/AddGrant/
+      Authorize, AdminConsoleRole, MigrateLegacyRole)
+    backend/internal/apiratelimit/apiratelimit.go (Limiter.Allow/AllowKey/
+      RetryAfter, the per-bucket prune and the 5000-bucket sweep)
+      -> crates/eyves-auth/src/{rbac,ratelimit}.rs
+         (RS-06c: the two authorization primitives of the panel that need neither
+          a database nor a request. rbac.go is small but it is the file that
+          decides authority — AdminConsoleRole plus HasPermission gate the v2
+          capability map and the backup-plan check, and Authorize is what the admin
+          console path audits a denial from — so it is ported as written rather
+          than re-derived: only `resource:*` grants act as wildcards, never a role
+          name, an unrecognised admin-console role yields no role at all so the
+          caller denies, the empty role yields `admin` for pre-role sessions, and
+          the three validation errors keep their message text because they reach a
+          400 body. apiratelimit.go is a sliding-window token log rather than a
+          counter, which is why a rejected request is not recorded, why the pruned
+          slice is stored even on a rejection, and why RetryAfter reads a stale
+          bucket instead of cleaning it; the port keeps all three and keeps µs
+          timestamps per manual constraint A-6. Verified against 1200 records
+          produced by the real upstream code; see
+          eyves-auth/tests/auth_contract.rs)
+      -> crates/eyves-auth/tests/{rbac_roles,rbac_perm,rbac_lookup,rbac_authorize,ratelimit_corpus}.csv
+         (RS-06c differential fixtures: 43 + 988 + 94 + 45 + 30 records, from
+          internal/api/rustrbac_test.go and
+          internal/apiratelimit/rustoracle_test.go — the latter reads the
+          unexported bucket map, so it has to live in its own package)
+
+    backend/internal/sts/sts.go:142-163,179-238,266-287,336-351
+    Go 1.26.11 stdlib: encoding/json (decode.go struct decoding, incl. the
+      fold.go foldName/foldRune lookup through byFoldedName, the saveError rule
+      that the first type error wins while decoding continues, the in-place
+      slice-element reuse that makes a duplicated Statement key merge by index,
+      and UnmarshalTypeError.Error, which yields a *leading-dot* field path for
+      an anonymous struct), reflect (Type.String for anonymous structs),
+      encoding/base64 (StdEncoding), strings, fmt, sort, strconv
+      -> crates/eyves-auth/src/sts.rs
+         (RS-06d: the pure-function surface of the STS package - parseRoleArn,
+          GetCallerIdentity, ValidateTrustPolicy, the unexported
+          evaluateTrustPolicy, and the base64 session-token wire format. The
+          AssumeRole handler is deliberately not here: its DurationSeconds clamp
+          (sts.go:73-86) needs a DB read and is documented in sts.rs instead of
+          being re-invented, so a wrong guess cannot quietly hand out a 12-hour
+          credential. Two behaviours had to be ported rather than approximated.
+          Trust-policy *key* matching runs through encoding/json's case-insensitive
+          fold, which is not ASCII-only: an exhaustive rune probe showed U+017F
+          folds to S and U+212A folds to K while U+0131 folds to nothing, so
+          Statement spelled with a Latin long s matches while Action spelled with
+          a dotless i does not - the first is still a grant, the second a
+          validation error. And the decode errors reach a client body, so the
+          anonymous-struct type strings and the field paths Go emits are
+          reproduced byte for byte. The session token is
+          json.Marshal output over a map: keys sorted by bytes, int64 decimal,
+          < > & escaped as \u003c / \u003e / \u0026, U+2028 and U+2029 escaped,
+          0x7f *not* escaped, control bytes as \u00xx, then base64-std.)
+      -> crates/eyves-core/src/gojson.rs
+         (RS-05b-2 added the encoding half of this module, which RS-06b had deliberately left out:
+          appendString (encode.go:999-1064) with both the safeSet and htmlSafeSet gates, the
+          map-key sort over **raw** key bytes that happens *before* escaping (encode.go:794), the
+          float verb switch at encode.go:588 with its hand-made e-09 → e-9 correction, the
+          unsupported-value refusal for NaN and ±Inf, and Marshal over a value tree with an
+          explicit stack. It exists because the config store has to reproduce
+          json.Marshal(map[string]any) byte for byte at the app_meta write boundary, and by then
+          three ports had each grown their own writer for one rule: eyves-auth's session-token
+          builder and eyves-http's error envelope — the latter in two places, its JSON-string
+          wrapper and the HTML escaper inside `writeJSONError`. One question may not have two
+          answers (RD-20), so all three now call `append_json_string` / `json_string`, the
+          private `htmlSafe` predicate and hex table are gone with them, and eyves-http's
+          `go_json_string_bytes` is a wrapper over `json_string`. Verbatim behaviour that a
+          reimplementation gets wrong, all of it pinned: 0x7f is copied, not escaped, because
+          **both** tables mark DEL safe; -0 stays -0;
+          U+2028/U+2029 are escaped even with escapeHTML off; a \u00xx digit comes from encode.go's
+          own `hex` constant, which is encoding/json's alphabet and not encoding/hex's (RD-27).
+          The first round against real Go also exposed three pre-existing defects in the *decoder*
+          port, none of them in the corpus: number overflow text carried a `: value out of range`
+          suffix Go does not emit, the exponent error was missing its `of`, and a truncated literal
+          at EOF reported `unexpected end of JSON input` where scanner.go:161-168 feeds the state
+          machine a **literal space** and answers `invalid character ' ' …`.
+          Still out, on purpose: `Marshal` over an arbitrary Rust value tree, `json.RawMessage`,
+          `Compact` and `MarshalIndent` — the emitted form is carried by `Value`, so the indent and
+          prefix are set on it, and `fmt.Stringer` is deliberately not consulted.
+          The three callers' private helpers are gone rather than kept as aliases, so RD-20's one
+          standard has one implementation.)
+         (RS-06d widened this module, which RS-06b had scoped to
+          json.Unmarshal(data, &map[string]any): parse_for_struct is the struct
+          target built on the same scanner. Two differences from the map path are
+          load-bearing, and the map path is untouched by both. A repeated object
+          key is handed to the caller in document order rather than deduplicated,
+          because array() merges a second "Statement" *positionally* into the
+          elements the first one left behind instead of replacing the slice - so
+          [A,B] followed by [C] is C-over-A, not C. And a number too large for a
+          float64 stays a number, because literalStore only reaches for
+          convertNumber when the target is an interface; for the string field
+          Effect the error is the plain "cannot unmarshal number", which is what
+          the corpus pins.)
+      -> crates/eyves-auth/tests/{sts_arn,sts_identity,sts_token,sts_trust}.csv
+         (RS-06d differential fixtures: 45 + 14 + 22 + 1408 records, from
+          internal/sts/rustoracle_test.go. That harness escapes every column with
+          an rsEscape that additionally hides the comma, the semicolon and the
+          pipe, so an ARN carrying raw invalid UTF-8 still round-trips byte
+          exactly; the token corpus masks issued_at (upstream stamps time.Now())
+          and records the masked body both as text and re-encoded through
+          base64.StdEncoding, which pins the base64 implementation itself across
+          all three padding cases.)
+
+    backend/internal/kms/kms.go:20-148 (NewMaterial, Encrypt, DecryptWith,
+      parseCiphertext, decodeMaterial, newGCM)
+    Go 1.26.11 stdlib: encoding/base64 (base64.go Decode / decodeQuantum /
+      CorruptInputError for the StdEncoding option set, base64.go:128),
+      crypto/cipher (gcm.go Seal/Open and its NonceSize bound),
+      crypto/internal/fips140/aes/gcm/gcm.go:70,:95 (the panic text for a
+      wrong-length nonce), crypto/aes (NewCipher key sizes, KeySizeError),
+      crypto/rand (io.ReadFull), strconv.Atoi, strings.SplitN/TrimSpace, fmt
+      -> crates/eyves-auth/src/kms.rs
+         (RS-06e: the whole internal/kms package, which is pure apart from two
+          crypto/rand draws. The envelope is `enc:v1:<version>:<keyID>:
+          <base64(nonce||ciphertext||tag)>` and the AAD is
+          `enc:v1|<keyID>|<version>`, so both bindings are ported verbatim -
+          changing the layout would invalidate every stored secret, not merely
+          new ones. Three upstream details are reproduced rather than corrected:
+          SplitN(s, ":", 5) leaves a colon-bearing keyID in the last field so the
+          failure surfaces as a base64 offset instead of 密文格式无效; version
+          validation happens *after* Atoi, so a non-numeric, an overflowing and a
+          non-positive version share one message with the raw text echoed; and
+          Encrypt can emit a ciphertext that parseCiphertext refuses to read back
+          (a keyID containing a colon, or a version <= 0), which is a real upstream
+          defect the corpus proves and this port keeps bit-for-bit.)
+      -> crates/eyves-core/src/gob64.rs
+         (RS-05b-0 moved this module from eyves-auth to eyves-core under RD-26 — the
+          node-token codec decrypts an at-rest blob with the same StdEncoding — and
+          eyves_auth::gob64 is the re-export it became.)
+         (RS-06e moved the encoder here from sts.rs and added the decoder, because
+          internal/kms and internal/license both call base64.StdEncoding.DecodeString
+          on stored or attacker-supplied bytes. It is *not* a strict decoder: the
+          unread bits of the last character are ignored, so "AE==" and "AA==" are
+          the same byte; CR and LF are skipped at any offset, not only as trailing
+          line breaks; and the CorruptInputError offset differs by failure kind -
+          si-1 for a bad character, si-j for a short tail, len(src) for a missing
+          second pad, si for garbage after the padding. Those digits reach logs and
+          API messages, so they are part of the ported surface. This is the third
+          base64 implementation in the crate and the divergence is intentional:
+          gojwt::decode_segment is RawURLEncoding.Strict().)
+      -> crates/eyves-auth/tests/{b64_decode,kms_material,kms_parse,kms_seal,kms_open,kms_panic}.csv
+         (RS-06e differential fixtures: 67 + 27 + 39 + 58 + 47 + 9 = 247 records,
+          from internal/kms/rustoracle_test.go, which calls the unexported
+          parseCiphertext, decodeMaterial and newGCM by living in package kms. The
+          seal and open corpora carry nonces drawn by crypto/rand, so they cannot be
+          re-derived by re-running Encrypt: the generator recovers the nonce from the
+          ciphertext Go returned, re-seals with it and records the row only when the
+          re-seal is byte-identical, and the verifier reads the nonce back out of the
+          fixture. kms_panic.csv pins Go's panic rather than an error, because Go
+          panics on a wrong nonce length and the port must not.)
+
+    backend/internal/license/license.go:37-166 (pubKeyB64, State, payload, FileName,
+      MachineID, pubKey, parseEnvelope, validateFile)
+    Go 1.26.11 stdlib: crypto/ed25519 (Verify, and the 1.26 rule that the public key
+      is always validated), crypto/sha256, encoding/base64, encoding/json
+      (Unmarshal into a *named* struct type: scanner.go's quoteChar for the way a
+      syntax error names a byte, decode.go's object/literalStore/d.array, the
+      savedError rule that the first type error wins while storing continues, and
+      the package-qualified "Go value of type license.payload"), strings,
+      strconv.Quote, unicode (IsPrint, IsSpace), time (format_rfc3339.go:82-148
+      parseRFC3339 *and* the general parse in format.go:1043-1440, with its
+      stdHour/getnum/stdSecond/stdISO8601ColonTZ, daysIn, parseNanoseconds, and
+      Time.Format for the expiry date), fmt
+      -> crates/eyves-auth/src/license.rs
+         (RS-06f: the white-label sales gate, and the only place in the panel where
+          a file on disk decides a feature. The package's four remaining functions
+          are I/O - FilePath, LoadFrom, SaveTo, IsWhiteLabelLicensed - and belong to
+          the handler card, so what is ported here is the whole trust decision and it
+          is pure. Four upstream behaviours had to be ported rather than written the
+          obvious way. parseEnvelope strips the two-byte algorithm prefix from the
+          payload *before* ed25519.Verify, so those bytes are stored and never
+          authenticated and a licence may claim any algorithm number; the signature
+          line's prefix is dropped only at exactly 66 bytes, so a 65- and a 67-byte
+          line are both reported by their stored length. time.Parse(RFC3339) is two
+          parsers - format_rfc3339.go and the general layout engine - and they
+          disagree in four observable ways: the offset bound is 23:59 in one and
+          24:60 in the other, stdHour reads a non-fixed number so T0:00:00Z parses
+          while T00:0:00Z does not, a comma is a legal decimal separator, and daysIn
+          is applied only after the zone. The expiry date in the operator-facing
+          message is formatted in the zone the licence was written in, not in UTC.
+          And the error strings are output, not internals: the json: prefix, the
+          folded-key path spelled with the JSON key as written, and the full-width
+          colon all reach the settings page.)
+      -> crates/eyves-auth/tests/{lic_envelope,lic_pubkey,lic_machine,lic_validate,lic_sig}.csv
+         (RS-06f differential fixtures: 30 + 17 + 14 + 160 + 11 = 232 records, from
+          internal/license/rustoracle_test.go, which reaches the unexported
+          parseEnvelope, validateFile, pubKey and pubKeyB64 by living in package
+          license. Nothing in them is derived from a random path or a clock: the
+          machine-id corpus hashes literal directory strings, the validate corpus
+          reads its tokenkey from one fixed path, and the trust anchor is a private
+          key built from a fixed seed, so a regeneration cannot re-key a licence and
+          every row replays identically across runs. lic_sig.csv asks the same
+          question of ed25519.Verify directly and carries the signed message as a
+          column, because the port's verifier comes from ring rather than the Go
+          stdlib and the two had to be shown to agree on the inputs RFC 8032 leaves
+          open - s >= L, a doubled scalar, a non-canonical public key.)
+
+    backend/internal/api/ratelimit.go:17-147 (loginRateLimiter.allow,
+      recordFail, reset, enforceCapLocked, loginWindowKey via redisgate.go,
+      loginRateLimited)
+    backend/internal/api/redisgate.go:22-35 (sharedRedis, loginWindowKey)
+    backend/internal/redisclient/redisclient.go:256-293 (Get, Del, IncrWindow),
+      :310-374 (readReply, which is what decides that a nil bulk, an integer and
+      an array are all "no value")
+    backend/internal/api/auth.go:261-266 (jsonResponse — the 429 body is
+      json.Encoder output, not a hand-written string)
+    Go 1.26.11 stdlib: strconv.Atoi (+ 12345's sign rule), strings.Join,
+      time (Duration arithmetic), net/http + net/http/httptest (ResponseRecorder
+      for the status, Content-Type and body bytes)
+      -> crates/eyves-http/src/login_limit.rs
+         (RS-07a: the failed-login throttle. Scope decision recorded in the
+          manual on 2026-12-24: internal/api/ratelimit.go belongs to the HTTP
+          card rather than to RS-06, because both of its edges are HTTP-layer -
+          sharedRedis() from redisgate.go, and the 429 body loginRateLimited
+          writes. Six behaviours are load-bearing and reproduced, not corrected:
+          allow() returns for an untracked identity *before* touching the map
+          (a memory-DoS guard, not an optimisation); recordFail() never prunes;
+          maxFail <= 0 is "deny anything already tracked", not "disabled"; the
+          identity cap runs in two passes and only from recordFail, so allow()
+          can leave the map over budget; a Redis answer makes the shared count
+          the only truth, with fallback to the process-local window on error
+          alone; and maxKeys <= 0 disables the cap entirely. Two representation
+          changes, neither of which moves a verdict: time is an i64 microsecond
+          instant instead of time.Time (manual constraint A-6), and enforceCap-
+          Locked's second pass evicts by Go's randomised map order where the port
+          walks a BTreeMap - only the *count* of surviving identities is a
+          contract, which is why the corpus stores bucket-size multisets.)
+      -> crates/eyves-http/tests/{login_limit,login_shared,login_denial}.csv
+         (RS-07a differential fixtures: 36 + 24 + 6 = 66 records, from
+          eyves-impl/refbackend/internal/api/loginlimit_oracle_test.go, the first
+          oracle to live outside the RS-06 crates and the first under
+          crates/eyves-http/tests. login_shared.csv is driven by a real RESP stub
+          server rather than a mock, so the key prefix, the 600-second EVAL window
+          and the DEL are *observed* Go behaviour. Offsets in every script are
+          relative to an instant read immediately before the call, because
+          upstream reads time.Now() itself and the package exposes no clock seam;
+          cases whose verdict could flip inside that gap are absent by design.)
+      -> crates/eyves-http/tests/http_contract.rs, csv and serde_json as
+         dev-dependencies of eyves-http
+         (The first test target in that crate. Both crates were already used by
+          eyves-auth's fixtures and are present in the offline registry, so this
+          adds nothing to the supply chain; see the RD-15 / C-90 note below.)
+
+    backend/internal/server/server.go:118-629 (setupRoutes: the 341 mux.HandleFunc
+      registrations, and the `if webFS != nil` that decides whether "/" exists)
+    Go 1.26.11 stdlib net/http (ServeMux.findHandler, matchOrRedirect, exactMatch,
+      redirectHandler/RedirectHandler, Redirect, cleanPath) + net/url
+      ((URL).String, shouldEscape for encodePath) + path.Clean
+      -> crates/eyves-http/src/routes.rs
+         (RS-07b: the legacy route table and the ServeMux routing decision. Six
+          behaviours are reproduced rather than corrected, because a router that
+          "fixes" them breaks integrations silently: matching runs on the *escaped*
+          path, so %2F is an ordinary segment and %2e%2e is not a parent reference;
+          both mux redirects answer 307, which is the Go 1.22+ answer and not the
+          301 a pre-1.22 reader expects; CONNECT is not canonicalised but still
+          takes the /tree -> /tree/ redirect; the trailing-slash redirect is tried
+          *before* the cleaned-path one, so //api/agent/tasks goes to
+          /api/agent/tasks/ rather than to the cleaned /api/agent/tasks; the two
+          redirect targets are built differently, one from the decoded path and one
+          from the escaped path re-escaped, which is why %2F survives a request but
+          becomes %252F in a Location; and no pattern in the table carries a method,
+          so 405 is unreachable and the panel has never had a method-level
+          authorisation boundary. Two representation changes, neither of which
+          moves a verdict: the tree walk becomes a reverse scan of a table sorted
+          ascending (a pattern that is a byte-prefix of another always sorts before
+          it), and webFS != nil becomes Frontend::{Embedded,Absent}.)
+      -> crates/eyves-http/tests/{routes,route_table}.csv
+         (RS-07b differential fixtures: 1,278 + 341 = 1,619 records, from
+          eyves-impl/refbackend/internal/server/routeoracle_test.go. routes.csv is
+          the verdict column of (*http.ServeMux).Handler on a mux built by the real
+          setupRoutes, asked twice - once with the embedded frontend registered, once
+          without; a row whose pattern is an application handler is recorded as
+          "route" and the handler is deliberately never executed, so the fixture
+          needs no database and no config. route_table.csv is the registration list
+          read out of server.go with go/ast, which is also what the Rust REGISTRATIONS
+          array is checked against cell by cell.
+          That AST walk corrected the fact baseline this port had inherited: the real
+          count is 341 registrations (340 under /api, 47 subtree patterns), not the
+          331 / 42 in eyves-impl/tools/route-table-legacy.csv, whose hand parse missed
+          the seven inline-closure registrations plus /api/console, /api/ssh and
+          /api/vnc. The manual (20 §9.1/§9.2, 21 §1.2-§1.3, RR-1, RT-9) was updated
+          on 2026-12-24; the old CSV is kept only as history.
+          GODEBUG=httpmuxgo121=1 would put the mux back on its Go 1.21 implementation.
+          Upstream builds with go 1.26.11, which reads that flag off in init, so every
+          row here is the modern answer and the 1.21 semantics are deliberately not
+          reproduced.)
+
+    backend/internal/server/server.go:52-64 (clientAddress), :1094-1160
+      (serveHTTPToHTTPSRedirect, httpToHTTPSRedirectHandler, sslEnabled),
+      backend/internal/server/access_policy.go (the two denial branches of
+      panelAccessMiddleware)
+    Go 1.26.11 stdlib net/http (readRequest, parseRequestLine, Redirect,
+      http.Error, StatusText, htmlEscape, hexEscapeNonASCII) + net/url
+      (ParseRequestURI, parse for viaRequest, setPath, EscapedPath, RequestURI,
+      unescape/shouldEscape for encodePath, parseHost, EscapeError) +
+      encoding/json (appendString with escapeHTML=true, safeSet/htmlSafeSet) +
+      unicode/utf8 (DecodeRuneInString) +
+      net.SplitHostPort + netip.ParseAddr error texts + httptest.NewRequest
+      -> crates/eyves-core/src/gourl.rs
+         (RS-07c/RD-20: the one net/url simulation in this port. It began life in
+          eyves-auth as the handful of rules origin-checking needed; the request-line
+          adapter needed the whole of ParseRequestURI, and a second copy of a standard
+          is two answers to one question - the two copies disagreed within hours, when
+          the transcribed UPPER_HEX table came out as "0123456879" and turned %80 into
+          %70. eyves-auth::gourl is now a re-export of eyves-core::gourl and the
+          eyves-auth copy is deleted; eyves-http already depended on eyves-core, so no
+          dependency edge was added and RA-1 still holds. The table is no longer
+          checkable by eye either: gourl's own tests derive every escape from
+          format!("{byte:02X}") and round-trip all 256 bytes back through unescape, so
+          a transposed pair of digits fails a test rather than a review.)
+      -> crates/eyves-http/src/{target,clientip,serve}.rs
+         (RS-07c: the layer around the router. target.rs is the request line - two
+          Cut calls, no trimming - and the URL http.ReadRequest leaves behind, which is
+          what feeds RS-07b's matcher; clientip.rs is the peer half of clientAddress,
+          with the forwarded-IP policy injected because that half is config's; serve.rs
+          is the HTTP->HTTPS 301, the two refusal shapes, encoding/json's string encoder and
+          sslEnabled's three states.
+          Six behaviours are reproduced rather than tidied up, each one visible in a
+          fixture column: an absolute-form request target *replaces* the Host header
+          (RFC 7230 5.3), so httpToHTTPSRedirectHandler can be aimed at another origin
+          than the one the client claimed; CONNECT host:port is parsed as
+          "http://host:port" and the scheme is cleared again afterwards, which means the
+          parse error a client sees quotes the string the server made up, not the one it
+          was sent; every method is matched on EscapedPath but only the non-CONNECT branch
+          cleans it (findHandler sets path := escapedPath before the branch, Go 1.26.11
+          server.go:2642-2646), and CONNECT's second matchOrRedirect pass gets a nil URL so
+          the r.Host pass cannot redirect - so an authority-form CONNECT, whose URL.Path is
+          "", matches the empty key and 404s; a request target keeps
+          its "#" inside the path (ParseRequestURI has no fragment to cut), which is why
+          /api/a#frag reaches the mux as /api/a%23frag; encoding/json's encoder writes \b
+          and \f for 0x08 and 0x0c, leaves 0x7f verbatim because htmlSafeSet marks DEL safe,
+          escapes U+2028 and U+2029 unconditionally (JSONP, not HTML), and substitutes the six
+          characters \ufffd once per *undecodable byte* rather than once per bad sequence,
+          which is why the port's helper takes a byte slice and not a &str; and
+          net.SplitHostPort failing is
+          the *normal* answer for a peer like "::1", so clientAddress keeps the address
+          verbatim instead of splitting it at the last colon.
+          Four facts this card corrected in its own earlier drafts, recorded because
+          each one is the kind of assumption a reviewer would otherwise re-make:
+          the CONNECT matching key (an earlier revision of Target::route handed the matcher
+          the decoded path, which the first twelve CONNECT rows could not tell apart from
+          the escaped one - /api/agent%2Ftasks is the row that can, and it REDded);
+          http.Redirect's hexEscapeNonASCII is not a no-op (it lower-cases the non-ASCII
+          bytes of the *whole* Location, query included, and leaves an already-written
+          %FF alone - routes.rs used to claim the pass could not matter); http.Error sets
+          X-Content-Type-Options: nosniff and deletes Content-Length while the
+          hand-written JSON branch sets neither, so the refusal has two header shapes and
+          the fixture grew a nosniff column to say which is which; and
+          httptest.NewRequest is http.ReadRequest("<METHOD> <target> HTTP/1.0"), not
+          url.Parse, which is why the redirect corpus has %23 in it.)
+      -> crates/eyves-http/tests/{adapter_target,https_redirect,denial_shape,json_string,ssl_state,remote_host}.csv
+         (RS-07c differential fixtures: 112 + 1,440 + 85 + 26 + 17 + 486 = 2,166 records, from
+          eyves-impl/refbackend/internal/server/adapteroracle_test.go, every column read
+          back out of a real Go call. adapter_target.csv is 93 GET and 19 CONNECT request
+          lines through http.ReadRequest, with each url.URL field, the exact error text,
+          the resolved req.Host, and the pattern plus Location the real mux then produced;
+          six of the CONNECT rows still carry escapes (%2F, %2e%2e, a "#", a "%zz") precisely
+          because that is the only way to see which path the mux matched on and which string the
+          parse error quotes.
+          json_string.csv is 26 strings through json.Marshal - 20 text probes plus 6 built out
+          of raw bytes, five of which are not valid UTF-8 - because every legacy body in this
+          panel is assembled by hand, so the escaping is a decision the port owns and not a
+          library detail it inherits.
+          https_redirect.csv is the 301 over 20 Host values x 12 targets x 3 methods x 2
+          ports, including the hosts net.SplitHostPort refuses (a.b.c, [::1, localhost],
+          example.com:65536), which upstream then pastes into a URL as written. HEAD is one of
+          those three methods because http.Redirect sets Content-Type for GET and HEAD but writes
+          the body for GET only, and a corpus without HEAD cannot tell that apart from "always
+          both" or "never either".
+          remote_host.csv keeps all three trusted-proxy groups so RS-04 inherits them, and keeps
+          two bare bracketed peers ([::1], [fe80::1%eth0]) because SplitHostPort refuses them, the
+          bracket trim runs after that refusal, and without such a row trimming before or after is
+          the same code;
+          ssl_state.csv keeps the 13 rows whose answers are config's for the same reason.
+          One deviation is asserted rather than hidden: two adapter_target rows carry a
+          raw 0xFF inside the query, which Go's byte-oriented url.parse accepts and the
+          http::Uri that RS-07d parses with (RD-19) cannot represent - such a request is
+          refused one layer lower, and the row count is pinned so that a growth in that
+          input class is noticed instead of absorbed.)
+
+    backend/internal/server/server.go:693-703 (recoverPanicMiddleware), :706-735
+      (limitRequestBody), :879-902 (apiRateLimitMiddleware), :1004-1093 (Run: the
+      explicit net.Listen before manage.StartServer, the http.Server field set behind
+      audit item H-7, the TLSConfig.GetCertificate closure, the ServeTLS/Serve choice
+      and the redirect goroutine), :1095-1112 (serveHTTPToHTTPSRedirect), :1132-1143
+      (warnIfPlaintextExposed), :1145-1160 (sslEnabled)
+    Go 1.26.11 stdlib net/http (Server.Serve, conn.serve framing, MaxHeaderBytes,
+      ReadHeaderTimeout/ReadTimeout/IdleTimeout, http.Error, http.NotFound, the
+      redirect listener's own http.Server) + net (Listen, SplitHostPort) +
+      crypto/tls (MinVersion, GetCertificate, NextProtos) + the stdlib-vendored
+      golang.org/x/net/http2, which is what makes a Go TLS server an h2 endpoint
+      without the author opting in
+      -> crates/eyves-http/src/edge.rs
+         (RS-07d: the assembly, i.e. the first code in this crate that opens a socket.
+          It holds no rule of its own on purpose - dispatch is target::parse_target,
+          routes::Match, the serve.rs response shapes and spa::serve_spa_index, every
+          one of which already had a corpus; what putting them beside a real listener
+          proved is four things prose had been getting wrong:
+          (1) hyper does not keep the request-target bytes, so the text Go handed
+          url.ParseRequestURI has to be rebuilt (wire_target) - a CONNECT authority
+          arrives as an authority with an empty path, and an absolute-form URI is
+          rewritten to origin-form before axum's Router routes it, which is the only
+          reason the `original-uri` feature is switched on;
+          (2) axum::serve exposes no timeout seam beyond graceful shutdown, so the
+          connection is built from hyper's http1::Builder with TokioTimer,
+          header_read_timeout and max_headers, and the two Go fields with no
+          equivalent (ReadTimeout, IdleTimeout) plus hyper's count-vs-Go's-bytes
+          header budget became a recorded gap (RT-19) rather than a silent omission -
+          C-88 says do not swallow, and a gap in a port counts;
+          (3) recoverPanicMiddleware wraps the handler chain, not the listener, so
+          recover_panic wraps the dispatch future and one panicking request costs a
+          500 rather than a dropped connection - which is also why the workspace
+          profile is panic = "unwind" and not "abort";
+          (4) sslEnabled's Err is a startup failure, not a downgrade (the server-side
+          twin of A-12): Run looks at the TLS decision before it looks at any
+          certificate, and plan_startup returns the same three states with the error
+          text kept, because serving plaintext after being told to use TLS is defect
+          #230, which upstream already fixed once.
+          Two capability gaps are constants so that a dependency bump has to move an
+          assertion, not a comment: GZIP_CAPABILITY is false because no DEFLATE crate
+          exists in the offline registry, and HTTP_VERSIONS is ["http/1.1"] because h2
+          does not either (RT-17, RT-18).)
+      -> crates/eyves-http/tests/edge_assembly.rs
+         (RS-07d socket assembly: five cases over a real tokio listener, no mocks and
+          no panicking harness - tokio is already a dependency of this crate under
+          RD-19, so this adds nothing to the supply chain. The first replays every GET
+          row of tests/adapter_target.csv end to end and compares status, Location and
+          body to the Go column byte for byte; that is how this port learned that hyper
+          silently re-resolves 20 of the 93 targets (an empty target, a bare "foo" that
+          becomes "//foo", a "#frag" that vanishes), so the exclusions are listed one
+          line at a time against a pinned set and the replay count is asserted at 73 -
+          a widening of the gap fails the test instead of shrinking the evidence. The
+          rest cover the shapes only a socket produces: the refusals http::Uri raises
+          itself (http:///x is a 400 with an *empty* body written by hyper, before any
+          code in this port runs), the RemoteAddr and AppliedBodyLimit request
+          extensions, the redirect listener's precedence of the absolute-form host over
+          the Host header including the port Go strips from it, and a real rustls
+          handshake whose negotiated ALPN is http/1.1 - with the plaintext probe against
+          the TLS port asserting there is no HTTP response at all.
+          The TLS fixtures are ECDSA P-256 with basicConstraints = CA:FALSE, and they
+          were regenerated rather than tweaked: the first self-signed pair this card
+          wrote carried CA:TRUE and rustls/webpki refused it mid-handshake as
+          CaUsedAsEndEntity, which is the lesson that a certificate that *looks* like a
+          test certificate is not necessarily one an endpoint will accept.)
+    backend/internal/config/panel_access.go:12-301 (PanelAccessPolicy,
+      ForwardedClientHeaders, PanelAccessDecision, NormalizePanelAccessPolicy,
+      firstSharedEntry, normalizeIPRanges, normalizeIPRange, EvaluatePanelAccess,
+      parseRemoteIP, resolveForwardedIP, ResolveForwardedIPWithPolicy, ipInRanges)
+    backend/internal/config/ssl_paths.go:12-175 (letsEncryptLiveDir,
+      dnsNamePattern, SSLStorageDir, UploadedSSLPaths, SelfSignedSSLPaths,
+      LetsEncryptSSLPaths, ResolveSSLConfigPaths, ResolveSSLPathPair, ResolveSSLPath,
+      ReadableFileStat, NormalizeSSLCertificateTarget, safeSSLStorageDir,
+      cleanAbsolutePath, isPathUnder)
+    backend/internal/config/config.go:1663-1666 (the four SSLMode constants),
+      :3017-3029 (getDataDir), :3795-3806 (NormalizeSSLMode)
+    Go 1.26.11 stdlib: path/filepath (Clean, Abs, Join, Rel, Base) and path.Base;
+      net/netip (ParseAddr, ParsePrefix, PrefixFrom, Addr.{String,Unmap,Is4,Is4In6,
+      Zone,IsLoopback}, Prefix.{Addr,Bits,Mask,Masked,Contains,IsValid,String}) plus
+      the error-text tables in the toolchain's own src/net/netip; strconv.Quote and
+      its IsPrint/charIsPrint; net.SplitHostPort; os.{Stat,MkdirAll} + os.FileInfo;
+      the syscall errno table; net.ParseIP; strings; regexp; net/http header lookup
+      driven through httptest.NewRequest
+      -> crates/eyves-core/src/gonetip.rs
+         (RS-04a: the net/netip half of the port, split out of gourl.rs. The netip
+          syntax had been transcribed there for RS-07c because origin checking needed
+          `ParseAddr` and nothing else; RS-04 needs `ParsePrefix`, `PrefixFrom`,
+          `Masked` and `Contains` as well, and a module named for URLs that exports IP
+          arithmetic is a lie about the dependency graph. The code is a *move*, not a
+          rewrite - only visibility and names changed (`NetAddr` -> `Addr`,
+          `netip_parse_addr` -> `parse_addr`) - and eyves-auth::gourl re-exports it so
+          RA-1 and RA-2 are untouched. Four facts the corpus pinned that no reading of
+          the Go docs predicted: ParsePrefix takes the **last** `/` (so `a/b/1` is bits
+          `1`, not `b/1`); non-canonical bits are refused with `bad bits after slash:
+          "…"` and that check runs *after* the zone check, so `fe80::1%eth0/64` reports
+          the zone; `::/0` and `0.0.0.0/0` are both `IsValid` because PrefixFrom's
+          zero-address test is false for the z4/z6noz representations; and
+          Addr.String for a v4-in-v6 address prints `::ffff:` plus the dotted quad, so
+          `::ffff:0:0/96` masks to `::ffff:0.0.0.0/96` — which is why Contains has to
+          compare `effectiveBits = bits + 96` for a v4 mask against a v4in6 address.)
+      -> crates/eyves-core/src/gofilepath.rs
+         (RS-04a: added `Base` and `CleanAbsolutePath(cwd, path)`, and changed
+          `IsPathUnder` to take the cwd too. `config.isPathUnder` runs *both* arguments
+          through `cleanAbsolutePath`, which calls `filepath.Abs`, which reads
+          `os.Getwd` — a two-argument port would have been answering a different
+          question than Go does whenever a configured path was relative, so the
+          containment test is now `(cwd, path, root)` and any failure to clean either
+          side is `false`, as in Go.)
+      -> crates/eyves-core/src/gourl.rs
+         (RS-04a: `go_quote` is `strconv.Quote`, and the transcription that RS-07c
+          shipped was wrong in four ways, all of them found by asking real Go rather
+          than by re-reading it. It escaped `'` (Go does not), printed `\xNN` in upper
+          case (Go uses lower), omitted `\a \b \f \v` and the `\uXXXX`/`\UXXXXXXXX`
+          forms, and treated every byte 0x80-0xFF as printable. The rewrite follows
+          quote.go:68-120 order with a Latin-1-accurate IsPrint set; ten literals in a
+          unit test carry the answers `go run` gave for them. One deviation is known
+          and documented rather than fixed: U+200B prints as itself here and as
+          `\u200b` in Go, because `char::is_whitespace` and Go's unicode.IsPrint
+          disagree on that code point. This matters because the sentence quoting an
+          offending value reaches an API response — both
+          `IP address or CIDR %q appears in both…` and `invalid allowed source %q`.
+          parse_host now calls gonetip::parse_addr instead of keeping its own copy.)
+      -> crates/eyves-configstore/src/{panel_access,ssl_paths}.rs
+         (RS-04a: the config edge, in a new crate. Both files read process state that
+          this port refuses to read from inside a policy function — `AppConfig.DataDir`,
+          `os.Getwd`, `os.Getenv`, and for `safeSSLStorageDir` an `os.MkdirAll(dir,
+          0700)` that the certificate writer depends on — so the context arrives as
+          `SslPathEnv` and the environment variables are only touched by `get_data_dir`,
+          which the corpus does not cover and says so. Three properties are load-bearing
+          and are asserted in code as well as in fixtures: the blocklist is evaluated
+          *before* `Enabled`, so a ban survives with the allowlist switched off; a
+          *directly connected* loopback peer bypasses even a blocklist that names it,
+          while the same address reached through `X-Forwarded-For` does not; and
+          `X-Real-IP` / `CF-Connecting-IP` are deliberately unread, because a header with
+          no proxy chain lets the client choose the address the rate limiter and the
+          audit trail record. Path containment is `filepath.Clean` containment, not a
+          string prefix: `…/ssl/../ssl/secret.pem` is allowed and
+          `/etc/letsencrypt/live/../../etc/passwd` is refused. One documented claim
+          inherited from RS-07c's prose was falsified while writing this — the forwarded
+          walk does *not* stop at the first untrusted entry scanning left, it walks from
+          the right and stops as soon as the entry it just took is untrusted, so
+          `10.0.0.1, 10.0.0.2, 203.0.113.9` from a trusted `10.0.0.9` yields
+          `203.0.113.9`. The corpus said so; the comment was corrected.)
+      -> crates/eyves-core/tests/stdlib_corpus.rs over {filepath.csv,netip_prefix.csv}
+         (RS-04a stdlib fixtures: 83 + 29 = 112 records replayed through
+          tests/stdlib_corpus.rs, the first corpus in this port that pins a *standard
+          library* rather than upstream logic, because RS-04's answers are made of
+          filepath and netip.)
+      -> crates/eyves-configstore/tests/configstore_contract.rs
+         (RS-04a differential fixtures: 119 + 1,080 + 144 + 17 + 13 + 33 = 1,406
+          records, from eyves-impl/refbackend/internal/rs04oracle/oracle_test.go. The
+          oracle runs both ways: with EYVES_RS_GENERATE it records what Go answered,
+          without it Go recomputes every stored row from the stored inputs and fails on
+          any divergent cell, which is what makes "the fixture drifted" impossible to
+          miss. ssl_stat.csv records byte sizes and errno sentences, so the Rust test
+          rebuilds the same fixture tree at the same absolute paths; the row counts are
+          asserted, so a corpus that silently shrinks lowers the evidence and fails.)
+    backend/internal/config/store_cells.go (defaultCellID, parseCellDSNs, rowKey,
+      rowKeyStore, cellStoreIDIn, containerStoreIDIn)
+    backend/internal/config/store_batch.go (deferredFlushInterval, deferredMaxRows,
+      dirtyIDs, deferredIDs, deferredSaver.add/take/mergeBack/begin)
+      -> crates/eyves-configstore/src/{store_cells,store_batch}.rs
+         (RS-04b-1: the type-independent half of the store router, cut out of RS-04b
+          because the other half takes `*Node` / `*Container` and those live in the
+          6,815-line config.go that RS-05 owns (RD-23). These two files decide *which
+          database a row belongs to*, so they are the part the 100w-container claim
+          rests on, and four of their details are not what a reading of the Go docs
+          would predict. `rowKey` joins with a literal NUL, so the stored key cannot be
+          split on any printable separator and `rowKeyStore` takes the text before the
+          **first** NUL — `a\0b\0c` decodes to `a`, not `c` — while an *unencoded* key
+          decodes to the empty store with `ok = true`, which is why callers may not
+          treat ok as a validity verdict. `parseCellDSNs` cuts each comma-separated
+          entry at the **first** `=`, so `cell-1=host=a,port=5432` yields id `port`,
+          and the `id=dsn` re-serialisation the config API returns is blind to where
+          that cut fell; a corpus column carrying the ids separately is what pins it.
+          An empty cell still routes, to `cell-0` = `DefaultCellID`, and an unconfigured
+          cell returns nothing rather than falling back. On the batch side: blank node
+          ids are dropped but container id `0` is kept, the burst threshold fires at
+          `>=` deferredMaxRows (4000) rather than `>`, and `mergeBack` prepends so a
+          failed flush cannot reorder a declaration made while it was in flight.
+          `DeferredSaver` deliberately has no `Default`: the started flag is what makes
+          `begin` idempotent, and a zeroed instance would be a lie.)
+      -> crates/eyves-configstore/tests/configstore_contract.rs over
+         {cell_dsns.csv, row_key.csv, cell_routing.csv, container_routing.csv,
+          deferred_ids.csv}
+         (RS-04b-1 differential fixtures: 43 + 22 + 78 + 504 + 120 = 767 records, from
+          eyves-impl/refbackend/internal/config/rustoracle_store_test.go. Writing them
+          exposed a defect in this port's own test harness rather than in the port:
+          `unescape_cell` copied the *body* of the Go oracle's escape decoder but not
+          the post statement of its `for` loop, so every `\xNN` sequence left the
+          backslash in the output — `\n` decoded to LF *and* an `n`, `\x00` to NUL *and*
+          a `0`. RS-04a's corpora contain no escaped cell at all (`grep -o '\\x..'` over
+          panel_access/ssl_paths/ssl_target returns nothing), so the bug sat unnoticed
+          until RS-04b put NUL separators into the fixtures. A differential harness that
+          is wrong in the same direction as the decoder it feeds cannot detect drift in
+          the other direction, which is why the fixture generator is checked by a Go
+          *verify* run rather than trusted after a generate run.
+          Two coverage gaps are recorded rather than papered over: `deferred_ids.csv`
+          needs an explicit `@default` limit value because nothing in an
+          override-the-constant corpus can pin the constant's own 4000, and `begin`'s
+          started flag is exercised only by unit tests, since no corpus row can observe
+          a second call without already having mutated the object.)
+    Go standard library strings (TrimSpace, EqualFold, ToUpper), unicode (IsSpace, ToUpper,
+      SimpleFold), utf8 (DecodeRune, DecodeLastRune, RuneStart)
+      -> crates/eyves-core/src/gostrings.rs
+         (RS-05a: the three string calls `internal/config` writes its meta keys with, moved
+          out of eyves-auth (where `session.rs` had its own private TrimSpace) into the
+          foundation crate, because the store codec needs them too and one question may not
+          have two answers (RD-20). The module is deliberately *narrower* than the Go
+          originals and the narrowness is derived rather than assumed: an exhaustive sweep of
+          U+0080..U+10FFFF against Go's own SimpleFold and ToUpper yields exactly three
+          answers — U+017F folds with `s`/`S`, U+212A folds with `k`/`K`, U+0131 uppercases to
+          `I` — so a comparison whose target is ASCII is exact with a four-entry table, and
+          `equal_fold`/`to_upper_is` assert that restriction instead of quietly approximating
+          a Unicode target. Two behaviours a reasonable port gets wrong are pinned by rows,
+          not by prose: the byte loop hands over to the rune loop at the first non-ASCII byte
+          on *either* side and restarts both strings from that index (so `aſb` is not `ass`),
+          and a shorter `s` loses even when it is a prefix of the target.
+          The defect this card found is in the port, not the corpus: `utf8.DecodeRune` of an
+          **empty** slice is `(RuneError, 0)` — there is no byte to consume — while every other
+          failure arm is `(RuneError, 1)`. The first version returned `(RuneError, 1)` because
+          that is what the surrounding arms do, and nothing in a trim/fold corpus can observe
+          it, since every caller passes a non-empty tail. Adding the `decode_rune` op is what
+          caught it; the callers are documented as depending on that non-emptiness.
+          The file was also, for a few minutes, zero bytes: a one-line Python "read and
+          replace" opened the path for writing before reading it. Rebuilt from the corpus
+          rather than from a diff, and the rebuild is what proved the corpus was carrying the
+          knowledge rather than the comments.)
+      -> crates/eyves-core/src/gostr.rs (the strconv port those rows replay: Atoi, Itoa,
+         ParseInt, ParseFloat, FormatFloat 'f' and 'e', FormatUint/FormatLowerHex)
+      -> crates/eyves-core/tests/stdlib_corpus.rs over {strconv.csv, gostrings.csv,
+         json_marshal.csv}
+         (RS-05a stdlib fixtures, RS-05b-2 widened: 248 + 711 + 146 = 1,105 records.
+          RS-05b-2 added the `formatefloat` op — strconv.FormatFloat(f, 'e', -1, 64) — because
+          `json.Marshal` needs it for every magnitude below 1e-6 or at or above 1e21, and Rust's
+          `{:e}` differs from Go in two visible ways: it omits the exponent's `+` and it does not
+          pad to two digits, so `1e-06` arrives as `1e-6`. The port keeps Go's shape.
+          json_marshal.csv (146 records over three ops — roundtrip 133, value 4, rawstring 9 — from
+          eyves-impl/refbackend/internal/rs04oracle/
+          rustoracle_json_test.go) is the encoding side: keys, escapes, floats, the HTML arms,
+          the unsupported-value errors, and `unmarshal(..., &any)` answers replayed against
+          eyves_core::gojson. `rawstring` exists because one encoder arm is **unreachable through a
+          roundtrip**: the decoder rewrites every invalid byte into a real U+FFFD rune, which the encoder
+          then copies verbatim, so no decoded document can ever make it write the six-character escape.
+          Those nine rows marshal a string that never saw the decoder, which is what pins one escape per
+          byte rather than one per maximal subpart — the difference a `String::from_utf8_lossy` port
+          cannot survive.
+          strconv.csv was already on disk
+          when RS-05a started and had to be re-verified byte for byte after the harness changes
+          below; it was identical then, and RS-05b-2 grew it from 214 rows to 248 by regenerating
+          it from the Go oracle rather than by editing the file — the 34 added rows are the
+          `formatefloat` op, and the count is asserted in three places (the Rust replay, the Go
+          shape test and this file) so a silent shrink cannot pass as a green suite. gostrings.csv went 292 → 581 → 711 rows, and every
+          added row is a row that *discriminates*: without a Kelvin-sign input the fold table
+          cannot be falsified at the `K` arm, without an uppercase target the smaller-of-the-two
+          swap is untested, without `aſ`/`aſſ`/`aſb` the handover index is untested, and without
+          `ſS` against `ss` and `Kk` against `KK` the rune loop's own ASCII case arm — the third
+          arm, reached only after a handover — is untested. A corpus that a wrong port cannot
+          distinguish is not evidence, which is the same rule RT-24 states for a test that
+          cannot fail.
+          Two harness defects surfaced while writing them. `rsRun`'s *verify* path rebuilt the
+          call as `build(row[0], rsUnesc(row[1]))`, which is right for a two-column strconv
+          corpus and silently wrong for a four-column one — verification was therefore checking
+          a different call than generation had recorded, and passed. It now unescapes every
+          column and hands the whole row to the builder. Separately, the Go oracle's own source
+          was edited through a heredoc that ate a `\r` inside a string literal, producing
+          `"1e` followed by a real newline; the file still compiled because the corpus was
+          regenerated from the broken source, and only the byte comparison against the previous
+          strconv.csv showed the damage. Both are recorded because a differential harness that
+          is wrong in the same direction as the port it feeds detects nothing (RT-26).)
+    backend/internal/config/store_db.go (boolInt, boolPtrInt, btoa, atob, atobDefault, atoi,
+      atof, normalizeFirewallDefaultAction)
+    backend/internal/config/store_meta.go (metaForceRewrite, metaEntry, textKey,
+      normalizedTextKey, boolKey, intKey, floatKey, secretStoredSane)
+    backend/internal/config/nodetoken_crypto.go:36 (nodeTokenEncPrefix)
+      -> crates/eyves-configstore/src/store_meta.rs
+         (RS-05a: the base the incremental `saveMeta` sits on — what a key fingerprints, what
+          it writes, and whether the row already in the database is still acceptable. The four
+          scalar constructors are ported as closures over one shared getter so that `build`
+          stays a pure function of `src`, and `MetaSource::go_type` exists because that is the
+          only observable difference between fingerprinting the plaintext and fingerprinting the
+          stored string for a *bool* key, where both are one character: the second form inherits
+          a fresh AES-GCM nonce on every save and therefore rewrites all ~80 keys forever.
+          `jsonKey`, `secretKey` and `jsonSecretKey` are **not** here — their build is
+          `json.Marshal` plus `EncryptNodeToken`, i.e. the encoding card and the crypto card, and
+          a fixture that pinned a half-ported marshaller would be a fixture that lies. RS-05b
+          adds them together with `metaEntries`, `seedMetaFingerprints` and `diffMeta`.
+          The three answers a "sensible" implementation gets wrong, all from real Go:
+          `atob("truſ")` is **false** — ſ folds to `s`, and `true` contains no `s` — so the fold
+          is a table lookup rather than a lowercase compare; `atof("-0")` is negative zero and is
+          *stored* as `-0`, so a port that normalised the sign rewrites the key on every save;
+          and `atobDefault` falls back on a **blank** value as well as an absent one, with blank
+          being Go's `White_Space` set, which makes `"\u{a0}"` unset and `"\u{200b}"` a value.
+          `normalizeFirewallDefaultAction` fails closed by construction, and the fixture shows
+          why the guard needs both halves: `"\u{3000}accept\u{3000}"` is `ACCEPT` while
+          `"accept\u{200b}"`, `"ß"` and `"\u{ff21}ccept"` are all `DROP`.)
+      -> crates/eyves-configstore/tests/configstore_contract.rs over store_meta.csv
+         (RS-05a differential fixture: 566 records over 15 ops, from
+          eyves-impl/refbackend/internal/config/rustoracle_meta_test.go, which reuses the
+          RS-04b-1 escaper, widths and generate/verify runner rather than re-declaring them
+          (RD-20). The map column of the `atob_default` rows is a serialisation *of* escaped
+          fields, so it carries two levels of escaping and the Rust reader has to peel both —
+          peeling one and splitting on the separator would quietly build a one-entry map for
+          every row. Both separator bytes are control characters, which `storeEsc` always
+          escapes, so they cannot appear raw inside a cell.
+          Eight rows feed the codec a lone `0xFF` — a byte Postgres refuses in a `text` column
+          and therefore a byte no Rust `String` can hold, which is what makes `&str` the right
+          signature rather than a shortcut. Those rows are recorded evidence about Go and are
+          not replayable here; the row *indices* are asserted as a set, so if the corpus ever
+          grows a ninth such row the test says so instead of shrinking the checked surface in
+          silence. RS-05a was proven by 27 targeted mutations (run26), each one red. Four
+          of those 27 were not new: they had been anchored in `session.rs` and `serve.rs`,
+          and the RD-20 move carried the implementation — and therefore the injection point
+          — into `gostrings.rs`, so the entries were re-anchored rather than dropped (run25
+          showed them as SKIP, which is counted exactly like a green here).)
+    backend/internal/config/nodetoken_crypto.go (nodeTokenEncPrefix, nodeTokenKeyEnv,
+      nodeTokenPrevKeyEnv, parseHexAES256Key, nodeTokenKeys, nodeTokenKey,
+      loadOrCreateNodeTokenKeyFile, EncryptNodeToken, DecryptNodeToken, newAESGCM)
+    backend/internal/config/store_db.go:199 (getDBPath)
+    backend/internal/config/config.go:3002 (getConfigPath, including its /root fallback)
+      -> crates/eyves-configstore/src/node_token.rs
+         (RS-05b-1: the at-rest codec for `Node.Token`, i.e. the credential the master
+          uses to call an agent. Three behaviours a tidy reimplementation gets wrong are
+          pinned by rows rather than by prose: the blob is `enc:v1:` + base64 of
+          **nonce || ciphertext || tag** (a port that stored the ciphertext alone still
+          decrypts its own rows while reading every upstream row as garbage), the four
+          short-circuit arms run **before** any key is sourced - so the `encrypt_short`
+          rows feed it a deliberately broken key and the answer must still be the input -
+          and rotation is read-only, with one invalid `EYVESCLOUD_NODE_TOKEN_PREV_KEYS`
+          entry failing the whole codec even when the primary key is perfect. Upstream
+          caches the resolved keys behind a `sync.Once`; the port takes them as arguments,
+          which is stated rather than hidden because it is observable: editing the key file
+          or the environment changes behaviour on the next call here, and only after a
+          restart upstream.)
+      -> crates/eyves-core/src/gohex.rs
+         (RD-27: `encoding/hex` gets one port, here, and it is bidirectional because the
+          key-file path writes a freshly drawn key back out as text while the environment
+          path reads one in, upper-case included. `decode` returns `Option` rather than
+          Go's two distinct errors because every `internal/config` call site throws the
+          distinction away and answers with one fixed sentence. The alphabet tables in
+          gourl.rs, sts.rs and serve.rs are deliberately **not** folded in: they are
+          `net/url`'s `%XX` and `encoding/json`'s `\u00xx` escape sets, i.e. other
+          packages' rules, not `encoding/hex`.)
+    backend/internal/config/secrets_at_rest.go:35-44,83,105,123,144,152,214
+      -> crates/eyves-configstore/src/secrets_at_rest.rs
+         (RS-05b-2: the boundary where a credential that lives **inside** a stored JSON document is
+          sealed, opened, and judged for whether the row must be rewritten. Everything about it is
+          upstream's, including the two parts a port would simplify away: `fields` is looped outside
+          the document, so a repeated name is applied twice and only EncryptNodeToken's own
+          "already a blob" arm keeps that idempotent, and a name list of two is applied per object
+          rather than the document walked per name. What is *not* load-bearing is the order of the two
+          loops inside one object: the named pass only rewrites non-empty **string** values, so it
+          commutes with the descent, and `{"secret":{"secret":"a"}}` seals the inner one because the
+          outer value is a container, not because the named pass ran first.
+          The answer is a re-marshalled document, not a spliced one, which is why a non-secret field
+          holding a `<` changes bytes on every save. `jsonFieldsEncryptedSane` answers *true* for a
+          document it cannot parse and for an `enc:v1:` blob whose base64 is corrupt, because the
+          guard asks "was this ever encrypted" — a guard that said otherwise would rewrite the same
+          broken row on every save and defeat the fingerprint design it sits next to.
+          Both tree walks are iterative: maxNestingDepth admits a legal document 10000 containers
+          deep, and this is the first place outside gojson.rs that walks one.)
+      -> crates/eyves-configstore/tests/configstore_contract.rs over secrets_at_rest.csv
+         (RS-05b-2 differential fixture: 92 records over 5 ops — marshal 26, unmarshal 20, sane 21,
+          task 21, taskdec 4 — from
+          eyves-impl/refbackend/internal/config/rustoracle_secrets_test.go.
+          Only the **write** direction needed a deterministic stand-in: EncryptSecretAtRest draws its
+          nonce from crypto/rand, so `secretsSeal` (prefix + base64, with the same short-circuit arm
+          the real one has) replaces it, and the harness then re-runs the real
+          marshalEncryptingFields and requires the two documents to agree once every `enc:v1:` blob is
+          folded to a marker. Decryption is a pure function of (key, blob), so the read rows need no
+          substitute at all: the fixture's stored blobs are real tokenSeal output under the fixture
+          key and replay through the ported AES-256-GCM open. A first version of this card faked both
+          directions and its own fidelity check caught the lie — the fake decoder base64-decodes a
+          genuine ciphertext into mojibake, which the real one refuses.
+          The Go oracle is refbackend/internal/config/rustoracle_secrets_test.go
+          (TestRealSecretsAtRest, TestRealSecretsShape; EYVES_RS_GENERATE=1). Added 2026-12-24.)
+      -> crates/eyves-configstore/tests/configstore_contract.rs over node_token.csv
+         (RS-05b-1 differential fixture: 1,019 records over 7 ops - open 550, seal 171,
+          resolve_env 170, encrypt_short 44, parse_key 38, key_file 32, key_path 14 - from
+          eyves-impl/refbackend/internal/config/rustoracle_token_test.go, which drives the
+          real unexported functions and still needs a non-empty EYVESCLOUD_PG_TEST_DSN or
+          TestMain exits 0 and the whole file records nothing.
+          Three columns had to be made decidable before they could be replayed, and each
+          one is upstream behaviour rather than convenience: the **nonce is an input
+          column**, and the harness re-seals with the nonce it recovered from a real
+          EncryptNodeToken call and requires byte equality on every replay; the branches
+          that generate a random key record only their guarantees
+          (`created:mode=0600:dirmode=0700:len=64:lowerhex=true:matches=true`) and never
+          the key; and an error sentence that interpolates the fixture's temporary
+          directory has that directory replaced by `<dir>`.
+          The fixture's own keys are literal hex text with letters in it, after a first
+          version built them with `hex.EncodeToString` over an ASCII string - which emits
+          only `0-9`, so the three `strings.ToUpper` rows were identities and the
+          upper-case arm pinned nothing. A Go verify run cannot see that; only counting the
+          output alphabet can. Recorded as RT-31.
+          Proven by 16 targeted mutations (13 in node_token.rs, 3 in gohex.rs) and by the
+          full 402-item sweep, all red, every workspace member restoring to rc=0. One
+          mutation is recorded as *unobservable on purpose*: widening the creation mode of
+          the temporary key file keeps the corpus green because the following best-effort
+          chmod - which upstream performs too - overrides it. The pair is a crash-window
+          guarantee plus a published-file guarantee, so the injection moved to the chmod
+          (which is red) and the masking is written into the source comment instead of
+          being quietly dropped.)
+    Go standard library path/filepath (Ext, Dir)
+      -> crates/eyves-core/src/gofilepath.rs
+         (RS-05b-1 added `ext` and `dir`, which `getDBPath` and the key file's
+          `MkdirAll(Dir(path), 0700)` need: Go reports `.hidden` as the extension of
+          `/a/b/.hidden` and `Dir("x")` is `.`. filepath.csv went 83 -> 133 records; the
+          earlier 83 rows are byte-identical, shown by generating twice and diffing, then
+          by a Go verify run without EYVES_RS_GENERATE.)
+    backend/internal/api/*.go (ssh.go, vnc.go, agent_terminal.go,
+      apiv2_instances.go, apikey.go, nodes.go, kms.go, container_stats.go,
+      kvm.go, lxc.go, ovn.go, preflight.go, secgroup/iptables.go,
+      antispoof.go, security_sockets.go, turnstile.go)
+    backend/internal/server/server.go (serveSPAIndex, adminPathPlaceholder,
+      adminNoncePlaceholder, setSecurityHeaders, recoverPanicMiddleware,
+      limitRequestBody, gzipMiddleware, apiRateLimitMiddleware,
+      agentGatewayHandler)
+    backend/internal/server/access_policy.go (panelAccessMiddleware)
+      -> crates/eyves-execx/src/{spec,redact,runner}.rs
+         (argv-only command specs, timeouts, secret masking, the Runner trait)
+      -> crates/eyves-http/src/{admin_path,spa,policy}.rs
+         (F-1 admin path + nonce injection, security headers, layer order,
+          body limits, gzip and static-routing decisions)
+      -> apps/panel-web/src/api.rs, apps/panel-web/src/state.rs
+         (route surface, response shapes, auth/session assumptions)
+
+    frontend/src/** (React 19.2.8 + vite 8 + tailwind 3.4.15, 95 files /
+      66,617 lines), frontend/src/utils/i18n.ts (4,743 lines),
+      frontend/src/utils/apiError.ts, frontend/src/App.tsx (56 paths /
+      44 lazy routes), frontend/src/pages/ContainerDetail.tsx (7,969 lines)
+      -> apps/panel-web/src/{app,pages,ui}.rs, apps/panel-web/src/design/**
+         (page inventory, i18n key list, status taxonomy, detail tabs)
+
+  Third-party front-end libraries referenced by the upstream UI and mirrored
+  as integration points in this port (not vendored here):
+    @xterm/xterm ^6.0 (MIT), @novnc/novnc 1.5.0 (MPL-2.0),
+    altcha 2.3.0 (MIT), tailwindcss 3.4.15 (MIT), react 19.2.8 (MIT).
+
+  Third-party Rust crates this port links against rather than re-implements.
+  Go's stdlib crypto is *not* ported by hand: a hand-written AES-GCM would have
+  to be constant-time and side-channel-hard on its own, which is not a claim this
+  port can test. The dependency was chosen under decision RD-15 and reviewed per
+  manual constraint C-90 (an off-registry fetch requires an explicit decision, and
+  the recorded one is that the whole closure below was already present in the
+  offline registry, so the build fetches nothing):
+    ring 0.17.14 (Apache-2.0 AND ISC) — AES-256-GCM seal/open and the CSPRNG draw
+      for eyves-auth/src/kms.rs, replacing crypto/aes + crypto/cipher +
+      crypto/rand, the same pair again for eyves-configstore/src/node_token.rs since
+      RS-05b-1 (RD-27: reusing kms.rs's private GCM was rejected — it would have invented a
+      configstore→auth dependency edge and imported the KMS AAD, which the node-token blob
+      does not use), and Ed25519 verification for eyves-auth/src/license.rs,
+      replacing crypto/ed25519. Substituting a verifier is not a detail this port
+      was willing to assume: lic_sig.csv pins ring's verdict against Go 1.26's on
+      the inputs RFC 8032 leaves open, and the two agree on all eleven rows.
+    untrusted 0.9.0 (ISC), getrandom 0.2.17 (MIT OR Apache-2.0) — ring's closure.
+  The HTTP edge is the second place this port delegates rather than re-implements (RD-19
+  for the choice, RD-21 for the wiring). Every version below is the one in Cargo.lock,
+  pinned with `=` — a port whose contract is a byte-for-byte response must not acquire a
+  framing change from a patch bump — and every licence was read out of the manifest in the
+  offline registry rather than recalled, which is how the two non-obvious ones (subtle,
+  matchit) turned up:
+    tokio 1.55.0 (MIT) + tokio-macros 2.7.2 (MIT) — the runtime, the listener and the
+      timers; RD-4's executor, now actually running a server.
+    axum 0.8.9 (MIT) + serde_path_to_error 0.1.20 (MIT) + matchit 0.8.4
+      (MIT AND BSD-3-Clause) — the routing *shell*. One catch-all carries /api/**, and the
+      frozen ServeMux matcher in routes.rs decides inside it (RD-19 ①), so matchit is in
+      this tree and deliberately not the thing answering a third-party integration.
+    hyper 1.13.1 (MIT) + hyper-util 0.1.22 (MIT) + httparse 1.10.1 (MIT OR Apache-2.0) +
+      atomic-waker 1.1.2 (Apache-2.0 OR MIT) + want 0.3.2 (MIT) + httpdate 1.0.4
+      (MIT OR Apache-2.0) — the connection itself, used directly because axum::serve
+      exposes no timeout seam (RD-21 ①, RT-19).
+    http 1.6.0 (MIT OR Apache-2.0), http-body 1.1.0 (MIT), http-body-util 0.1.5 (MIT),
+      bytes 1.12.2 (MIT) — the request/response types the fixtures are written against.
+      Two of their limits are behaviour in this port, not a detail: Uri truncates at `#`
+      and folds scheme case (RT-20, RT-21), and it rejects targets Go's byte-oriented
+      parser accepts (RT-22).
+    tower 0.5.3 (MIT) + tower-layer 0.3.3 (MIT) + tower-service 0.3.3 (MIT) + tower-http
+      0.6.11 (MIT, features set-header/request-id/trace only) — Service plumbing. tower-
+      http's `compression` feature stays off: its encoder is absent offline anyway, and
+      async-compression's chunking would not reproduce gzipMiddleware's flush points (RT-18).
+    rustls 0.23.49 (Apache-2.0 OR ISC OR MIT) + rustls-webpki 0.103.17 (ISC) +
+      tokio-rustls 0.26.6 (MIT OR Apache-2.0) + rustls-pki-types 1.16.0 (MIT OR Apache-2.0)
+      + zeroize 1.9.2 (Apache-2.0 OR MIT) + subtle 2.6.1 (BSD-3-Clause) + base64 0.22.1
+      (MIT OR Apache-2.0) — TLS, replacing crypto/tls, on the `ring` provider because the
+      default `aws-lc-rs` provider is not in the offline registry. Certificate loading goes
+      through rustls-pki-types' PemObject since rustls-pemfile is absent (RD-21 ⑤).
+    futures-util 0.3.34 (MIT OR Apache-2.0) — the boxed handler future.
+    tracing 0.1.45 (MIT) + tracing-core 0.1.37 (MIT) + log 0.4.35 (MIT OR Apache-2.0) +
+      once_cell 1.21.4 (MIT OR Apache-2.0) — the error-level log an unregistered pattern
+      writes, so a half-ported route cannot look like a working 404.
+  Nothing here was fetched: the whole closure was already in the offline registry, so
+  `cargo build --offline` needs no network (C-90's recorded answer for RD-21).
+  Where a stdlib behaviour *is* observable it is still ported, not delegated: the
+  crypto/cipher panic sentence, the crypto/aes KeySizeError text and the exact
+  base64 error offsets, the ed25519 verdict table and the way encoding/json names
+  an offending byte live in this repository (kms.rs, gob64.rs, license.rs,
+  gojson.rs), because ring's error types carry no text and upstream's messages
+  reach API responses.
+
+2. What is original in this directory
+------------------------------------
+  All Rust code under crates/ and apps/ was written for this port, including
+  the design-token layer (design/tokens.rs), the motion recipes
+  (design/motion.rs), the base stylesheet (design/base.rs), the runtime
+  shims (runtime.rs) and the tests. These files remain licensed under
+  Apache License 2.0 as part of the derivative work; no separate grant is
+  made.
+
+3. Licence text
+---------------
+  Licensed under the Apache License, Version 2.0 (the "License"); you may not
+  use this file except in compliance with the License. You may obtain a copy
+  of the License at
+
+      https://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+  WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+  License for the specific language governing permissions and limitations
+  under the License.
+
+4. Billing / payment note
+-------------------------
+  Billing is intentionally out of scope. The upstream product delegates
+  payment to 魔方财务 (Mofang) / WHMCS; nothing in this directory implements,
+  proxies or reproduces that system.
+
+5. Scope note
+-------------
+  This port targets the LXC and KVM drivers only, matching the constraint
+  agreed for the Rust rewrite. Other hypervisor backends present upstream are
+  not represented here.

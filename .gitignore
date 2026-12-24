@@ -1,0 +1,5 @@
+/target
+/dist
+*.wasm
+/crates/*/target
+.cargo/config.local.toml

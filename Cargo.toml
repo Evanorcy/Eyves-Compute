@@ -1,0 +1,68 @@
+[workspace]
+resolver = "3"
+members = ["crates/eyves-auth", "crates/eyves-configstore", "crates/eyves-core", "crates/eyves-db", "crates/eyves-execx", "crates/eyves-http", "apps/panel-web"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["EyvesCloud Rust port contributors"]
+repository = "https://github.com/fenhaolost/eyves-vm-panel"
+
+[workspace.dependencies]
+eyves-auth = { path = "crates/eyves-auth" }
+eyves-configstore = { path = "crates/eyves-configstore" }
+eyves-core = { path = "crates/eyves-core" }
+eyves-db = { path = "crates/eyves-db" }
+eyves-execx = { path = "crates/eyves-execx" }
+eyves-http = { path = "crates/eyves-http" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# RS-07d (RD-19 / RD-21): the real HTTP stack. Every version here is the one in the offline
+# registry, pinned with `=` because a port whose contract is a byte-for-byte response must not
+# acquire framing changes from a patch bump. Features are switched off individually rather than
+# using `default-features`:
+#   * `h2` is not in the offline registry, so hyper stays HTTP/1.1 — see RD-21 in the manual.
+#   * `rustls`/`tokio-rustls` default to the `aws_lc_rs` provider, which is also absent; `ring`
+#     is the one that can actually build here.
+#   * `tower-http` is included for `trace`/`set-header`/`request-id` only. Its `compression`
+#     feature needs `async-compression` (absent) and would not reproduce `gzipMiddleware` anyway.
+axum = { version = "=0.8.9", default-features = false, features = [
+    "http1", "original-uri", "tokio", "matched-path", "query", "json", "form", "tracing",
+] }
+tokio = { version = "=1.55.0", default-features = false, features = [
+    "rt-multi-thread", "net", "time", "io-util", "sync", "macros", "signal",
+] }
+tower = { version = "=0.5.3", default-features = false, features = ["util"] }
+tower-http = { version = "=0.6.11", default-features = false, features = [
+    "set-header", "request-id", "trace",
+] }
+hyper = { version = "=1.13.1", default-features = false, features = ["http1", "server"] }
+hyper-util = { version = "=0.1.22", default-features = false, features = [
+    "tokio", "server", "service", "http1",
+] }
+http = "=1.6.0"
+http-body-util = "=0.1.5"
+bytes = "=1.12.2"
+rustls = { version = "=0.23.49", default-features = false, features = [
+    "ring", "std", "tls12", "logging",
+] }
+tokio-rustls = { version = "=0.26.6", default-features = false, features = ["ring", "tls12"] }
+rustls-pki-types = { version = "=1.16.0", features = ["std"] }
+futures-util = "=0.3.34"
+tracing = { version = "=0.1.45", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+# RD-21 ③: `unwind`, not `abort`. Go's `recoverPanicMiddleware` (server.go:693-703) turns a panic
+# inside one request into a 500 with the frozen `eyves_core::error::PANIC_BODY` and keeps the
+# process serving every other connection. `panic = "abort"` would make the equivalent layer
+# impossible — one panicking handler would take down a control plane that is supposed to hold a
+# million containers. C-88 (no `unwrap`/`expect` on the request path) stays the first line of
+# defence; this is the second.
+panic = "unwind"
+strip = true
