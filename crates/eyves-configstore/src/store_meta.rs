@@ -3,7 +3,7 @@
 // Ported from EyvesCloud v3.6.37 `backend/internal/config`:
 //   store_db.go:3158-3233  boolInt, normalizeFirewallDefaultAction, boolPtrInt, btoa, atob, atobDefault,
 //                          atoi, atof
-//   store_meta.go:33-147   metaForceRewrite, metaEntry, textKey, normalizedTextKey, boolKey, intKey,
+//   store_meta.go:33-146   metaForceRewrite, metaEntry, textKey, normalizedTextKey, boolKey, intKey,
 //                          floatKey, jsonKey, secretKey, jsonSecretKey, secretStoredSane
 //   nodetoken_crypto.go:36 nodeTokenEncPrefix, re-exported below from node_token.rs (RS-05b-1)
 //   nodetoken_crypto.go:141 EncryptNodeToken, which secretKey's build calls (RS-05b-3)
@@ -15,7 +15,7 @@
 
 //! The `app_meta` scalar codec and the plain key descriptors — the base the incremental save sits on.
 //!
-//! `saveMeta` used to be `DELETE FROM app_meta` plus a re-insert of all ~80 keys, which at 30k node
+//! `saveMeta` used to be `DELETE FROM app_meta` plus a re-insert of all 124 keys, which at 30k node
 //! heartbeats (~500 saves/s) cost about 0.6 core in fixed work alone, and re-encrypted every node token
 //! even when nothing had changed. The fix — upstream's, kept as designed here — gives every key a
 //! *plaintext source*: if the source fingerprint has not moved, the row is not serialised, not encrypted
@@ -26,7 +26,7 @@
 //! 1. **`build` must be a pure function of `src`.** [`MetaEntry`] therefore keeps them as two closures
 //!    over the same getter, and the fixture pins each one's type and value separately: a port that
 //!    fingerprinted the *stored* string would look identical on every `build` row and would then see a
-//!    fresh AES-GCM nonce on every save, i.e. rewrite all ~80 keys forever.
+//!    fresh AES-GCM nonce on every save, i.e. rewrite all 124 keys forever.
 //! 2. **A key whose stored row is no longer in an acceptable form must be rewritten once.** Otherwise the
 //!    skip above lets a pre-encryption plaintext secret sit on disk indefinitely. That is what
 //!    [`MetaEntry::stored_sane`] is for, and why [`normalized_text_key`] carries one too: on a migrated
@@ -37,7 +37,7 @@
 //! ## What is not here yet
 //!
 //! `jsonKey`, `secretKey` and `jsonSecretKey` arrived with RS-05b-3, together with the `Json` arm of
-//! [`MetaSource`]. What has not is the *list*: `metaEntries` (store_meta.go:150) builds ~80 of these
+//! [`MetaSource`]. What has not is the *list*: `metaEntries` (store_meta.go:150) builds 124 of these
 //! descriptors off `*EyvescloudConfig`, and `seedMetaFingerprints`/`diffMeta` (:339/:369) consume it. Those
 //! need the domain type first (RS-04b-2), which is why the three constructors here are tested against
 //! `key_constructors.csv` rather than against a config, and why `Json` holds an
@@ -46,6 +46,8 @@
 
 use crate::node_token::{NodeTokenKeys, encrypt_node_token};
 use crate::secrets_at_rest::encrypt_secret_at_rest;
+use eyves_core::fingerprint::{FpHasher, MARK_FALSE, MARK_TRUE};
+use eyves_core::goenc;
 use eyves_core::gojson::{self, Value};
 use eyves_core::gostr;
 use eyves_core::gostrings::{equal_fold, to_upper_is, trim_space};
@@ -60,7 +62,7 @@ use std::sync::Arc;
 /// `store_meta`'s callers unchanged.
 pub use crate::node_token::NODE_TOKEN_ENC_PREFIX;
 
-/// `metaForceRewrite` (store_meta.go:39): a sentinel that can never equal a real fingerprint, because every
+/// `metaForceRewrite` (store_meta.go:33): a sentinel that can never equal a real fingerprint, because every
 /// fingerprint is a lowercase hex string. Seeded for keys whose stored row must be rewritten once.
 pub const META_FORCE_REWRITE: &str = "!";
 
@@ -150,7 +152,7 @@ pub fn secret_stored_sane(raw: &str) -> bool {
 /// [`Self::go_type`] is the `%T` spelling real Go reports, and the fixture compares on it — that is what
 /// makes "src is the source, not the stored string" testable at all, since for a bool key both the source
 /// and the stored value are one character long.
-#[derive(Clone, Debug)]
+#[derive(Clone)]
 pub enum MetaSource {
     /// `string`, from [`text_key`], [`normalized_text_key`] and [`secret_key`].
     Text(String),
@@ -168,9 +170,67 @@ pub enum MetaSource {
     /// behind is a nil interface rather than a null value. Those spellings are `src_type` rows, and the
     /// reason the arm is a [`Value`] rather than a `String`: the fingerprint is taken over the *source*.
     Json(Value),
+    /// A config field whose Go type the port knows: the arm [`typed_json_key`] and
+    /// [`typed_json_secret_key`] produce, which is what `metaEntries` actually hands `fingerprint` for its
+    /// 56 struct / slice / map / pointer keys — every non-scalar field, plus the one `jsonKey` that
+    /// Go writes over an `int`.
+    ///
+    /// It is a *feed function*, not a value, and that is the whole point. Go's `src func() any` returns an
+    /// interface over the live field — no copy, and `fpPlanFor(reflect.TypeOf(v))` sees the concrete type
+    /// (`[]config.VPC`, not `interface{}`), which is why the plan is the struct's, group-ordered by kind.
+    /// A Rust arm that owned the value would have to clone a 30k-element node list on every save to say the
+    /// same thing, in the one function upstream added `diffMeta` specifically to avoid. Holding `Arc<dyn
+    /// Fp>` would have the same cost; a feed over an `Arc` document costs one pointer dereference.
+    ///
+    /// `go_type` is Go's `%T`. It is not decoration: the plan `fpFeed` runs is chosen from it upstream, so
+    /// recording it makes "the entry points at the right field *of the right shape*" a compared cell rather
+    /// than a comment — two wrong fields can share a hash, and no two of these names do.
+    Typed {
+        feed: Arc<dyn Fn(&mut FpHasher) + Send + Sync>,
+        go_type: &'static str,
+    },
+}
+
+/// Go prints an `any` by its dynamic type and value; this prints which arm the port is holding, and for a
+/// typed source only its type word — the document itself can be a hundred thousand elements long, and a
+/// debug line that serialised it would be a trap for whoever is reading a failing test.
+impl std::fmt::Debug for MetaSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            MetaSource::Text(s) => f.debug_tuple("Text").field(s).finish(),
+            MetaSource::Flag(b) => f.debug_tuple("Flag").field(b).finish(),
+            MetaSource::Count(i) => f.debug_tuple("Count").field(i).finish(),
+            MetaSource::Ratio(v) => f.debug_tuple("Ratio").field(v).finish(),
+            MetaSource::Json(v) => f.debug_tuple("Json").field(v).finish(),
+            MetaSource::Typed { go_type, .. } => f.debug_tuple("Typed").field(go_type).finish(),
+        }
+    }
 }
 
 impl MetaSource {
+    /// `fingerprint(e.src())` — the hex `seedMetaFingerprints` (store_meta.go:357) and `diffMeta` (:373)
+    /// compare against the row already in the database.
+    ///
+    /// **`None` is [`MetaSource::Json`], and only that arm.** Upstream's plan for a decoded document recurses
+    /// into `interface{}`-typed children, which `fpFeed` hashes as `fmt.Sprintf("%v", …)`
+    /// (`store_fingerprint.go:234-236`) — the arm RT-45 records as not ported, because a `%v` of a nested
+    /// `map[string]interface{}` has no field names in it and a port that "implemented" it would be guessing
+    /// at bytes. No key `metaEntries` produces reaches it: every one of the 124 sources is a scalar or a
+    /// typed field. The `Option` is the hole drawn on the map rather than filled in.
+    pub fn fingerprint(&self) -> Option<String> {
+        let mut h = FpHasher::new();
+        match self {
+            MetaSource::Text(s) => h.write_string(s.as_bytes()),
+            MetaSource::Flag(b) => h.write_marker(if *b { MARK_TRUE } else { MARK_FALSE }),
+            // `uint64(v.Int())`: the same two's-complement widening [`eyves_core::fingerprint::Fp`] uses.
+            MetaSource::Count(i) => h.write_uint64(*i as u64),
+            MetaSource::Ratio(v) => h.write_uint64(v.to_bits()),
+            MetaSource::Typed { feed, .. } => feed(&mut h),
+            MetaSource::Json(_) => return None,
+        }
+        Some(h.hex())
+    }
+
     /// `fmt.Sprintf("%T", src)` — the type name Go's fingerprint plan is built from.
     pub fn go_type(&self) -> &'static str {
         match self {
@@ -187,6 +247,9 @@ impl MetaSource {
                 Value::Array(_) => "[]interface {}",
                 Value::Object(_) => "map[string]interface {}",
             },
+            // Recorded, not derived: the `src_type` rows cannot reach this arm (they build decoded
+            // documents), and `meta_entries.csv`'s `src` rows are what hold it honest.
+            MetaSource::Typed { go_type, .. } => go_type,
         }
     }
 }
@@ -194,15 +257,21 @@ impl MetaSource {
 /// One `app_meta` key: what to fingerprint, what to write, and whether the row already in the database is
 /// still acceptable.
 ///
-/// The closures are the design, not a Rust-ism. `metaEntries(cfg)` builds ~80 of these off config getters,
+/// The closures are the design, not a Rust-ism. `metaEntries(cfg)` builds 124 of these off config getters,
 /// and the incremental save depends on `build` running *late* — only for keys whose source moved — while
 /// `src` runs for every key on every save. `stored_sane` is `None` for the keys where the fingerprint alone
 /// is a correct answer, which in Go is the `e.storedSane != nil` check at store_meta.go:352.
+///
+/// `plain` is `json.Marshal(e.src())` — the **unsealed** spelling of the source, which is exactly what a
+/// historical row looks like when the seal was added after the row was written. It is therefore present for
+/// an entry if and only if `stored_sane` is: handing a guard a question it cannot answer is how a plaintext
+/// credential survives a "migration", and `meta_entries.csv`'s `saneplain` column is that invariant as a byte.
 pub struct MetaEntry {
     key: String,
     src: Box<dyn Fn() -> MetaSource + Send + Sync>,
     build: Box<dyn Fn() -> Result<String, String> + Send + Sync>,
     stored_sane: Option<Box<dyn Fn(&str) -> bool + Send + Sync>>,
+    plain: Option<Box<dyn Fn() -> Result<Vec<u8>, gojson::Error> + Send + Sync>>,
 }
 
 impl MetaEntry {
@@ -228,6 +297,25 @@ impl MetaEntry {
     pub fn stored_sane(&self) -> Option<&(dyn Fn(&str) -> bool + Send + Sync)> {
         self.stored_sane.as_deref()
     }
+
+    /// `json.Marshal(e.src())` — the **unsealed** document this release would have written, which is the
+    /// input [`Self::stored_sane`] exists to judge. `meta_entries.csv`'s `saneplain` column is the guard
+    /// asked about its own plaintext, the only cell that sees the `secret_fields` list at all.
+    ///
+    /// `None` exactly where `stored_sane` is `None`: a key whose fingerprint alone settles the question has
+    /// no guard to feed, so marshalling its source would be work nobody asked for. The pairing is asserted
+    /// over all 124 entries by the replay, because a guarded entry that forgot this field is a migration
+    /// that silently never runs.
+    pub fn plain_source_json(&self) -> Option<Result<Vec<u8>, gojson::Error>> {
+        self.plain.as_ref().map(|f| f())
+    }
+
+    /// `fingerprint(e.src())` — the comparison `seedMetaFingerprints` (store_meta.go:357) and `diffMeta`
+    /// (:373) make. See [`MetaSource::fingerprint`] for the one arm with no answer and why no `metaEntries`
+    /// key reaches it.
+    pub fn fingerprint(&self) -> Option<String> {
+        self.source().fingerprint()
+    }
 }
 
 /// `textKey`: plaintext in, plaintext out, no opinion about the stored form.
@@ -239,6 +327,7 @@ pub fn text_key<K: Into<String>, G: Fn() -> String + Send + Sync + 'static>(key:
         src: Box::new(move || MetaSource::Text(get())),
         build: Box::new(move || Ok(for_build())),
         stored_sane: None,
+        plain: None,
     }
 }
 
@@ -262,6 +351,7 @@ pub fn normalized_text_key<K: Into<String>, G: Fn() -> String + Send + Sync + 's
         src: Box::new(move || MetaSource::Text(for_src())),
         build: Box::new(move || Ok(for_build())),
         stored_sane: Some(Box::new(move |raw: &str| raw == for_sane())),
+        plain: Some(plain_string(Arc::clone(&get))),
     }
 }
 
@@ -274,6 +364,7 @@ pub fn bool_key<K: Into<String>, G: Fn() -> bool + Send + Sync + 'static>(key: K
         src: Box::new(move || MetaSource::Flag(get())),
         build: Box::new(move || Ok(btoa(for_build()))),
         stored_sane: None,
+        plain: None,
     }
 }
 
@@ -286,6 +377,7 @@ pub fn int_key<K: Into<String>, G: Fn() -> i64 + Send + Sync + 'static>(key: K, 
         src: Box::new(move || MetaSource::Count(get())),
         build: Box::new(move || Ok(gostr::itoa(for_build()))),
         stored_sane: None,
+        plain: None,
     }
 }
 
@@ -304,6 +396,7 @@ pub fn float_key<K: Into<String>, G: Fn() -> f64 + Send + Sync + 'static>(key: K
         src: Box::new(move || MetaSource::Ratio(get())),
         build: Box::new(move || Ok(gostr::format_float_f(for_build()))),
         stored_sane: None,
+        plain: None,
     }
 }
 
@@ -337,6 +430,7 @@ where
         src: Box::new(move || MetaSource::Json(get())),
         build: Box::new(move || marshal_text(&for_build()).map_err(|e| format!("{prefix}{e}"))),
         stored_sane: None,
+        plain: None,
     }
 }
 
@@ -344,7 +438,7 @@ where
 ///
 /// This is the entry that proves the fingerprint design is load-bearing: `build` calls
 /// [`encrypt_node_token`], which draws a fresh nonce from the CSPRNG, so fingerprinting the stored string
-/// would make every key look modified on every save and rewrite all ~80 rows — the exact cost the
+/// would make every key look modified on every save and rewrite all 124 rows — the exact cost the
 /// incremental save exists to remove. `key_constructors.csv` pins the two faces of that: the same cell
 /// sealed with two different nonces gives two different blobs, and both are sane.
 ///
@@ -365,6 +459,7 @@ where
         src: Box::new(move || MetaSource::Text(for_src())),
         build: Box::new(move || encrypt_node_token(&for_build(), &*for_keys)),
         stored_sane: Some(Box::new(|raw: &str| secret_stored_sane(raw))),
+        plain: Some(plain_string(Arc::clone(&get))),
     }
 }
 
@@ -379,7 +474,7 @@ where
 ///    rewrites the key once, which is the intended migration.
 /// 2. **`build` does not wrap its error.** Upstream returns `marshalEncryptingFields`' error bare, with no
 ///    `序列化 app_meta[…]` sentence — unlike [`json_key`]. The asymmetry is visible in
-///    `store_meta.go:134` versus `:104` and it is operator-visible text, so it is kept.
+///    `store_meta.go:136` versus `:106` and it is operator-visible text, so it is kept.
 ///
 /// The `enc` the walk uses is [`encrypt_secret_at_rest`], i.e. the error-swallowing wrapper: a keyless
 /// install writes an **empty** field rather than failing the save, and that is the row a restore later
@@ -394,6 +489,7 @@ where
     let fields = Arc::new(secret_fields);
     let for_src = Arc::clone(&get);
     let for_build = Arc::clone(&get);
+    let for_plain = Arc::clone(&get);
     let build_fields = Arc::clone(&fields);
     let sane_fields = Arc::clone(&fields);
     let for_keys = Arc::new(keys);
@@ -411,6 +507,200 @@ where
             let names: Vec<&str> = sane_fields.iter().map(String::as_str).collect();
             crate::secrets_at_rest::json_fields_encrypted_sane(raw.as_bytes(), &names)
         })),
+        plain: Some(Box::new(move || gojson::marshal(&for_plain()))),
+    }
+}
+
+/// `jsonKey` over a **typed** config field (`store_meta.go:99` as `metaEntries` calls it), which is the form
+/// the real table uses for 48 of its 124 keys — every struct, slice, map and pointer field that holds no
+/// credential, and the two odd cases in that group (`backup_retention_days`, an `int` behind a `jsonKey`, and
+/// the three `[]string` keys whose nil and empty forms marshal differently).
+///
+/// Two functions where Go writes one getter, and that is forced rather than chosen: `src` must reach
+/// `fpFeed`'s *kind-grouped* plan while `build` must reach `json.Marshal`'s *declaration* order, so the
+/// value has to be walked twice by two different standards. A generic `T: Fp + GoMarshal` bound would say
+/// both with one parameter and would need a new trait in `cfg_model` for the second half; the pair of `fn`
+/// pointers here needs neither, costs nothing per call, and keeps the pairing visible at the call site —
+/// `meta_entries.rs` writes the two closures on adjacent lines for exactly that reason. Upstream's own
+/// precondition #1 (store_meta.go:26: build 必须是 src 的纯函数) is the constraint this shape encodes, and
+/// it is pinned by `fp` plus `build` agreeing about which field they name.
+///
+/// `marshal` is Go's `json.Marshal(get())` *of the field alone*, nil included: a Go `[]config.VPC` that is
+/// nil marshals to `null`, an empty one to `[]`, and both fingerprint the same (`Fp for
+/// Option<Vec<T>>` writes length 0 for either). That asymmetry is upstream's and the `build` rows record it.
+///
+/// As in [`json_key`], there is no `stored_sane`: the stored text is a pure function of the source, so a
+/// matching fingerprint means a matching row.
+pub fn typed_json_key<C, K, F, M>(
+    key: K,
+    cfg: &Arc<C>,
+    feed: F,
+    marshal: M,
+    go_type: &'static str,
+) -> MetaEntry
+where
+    C: Send + Sync + 'static,
+    K: Into<String>,
+    F: Fn(&C, &mut FpHasher) + Send + Sync + 'static,
+    M: Fn(&C, &mut Vec<u8>) -> Result<(), gojson::Error> + Send + Sync + 'static,
+{
+    let key = key.into();
+    let src_cfg = Arc::clone(cfg);
+    let build_cfg = Arc::clone(cfg);
+    let feed = Arc::new(feed);
+    // `fmt.Errorf("序列化 app_meta[%s] 失败: %w", key, err)` — same prefix, same single formatting.
+    let prefix = format!("序列化 app_meta[{key}] 失败: ");
+    MetaEntry {
+        key,
+        src: Box::new(move || {
+            let c = Arc::clone(&src_cfg);
+            let feed = Arc::clone(&feed);
+            MetaSource::Typed {
+                feed: Arc::new(move |h: &mut FpHasher| feed(&c, h)),
+                go_type,
+            }
+        }),
+        build: Box::new(move || {
+            let mut out = Vec::new();
+            (marshal)(&build_cfg, &mut out)
+                .map(|()| String::from_utf8_lossy(&out).into_owned())
+                .map_err(|e| format!("{prefix}{e}"))
+        }),
+        stored_sane: None,
+        plain: None,
+    }
+}
+
+/// `jsonSecretKey` over a **typed** config field (`store_meta.go:131` as `metaEntries` calls it): source is
+/// the plaintext structure, storage is that structure's JSON with `secret_fields` replaced by blobs.
+///
+/// The build path is Go's three-step one and not a shortcut — marshal, unmarshal into a document, transform,
+/// marshal again (`secrets_at_rest.go:83-100`). The second marshal is why a `jsonSecretKey` row has its
+/// object keys **sorted** while a `jsonKey` row of the same value keeps declaration order: the document
+/// re-enters `json.Marshal` as a `map[string]interface{}`. `secrets_at_rest.csv` pinned that as Go behaviour;
+/// this is where the typed table meets it.
+///
+/// `secret_fields` comes from `AtRestJSONSecretFields(key)` — see [`crate::secret_registry`]. Passing an
+/// empty list here is not a no-op: `marshalEncryptingFields` returns after the first marshal, so the field
+/// stays plaintext while `fp` still counts it as a secret. `saneplain` in `meta_entries.csv` is the row that
+/// refuses that mistake.
+pub fn typed_json_secret_key<C, K, F, M, G>(
+    key: K,
+    cfg: &Arc<C>,
+    feed: F,
+    marshal: M,
+    go_type: &'static str,
+    secret_fields: Vec<String>,
+    keys: G,
+) -> MetaEntry
+where
+    C: Send + Sync + 'static,
+    K: Into<String>,
+    F: Fn(&C, &mut FpHasher) + Send + Sync + 'static,
+    M: Fn(&C, &mut Vec<u8>) -> Result<(), gojson::Error> + Send + Sync + 'static,
+    G: Fn() -> Result<NodeTokenKeys, String> + Send + Sync + 'static,
+{
+    let key = key.into();
+    let src_cfg = Arc::clone(cfg);
+    let build_cfg = Arc::clone(cfg);
+    let plain_cfg = Arc::clone(cfg);
+    let feed = Arc::new(feed);
+    let marshal = Arc::new(marshal);
+    let plain_marshal = Arc::clone(&marshal);
+    let fields = Arc::new(secret_fields);
+    let build_fields = Arc::clone(&fields);
+    let sane_fields = Arc::clone(&fields);
+    let for_keys = Arc::new(keys);
+    MetaEntry {
+        key,
+        src: Box::new(move || {
+            let c = Arc::clone(&src_cfg);
+            let feed = Arc::clone(&feed);
+            MetaSource::Typed {
+                feed: Arc::new(move |h: &mut FpHasher| feed(&c, h)),
+                // Upstream's `src` here is `get()` too, so the `%T` is the field's own type: the secret walk
+                // is a *storage* concern and never reaches the fingerprint plan.
+                go_type,
+            }
+        }),
+        build: Box::new(move || {
+            let names: Vec<&str> = build_fields.iter().map(String::as_str).collect();
+            let mut out = Vec::new();
+            // The first marshal is Go's `json.Marshal(v)`; its error is returned bare, because unlike
+            // [`json_key`] `jsonSecretKey` adds no `序列化 app_meta[…]` prefix (store_meta.go:136 vs :106).
+            (marshal)(&build_cfg, &mut out).map_err(|e| e.to_string())?;
+            let (doc, err) = gojson::unmarshal_any(&out);
+            if let Some(e) = err {
+                return Err(e.to_string());
+            }
+            let seal = |plain: &[u8]| -> Vec<u8> { encrypt_secret_at_rest(plain, &*for_keys) };
+            crate::secrets_at_rest::marshal_encrypting_fields(&doc, &names, &seal)
+                .map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
+                .map_err(|e| e.to_string())
+        }),
+        stored_sane: Some(Box::new(move |raw: &str| {
+            let names: Vec<&str> = sane_fields.iter().map(String::as_str).collect();
+            crate::secrets_at_rest::json_fields_encrypted_sane(raw.as_bytes(), &names)
+        })),
+        plain: Some(Box::new(move || {
+            let mut out = Vec::new();
+            (plain_marshal)(&plain_cfg, &mut out).map(|()| out)
+        })),
+    }
+}
+
+/// The one hand-written `metaEntry` in upstream's table (`store_meta.go:222-227`), whose `src` and `build`
+/// read **different halves of the same value**: the fingerprint covers the whole structure while the stored
+/// string seals only one field of it.
+///
+/// That shape cannot be built from [`typed_json_secret_key`], which marshals the source and rewrites fields
+/// inside the document, nor from [`secret_key`], whose source is the scalar it seals. `update_source_token`
+/// needs both at once: hashing only the token would let a platform or branch change go unwritten, and the
+/// panel would keep fetching from a source it no longer believes it uses — the opposite of the reason the
+/// other four `update_source_*` keys exist. `build` therefore re-reads the source and seals one field, exactly
+/// as Go's literal does, and `rand:enc:v1::…` in `meta_entries.csv`'s `build` column is the proof that it
+/// still draws a fresh nonce rather than storing the document.
+///
+/// `secret` is the field Go passes to `EncryptNodeToken`; [`secret_key`]'s empty-string short circuit lives
+/// in [`encrypt_node_token`] itself, so a blank token stays blank here too (a non-empty `app_meta` row for an
+/// unused token would be a lie about a credential being present).
+pub fn typed_secret_struct_key<C, K, F, M, S, G>(
+    key: K,
+    cfg: &Arc<C>,
+    feed: F,
+    marshal: M,
+    go_type: &'static str,
+    secret: S,
+    keys: G,
+) -> MetaEntry
+where
+    C: Send + Sync + 'static,
+    K: Into<String>,
+    F: Fn(&C, &mut FpHasher) + Send + Sync + 'static,
+    M: Fn(&C, &mut Vec<u8>) -> Result<(), gojson::Error> + Send + Sync + 'static,
+    S: Fn(&C) -> String + Send + Sync + 'static,
+    G: Fn() -> Result<NodeTokenKeys, String> + Send + Sync + 'static,
+{
+    let src_cfg = Arc::clone(cfg);
+    let plain_cfg = Arc::clone(cfg);
+    let secret_cfg = Arc::clone(cfg);
+    let feed = Arc::new(feed);
+    let marshal = Arc::new(marshal);
+    let plain_marshal = Arc::clone(&marshal);
+    let for_keys = Arc::new(keys);
+    MetaEntry {
+        key: key.into(),
+        src: Box::new(move || {
+            let c = Arc::clone(&src_cfg);
+            let feed = Arc::clone(&feed);
+            MetaSource::Typed { feed: Arc::new(move |h: &mut FpHasher| feed(&c, h)), go_type }
+        }),
+        build: Box::new(move || encrypt_node_token(&secret(&secret_cfg), &*for_keys)),
+        stored_sane: Some(Box::new(|raw: &str| secret_stored_sane(raw))),
+        plain: Some(Box::new(move || {
+            let mut out = Vec::new();
+            (plain_marshal)(&plain_cfg, &mut out).map(|()| out)
+        })),
     }
 }
 
@@ -422,6 +712,23 @@ where
 /// runes and ASCII escapes, so its output is well-formed UTF-8 whatever the `Value::Str` bytes were.
 fn marshal_text(value: &Value) -> Result<String, gojson::Error> {
     gojson::marshal(value).map(|bytes| String::from_utf8_lossy(&bytes).into_owned())
+}
+
+/// [`MetaEntry::plain`] for a `string` source: `json.Marshal("value")`, i.e. the quoted text a
+/// `textKey`-shaped credential looks like when an old panel wrote it into a JSON document.
+///
+/// This is not the same as [`marshal_text`], which takes a decoded [`Value`]: Go marshals a `string` through
+/// the same `encoding/json` string encoder that writes string *elements*, so both spellings must come from
+/// [`goenc::string`] or the port would be quoting a credential two ways (RD-20).
+fn plain_string<G>(get: Arc<G>) -> Box<dyn Fn() -> Result<Vec<u8>, gojson::Error> + Send + Sync>
+where
+    G: Fn() -> String + Send + Sync + 'static,
+{
+    Box::new(move || {
+        let mut out = Vec::new();
+        goenc::string(&mut out, get().as_bytes());
+        Ok(out)
+    })
 }
 
 #[cfg(test)]
@@ -611,7 +918,7 @@ mod tests {
         assert!(sane(&built));
         assert!(!sane(r#"{"password":"p","url":"u"}"#));
         // A document with nothing named is stored as plain JSON, and the error arm is *not* wrapped —
-        // store_meta.go:134 returns marshalEncryptingFields's error bare.
+        // store_meta.go:136 returns marshalEncryptingFields's error bare.
         let none = json_secret_key("smtp", move || source.clone(), Vec::new(), keys);
         assert_eq!(none.build().unwrap(), r#"{"password":"p","url":"u"}"#);
         assert_eq!(

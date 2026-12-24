@@ -18,6 +18,7 @@
 //! | [`store_cells`] | which physical database owns this row, and how is that answer encoded? |
 //! | [`store_batch`] | how do thousands of heartbeats become one transaction? |
 //! | [`store_meta`] | what may `saveMeta` skip, and what must it rewrite once? |
+//! | [`meta_entries`] | which `app_meta` keys exist at all, what each one reads, and what it writes? |
 //! | [`node_token`] | does this stored `Node.Token` decrypt, with which key, and where did that key come from? |
 //! | [`secrets_at_rest`] | which fields *inside* a stored JSON value are credentials, and when must the row be rewritten because one is still plaintext? |
 //! | [`normalize`] | what does a stale stored value *mean* to this binary — which language, and which update source? |
@@ -44,6 +45,7 @@
 //! reload cannot observe a half-written `AppConfig` — the reason upstream wraps every read of it in
 //! `AppConfigMu.RLock`.
 
+pub mod meta_entries;
 pub mod node_token;
 pub mod normalize;
 pub mod secret_registry;

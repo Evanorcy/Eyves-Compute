@@ -77,6 +77,26 @@ pub fn format_rfc3339_us(us: i64) -> String {
     )
 }
 
+/// Render microseconds since the epoch as Go's `"2006-01-02 15:04:05"` at a fixed UTC offset — the
+/// `updated_at` layout of `app_meta` (`store_meta.go:154`) and the spelling [`parse_legacy_ts`] reads back.
+///
+/// Go renders a `time.Time` in *its own zone*, so the offset is an argument rather than a hidden `localtime`
+/// read: the caller says which wall clock it means. Passing the machine's offset reproduces
+/// `time.Now().Format(layout)`; passing `0` is what the shipped systemd unit's `TZ=UTC` makes that value, and
+/// is the only reproducible answer for a panel that has to compare two of these strings across a restart.
+///
+/// Sub-second precision is dropped for the same reason [`format_rfc3339_us`] drops it, and it is observable
+/// here rather than merely tidy: the layout has no fractional field, so `12:00:00.5` renders `12:00:00` and a
+/// save in the same second rewrites nothing — which is why upstream calls this "秒级精度" and why a port that
+/// wrote `12:00:00.500000` would make `updated_at` a key that changes on every save.
+pub fn format_second_text_us(us: i64, offset_secs: i64) -> String {
+    let local = us.div_euclid(1_000_000) + offset_secs;
+    let days = local.div_euclid(86_400);
+    let sod = local.rem_euclid(86_400);
+    let (y, m, d) = civil_from_days(days);
+    format!("{y:04}-{m:02}-{d:02} {:02}:{:02}:{:02}", sod / 3_600, (sod % 3_600) / 60, sod % 60)
+}
+
 /// Inverse of [`days_from_civil`].
 fn civil_from_days(days: i64) -> (i64, u32, u32) {
     let z = days + 719_468;

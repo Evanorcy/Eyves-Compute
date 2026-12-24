@@ -10,6 +10,10 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
             `panel_access.rs` moved out of eyves-configstore into eyves-core; the same batch then
             split `gojson.rs` into `gojson/{mod,scan,write}.rs` for RD-18 and gave
             `Value::Number` its scanned literal text, because RS-04b-2b's struct decoder needs it;
+            RS-05b-3-me: store_meta.go:150-332's `metaEntries` - the whole 124-key `app_meta` list, its
+            guards and stored texts - plus the `2006-01-02 15:04:05` layout in eyves-core/clock.rs;
+            RS-05b-3-r: secret_registry.go's credential table and its three accessors; RS-05b-3-n:
+            config.go's language and update-source normalisers; RS-05b-3-fp: store_fingerprint.go;
             RS-05b-3: store_db.go's four key constructors and the EncryptNodeToken
             seam behind them, plus the rbac.rs `\b` escape branch that an interrupted injection
             sweep had deleted and a commit had then carried; RS-05b-2: secrets_at_rest.go, encoding/json encode.go and
@@ -1331,7 +1335,7 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (72 corpus files, 28,946 lines, counted 2026-12-24).
+  eyves-impl/refbackend (73 corpus files, 29,578 lines, counted 2026-12-24).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1348,7 +1352,7 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        change detector that decides whether a save rewrites a row -
                        taken over each struct as a whole and over each of its 943
                        fields separately
-                       (4,172 corpus lines in eyves-configstore, 456 in eyves-db,
+                       (4,804 corpus lines in eyves-configstore, 456 in eyves-db,
                        plus the document model's 380 write rows, 3,800 read rows
                        and 5,095 fingerprint rows in eyves-core)
                        The two read-side normalisers `metaEntries` runs before it
@@ -1365,6 +1369,28 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        pairing) are the only evidence that survives a re-sorted or
                        re-paired copy, since every per-field question still answers
                        correctly against a shuffled table
+                       and the table those answers are read from is pinned as
+                       RS-05b-3-me: `metaEntries` (store_meta.go:150-332) over
+                       `meta_entries.csv` - 631 rows. One `keys` row names all 124
+                       `app_meta` keys in declaration order, ten rows pin the
+                       `2006-01-02 15:04:05` layout against fixed instants, and five
+                       rows per key record `src` as Go's `%T`, the fingerprint, the
+                       four `storedSane` verdicts, that guard asked about its own
+                       plaintext document, and the built text. The `%T` column is
+                       load-bearing rather than decorative: `tenants` and
+                       `resource_packages` fingerprint *identically*
+                       (`db42e31091f51fc5`) on this document - same values, same
+                       field order, nil and empty slices hashed alike - so only the
+                       type word separates the two getters, which is why a typed
+                       source carries its Go type name instead of a decoded value.
+                       18 of the 124 keys carry a stored-form guard (6 `secretKey`,
+                       7 `jsonSecretKey`, 5 `normalizedTextKey`), and each of those
+                       18 answers `0` when its guard is asked about the plaintext
+                       this release would have written; `smtp_settings` is the only
+                       guard row shaped `1 1 0 1`. `updated_at` is the one key whose
+                       text a fixture cannot reproduce byte for byte, so the layout
+                       carries the evidence and the key itself is pinned by
+                       `same:19`; the zone question that stays open is RT-48.
     internal/api       origins.go, session_cookie.go, rbac.go, the JWT/session
                        claims path of auth.go, ratelimit.go   (9,696 lines in
                        eyves-auth)
@@ -1413,8 +1439,10 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                       that value and of each field in it (`cfg_fingerprint.csv`,
                       5,095 rows over 380 (struct, op) shapes, RS-05b-3-fp). Of the
                       post-`Unmarshal` work, the two normalisers that decide what
-                      `app_meta` stores are pinned (RS-05b-3-n) and so is the
-                      secret registry they consult (RS-05b-3-r); what is
+                      `app_meta` stores are pinned (RS-05b-3-n), so is the
+                      secret registry they consult (RS-05b-3-r), and so is the
+                      whole 124-key `metaEntries` list with its fingerprints,
+                      guards and stored texts (RS-05b-3-me). What is
                       *not* pinned is the rest of it — validation and
                       default-filling upstream runs after `Unmarshal` returns
                       (`store_db.go:101` calls
@@ -1531,6 +1559,39 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
            whose answer is a joined list has to be checked for a reachable empty
            element before its guard is called pinned, and `storeWidths` plus the
            shape test only catch row-count drift, never this.
+    RT-48  Go renders `updated_at` with
+           `time.Now().Format("2006-01-02 15:04:05")`, i.e. in the
+           *process's local zone*, and this port has no local-time query at
+           all: `eyves-core/src/clock.rs` converts in UTC only.
+           `format_second_text_us(us, offset_secs)` therefore takes the
+           offset as an argument, which is honest but also means the shipped
+           answer is a decision nobody has taken yet. Passing `0` is what the
+           systemd unit's `TZ=UTC` makes Go's own value, and it is the only
+           reading that stays comparable across a restart; on a host with
+           `TZ=Asia/Shanghai` upstream writes 08:00:00 where this writes
+           00:00:00, so `updated_at` is judged modified on every save while the
+           other 123 keys are unaffected. The reverse mistake is quieter: two
+           call sites disagreeing about the offset breaks the seconds-precision
+           promise (store_meta.go:153) that lets a save in the same second write
+           nothing. `meta_entries.csv` pins the *layout*, not the zone - all ten
+           `tsfmt` instants carry an explicit offset precisely so the cells
+           survive a different machine. RS-19 must choose the offset, say so in
+           this file, and then retire this entry.
+    RT-49  the same harness stores cells under two different escaping
+           conventions, and the two failure directions are not equally loud.
+           `storeEsc` escapes the finished cell, so a `joinUnit` separator lands
+           in the file as the four characters backslash-x-1-F; `eachEsc` escapes
+           each element and joins on the real byte. `records()` hands back the
+           raw cell, so every new op has to pick a direction. RS-05b-3-me's
+           first replay used the element convention against whole-cell columns
+           and dropped one `esc` on the `build` column: 83 false divergences,
+           which is the *safe* direction, because it shouts. Reading the other
+           way - comparing a port's raw text against an already-unescaped cell -
+           hides a backslash bug behind a passing assertion. The rule: check who
+           escaped that column in Go, then compare `esc(port_raw_value)` with
+           the raw cell, and unescape both only when element semantics are
+           wanted. Same root as RT-32(5): a corpus must be read under its own
+           encoding rules, never by eye.
     RS-16  that domain needs operator authorisation before it can be ported.
 
   What an operator should conclude: a green workspace here means "the pinned

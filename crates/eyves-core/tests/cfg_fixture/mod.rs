@@ -58,14 +58,14 @@ mod observe_seed;
 mod observe_fp;
 mod seed;
 
-use self::document::*;
-use self::container::*;
-use self::network::*;
-use self::compute::*;
-use self::backup::*;
-use self::auth::*;
-use self::audit::*;
-use self::observe::*;
+pub use self::document::*;
+pub use self::container::*;
+pub use self::network::*;
+pub use self::compute::*;
+pub use self::backup::*;
+pub use self::auth::*;
+pub use self::audit::*;
+pub use self::observe::*;
 pub use self::seed::read;
 
 /// Every struct in the closure, in the order the generator walked it — `cfg_model.csv`'s
