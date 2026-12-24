@@ -920,10 +920,27 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
           rather than from a diff, and the rebuild is what proved the corpus was carrying the
           knowledge rather than the comments.)
       -> crates/eyves-core/src/gostr.rs (the strconv port those rows replay: Atoi, Itoa,
-         ParseInt, ParseFloat, FormatFloat 'f' and 'e', FormatUint/FormatLowerHex)
+         ParseInt, ParseUint, ParseFloat, FormatFloat 'f' and 'e', FormatUint/FormatLowerHex)
+         (RS-04b-2b-2's first slice: `parse_uint` is `strconv.ParseUint(s, 10, 64)`, the call
+          `literalStore` makes for a `uint64` field (decode.go:1010-1016), and it is not
+          `parse_int` without a sign — at base 10 Go rejects `-0`, `+5`, every letter and `_`, so
+          those rows answer `(0, syntax)` where `ParseInt` answers `(0, …)`/`(5, …)`. Transcribed
+          from `internal/strconv/atoi.go:47-131` line by line; the one written difference is
+          `checked_add` where Go relies on unsigned wraparound for its `n1 < n` test, because Rust's
+          `+` panics on overflow in a debug build. That second guard is unreachable for base 10 at
+          bitSize 64 — once `n < cutoff`, `n*10 + d` cannot pass `MaxUint64` — so the corpus pins the
+          *first* guard instead, with `18446744073709551620` whose leading 19 digits are exactly
+          `maxUint64/10 + 1`; `n >= cutoff` versus `n > cutoff` is the difference between a range
+          error and Go wrapping the multiply. `strconv.csv` went 248 → 317 rows (65 `parseuint`),
+          the row count is asserted on both sides (`stdlib_corpus.rs`, and
+          `TestRealCorpusShape` in rs05oracle), and four new anchors in `inject.py` cover the four
+          decisions — empty text, the cutoff, the value returned with a range error, letters as
+          digits — all four red on `strconv_rows_match_go` in `/tmp/inj/run36h-targeted.log` (10
+          `gostr.rs` entries in that file-filtered run, 0 green, `tree == backups`, the file
+          byte-identical to `/tmp/inj/snap-run36h`). Ledger: 467 → **471** entries, still 38 files.)
       -> crates/eyves-core/tests/stdlib_corpus.rs over {strconv.csv, gostrings.csv,
          json_marshal.csv}
-         (RS-05a stdlib fixtures, RS-05b-2 widened: 248 + 711 + 146 = 1,105 records.
+         (RS-05a stdlib fixtures, RS-05b-2 widened, RS-04b-2b-2 again: 317 + 711 + 146 = 1,174 records.
           RS-05b-2 added the `formatefloat` op — strconv.FormatFloat(f, 'e', -1, 64) — because
           `json.Marshal` needs it for every magnitude below 1e-6 or at or above 1e21, and Rust's
           `{:e}` differs from Go in two visible ways: it omits the exponent's `+` and it does not

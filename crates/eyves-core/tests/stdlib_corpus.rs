@@ -11,7 +11,7 @@
 //! |---|---:|---|
 //! | `filepath.csv` | 133 | `filepath.Clean`/`IsAbs`/`Join`/`Abs`/`Rel`/`Ext`/`Dir` |
 //! | `netip_prefix.csv` | 29 | `netip.ParsePrefix`/`Masked`/`Contains`/`Addr.String`/`Addr.Zone`/`Is4In6` |
-//! | `strconv.csv` | 248 | `strconv.Atoi`/`ParseInt`/`ParseFloat`/`Itoa`/`FormatFloat` in both `'f'` and `'e'` |
+//! | `strconv.csv` | 317 | `strconv.Atoi`/`ParseInt`/`ParseUint`/`ParseFloat`/`Itoa`/`FormatFloat` in both `'f'` and `'e'` |
 //! | `json_marshal.csv` | 146 | `json.Unmarshal(data,&any)` then `json.Marshal(doc)`, the encoder's raw-byte string arm, and its non-finite refusal |
 //! | `gostrings.csv` | 711 | `strings.TrimSpace`/`EqualFold`, `strings.ToUpper(s) == UPPER`, `utf8.DecodeRune` |
 //!
@@ -198,6 +198,12 @@ fn strconv_rows_match_go() {
                 let (v, e) = gostr::parse_int(&input);
                 (gostr::itoa(v), err_text(e))
             }
+            "parseuint" => {
+                let (v, e) = gostr::parse_uint(&input);
+                // Go's FormatUint(v, 10) and Rust's Display are the same digit string, and the oracle
+                // records the value even on the range rows, where Go hands back MaxUint64.
+                (v.to_string(), err_text(e))
+            }
             "parsefloat" => {
                 let (v, e) = gostr::parse_float(&input);
                 (gostr::format_float_f(v), err_text(e))
@@ -237,7 +243,7 @@ fn strconv_rows_match_go() {
         }
     }
     report("strconv.csv", &failures);
-    assert_eq!(rows.len(), 248, "the recorded corpus moved; regenerate rather than adjust this count");
+    assert_eq!(rows.len(), 317, "the recorded corpus moved; regenerate rather than adjust this count");
 }
 
 /// `gostrings.csv`: the three `strings`/`unicode` calls `internal/config` writes its meta keys with.
