@@ -544,6 +544,7 @@ fn go_quote(s: &str) -> String {
         } else {
             match c {
                 '\u{7}' => out.push_str("\\a"),
+                '\u{8}' => out.push_str("\\b"),
                 '\u{b}' => out.push_str("\\v"),
                 '\u{c}' => out.push_str("\\f"),
                 '\n' => out.push_str("\\n"),
