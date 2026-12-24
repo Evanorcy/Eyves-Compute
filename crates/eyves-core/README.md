@@ -1,0 +1,83 @@
+# eyves-core
+
+The foundation crate of the EyvesCloud v3.6.37 Rust port (upstream snapshot 2026-12-22,
+Apache-2.0). Every other `eyves-*` crate may depend on this one; **this one depends on none
+of them** — rule **RA-1**, asserted by `eyves-execx`'s `gates::core_has_no_internal_dependencies`.
+External dependencies are `serde`, `serde_json` and `getrandom` only.
+
+Provenance for each behaviour, and which of them has a real Go answer on record:
+[`NOTICE`](../../NOTICE) §2 and §6.
+
+## What lives here
+
+44 files / 20,953 source lines. Two groups, and the distinction matters more than the layout:
+
+**Standard-library ports.** Go code in this panel calls these, and the panel's behaviour *is*
+their behaviour, so they are ported as written rather than re-implemented "equivalently":
+
+| module | lines | Go standard |
+|---|---:|---|
+| `gojson/` (`mod`, `scan`, `write`, `token`) | 1,478 | `encoding/json` — decode into `Value`, encode, and the shared syntax walk |
+| `godecode.rs` | 759 | `json.Unmarshal` **into a struct** — field landing, leftovers on mismatch, Go's error sentences |
+| `goenc.rs` | 210 | `json.Marshal` for a **struct** — declaration order, integer exactness, the HTML escaper |
+| `gostr.rs` | 692 | `strconv` |
+| `gostrings.rs` | 589 | `strings` (incl. `ToLower` limited to the closed-form subset — see **RT-46**) |
+| `gourl.rs` | 875 | `net/url` (Go 1.26 host grammar) |
+| `gonetip.rs` | 573 | `net/netip` (`ParsePrefix`, `Masked`, `Contains`) and the `net` split helpers |
+| `gofilepath.rs` | 368 | `path/filepath` |
+| `gob64.rs` / `gohex.rs` | 321 | `encoding/base64` (`StdEncoding`) / `encoding/hex` |
+| `clock.rs` | 461 | the `time` subset the panel depends on, in the microsecond-integer form **A-6** demands |
+
+**Things that are not standard libraries** and are here only because RA-1 forces the crate
+that holds a type every driver must reach to be the bottom crate:
+
+| module | lines | upstream | question |
+|---|---:|---|---|
+| `cfg_model/` (25 files: 8 groups × {`rs`, `_read.rs`, `_fp.rs`} + `mod.rs`) | 13,278 | `internal/config/config.go` — the `EyvescloudConfig` closure, **76 types / 943 fields** | what does one stored document look like, and which bytes does Go write for it |
+| `fingerprint.rs` | 366 | `internal/config/store_fingerprint.go` | does a stored value differ from the one on disk, i.e. will a save rewrite it |
+| `panel_access.rs` | 469 | `internal/config/panel_access.go` (301 lines) | may this peer reach the panel, and which address *is* this peer |
+| `error.rs` | 280 | — | the frozen error envelope (**A-6**) |
+| `ids.rs` | 120 | — | random hex, the virtual-MAC form |
+
+`cfg_model/` and the fixture builder under `tests/cfg_fixture/` are **generated** by
+`gen_cfg_model.py` from one table that also emits the Go builder the oracle calls, so neither
+side hand-typed a field (**RD-20**'s one-standard-one-implementation rule). Regeneration is checked by
+`--check`, not by eye.
+
+`panel_access` arrived from `eyves-configstore` in RS-04b-2a and `gourl` arrived from
+`eyves-auth` in RS-07c; both old paths still resolve as re-exports. Those shells are deleted
+in RS-19, not before — moving a module and rewiring every caller in one commit makes a
+behavioural diff unreviewable (**RD-22②**: a move changes visibility and names only).
+
+## Contract surface
+
+8 corpora under `tests/` (10,760 file lines, header included), replayed by
+`tests/stdlib_corpus.rs` (the stdlib ports) and `tests/cfg_model_corpus.rs` (the generated
+model). Every one of them is written by a real `TestReal*` in
+`/tmp/eyves-impl/refbackend` (`internal/rs04oracle`, `internal/rs05oracle`,
+`internal/config/rustoracle_model*_test.go`, `rustoracle_fingerprint_test.go`) —
+**RT-24**: a corpus produced with `EYVES_RS_GENERATE=1` is not evidence until the same file
+also passes in *check* mode, without that variable, against a second run of Go.
+
+The headline rows: `cfg_fingerprint.csv` 5,095 (76 structs hashed whole + 943 fields
+separately), `cfg_model_read.csv` 3,800, `cfg_model.csv` 380 write rows, `gostrings.csv` 852,
+`strconv.csv` 317. `cfg_model.csv` and `cfg_fingerprint.csv` are **two different standards over
+the same structs** — declaration-order JSON bytes versus `reflect.Kind`-grouped hashing — so
+both are pinned; RD-20 forbids two implementations of one standard, not one implementation of
+two standards.
+
+## What is *not* pinned here
+
+RD-25: Go's Unicode case tables are ported only as far as a closed-form scan of every code
+point justified (`RT-46`), so a `version.Repo` containing a cased non-ASCII letter is a known
+divergence rather than a supported case. RT-45's `fmt.Sprintf("%v", …)` arm for a decoded
+`interface{}` is deliberately not ported at all. `NOTICE` §6 lists this crate's open risks.
+
+## Ground rules for adding to this crate
+
+- One module per standard library, and no module answering two of them (`RD-20`, and the
+  reason `gonetip` was split out of `gourl`).
+- No dependency on any `eyves-*` crate, ever (`RA-1`). If a type here needs one, the type
+  moves *down*, it does not pull the edge up.
+- `tests/*.csv` and the oracle change together; the row counts are asserted in the replay, so
+  a corpus that silently shrinks fails rather than lowering a pass rate (`RT-28`).

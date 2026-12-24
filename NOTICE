@@ -1303,6 +1303,19 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   Apache License 2.0 as part of the derivative work; no separate grant is
   made.
 
+  The same applies to the seven per-crate README.md files added under gate
+  C-98 (crates/eyves-core, eyves-auth, eyves-configstore, eyves-http,
+  eyves-db, eyves-execx, apps/panel-web), written 2026-12-24. They are
+  original prose describing which upstream Go package each module came from,
+  the measured line counts, and what the differential surface for that crate
+  is. Every number in them was measured on that date (wc -l, a csv parse of
+  the corpus, or the recorded cargo test output) rather than recalled, because
+  a maintenance document that drifts from the tree is worse than none - three
+  figures in the eyves-core draft were corrected that way before commit
+  (gojson 1,478 not 3,946; cfg_model 13,278 not 16,810; the rule cited is
+  RD-20, not RD-17). The READMEs are not evidence of parity: the evidence is
+  the corpora and the Go oracles they replay, listed in section 6.
+
 3. Licence text
 ---------------
   Licensed under the Apache License, Version 2.0 (the "License"); you may not
