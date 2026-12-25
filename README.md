@@ -88,14 +88,17 @@ file inside the Go tree that produced it. The offline case is the normal one her
 and `cargo build --offline` both succeed on the build host, which is why the pinned versions in
 `Cargo.toml` are written with `=`.
 
-One caveat, recorded rather than tidied away (**RT-52**): the harnesses for 76 of the 78 corpus
+One caveat, recorded rather than tidied away (**RT-52**): the harnesses for 76 of the 81 corpus
 files lived in a scratch copy of the backend under `/tmp`, and that tree is gone — so those fixtures
-still replay, but they cannot be regenerated on this host without re-authoring their oracle. The two
-surviving generators are committed under [`tools/oracles/`](tools/oracles/README.md) — RS-08a's
-`subpath_oracle_test.go`, which has to be copied into the upstream tree because the helpers it calls
-are unexported, and RS-07g's `sniff/`, which is a separate module that needs nothing but the pinned
-toolchain because `http.DetectContentType` is exported. The rule going forward is that a generator is
-committed before the corpus it writes.
+still replay, but they cannot be regenerated on this host without re-authoring their oracle. What is
+committed under [`tools/oracles/`](tools/oracles/README.md) is four generators covering the other
+five corpora — `subpath_oracle_test.go`, which has to be copied into the upstream tree because the
+helpers it calls are unexported, and `sniff/`, `servecontent/` and `textproto/`, which are separate
+modules needing nothing but the pinned toolchain because the surface they probe is exported — plus two
+auditors that read *declarations* rather than answers (**RT-53**): `cfgschema`, which re-derives the
+whole `EyvescloudConfig` closure from the pinned source, and `citeaudit`, which resolves every Go
+citation in this workspace against it. The rule going forward is that a generator is committed before
+the corpus it writes.
 
 ## What is deliberately not here yet
 
