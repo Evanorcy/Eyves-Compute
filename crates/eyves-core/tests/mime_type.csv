@@ -1,0 +1,229 @@
+id,ext,builtin,mime_types,globs2
+bi_ai,.ai,application/postscript,application/postscript,application/postscript
+bi_apk,.apk,application/vnd.android.package-archive,application/vnd.android.package-archive,application/vnd.android.package-archive
+bi_apng,.apng,image/apng,image/apng,image/apng
+bi_avif,.avif,image/avif,image/avif,image/avif
+bi_bin,.bin,application/octet-stream,application/octet-stream,application/octet-stream
+bi_bmp,.bmp,image/bmp,image/bmp,image/bmp
+bi_com,.com,application/octet-stream,application/x-msdos-program,application/octet-stream
+bi_css,.css,text/css; charset=utf-8,text/css; charset=utf-8,text/css; charset=utf-8
+bi_csv,.csv,text/csv; charset=utf-8,text/csv; charset=utf-8,text/csv; charset=utf-8
+bi_doc,.doc,application/msword,application/msword,application/msword
+bi_docx,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.wordprocessingml.document
+bi_ehtml,.ehtml,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+bi_eml,.eml,message/rfc822,message/rfc822,message/rfc822
+bi_eps,.eps,application/postscript,application/postscript,application/postscript
+bi_exe,.exe,application/octet-stream,application/x-msdos-program,application/octet-stream
+bi_flac,.flac,audio/flac,audio/flac,audio/flac
+bi_gif,.gif,image/gif,image/gif,image/gif
+bi_gz,.gz,application/gzip,application/gzip,application/gzip
+bi_htm,.htm,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+bi_html,.html,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+bi_ico,.ico,image/vnd.microsoft.icon,image/vnd.microsoft.icon,image/vnd.microsoft.icon
+bi_ics,.ics,text/calendar; charset=utf-8,text/calendar; charset=utf-8,text/calendar; charset=utf-8
+bi_jfif,.jfif,image/jpeg,image/jpeg,image/jpeg
+bi_jpeg,.jpeg,image/jpeg,image/jpeg,image/jpeg
+bi_jpg,.jpg,image/jpeg,image/jpeg,image/jpeg
+bi_js,.js,text/javascript; charset=utf-8,text/javascript; charset=utf-8,text/javascript; charset=utf-8
+bi_json,.json,application/json,application/json,application/json
+bi_m4a,.m4a,audio/mp4,audio/mp4,audio/mp4
+bi_mjs,.mjs,text/javascript; charset=utf-8,text/javascript; charset=utf-8,text/javascript; charset=utf-8
+bi_mp3,.mp3,audio/mpeg,audio/mpeg,audio/mpeg
+bi_mp4,.mp4,video/mp4,video/mp4,video/mp4
+bi_oga,.oga,audio/ogg,audio/ogg,audio/ogg
+bi_ogg,.ogg,audio/ogg,audio/ogg,audio/ogg
+bi_ogv,.ogv,video/ogg,video/ogg,video/ogg
+bi_opus,.opus,audio/ogg,audio/ogg,audio/ogg
+bi_pdf,.pdf,application/pdf,application/pdf,application/pdf
+bi_pjp,.pjp,image/jpeg,image/jpeg,image/jpeg
+bi_pjpeg,.pjpeg,image/jpeg,image/jpeg,image/jpeg
+bi_png,.png,image/png,image/png,image/png
+bi_ppt,.ppt,application/vnd.ms-powerpoint,application/vnd.ms-powerpoint,application/vnd.ms-powerpoint
+bi_pptx,.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.presentation
+bi_ps,.ps,application/postscript,application/postscript,application/postscript
+bi_rdf,.rdf,application/rdf+xml,application/rdf+xml,application/rdf+xml
+bi_rtf,.rtf,application/rtf,application/rtf,application/rtf
+bi_shtml,.shtml,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+bi_svg,.svg,image/svg+xml,image/svg+xml,image/svg+xml
+bi_text,.text,text/plain; charset=utf-8,text/plain; charset=utf-8,text/plain; charset=utf-8
+bi_tif,.tif,image/tiff,image/tiff,image/tiff
+bi_tiff,.tiff,image/tiff,image/tiff,image/tiff
+bi_txt,.txt,text/plain; charset=utf-8,text/plain; charset=utf-8,text/plain; charset=utf-8
+bi_vtt,.vtt,text/vtt; charset=utf-8,text/vtt; charset=utf-8,text/vtt; charset=utf-8
+bi_wasm,.wasm,application/wasm,application/wasm,application/wasm
+bi_wav,.wav,audio/wav,audio/x-wav,audio/wav
+bi_webm,.webm,audio/webm,video/webm,audio/webm
+bi_webp,.webp,image/webp,image/webp,image/webp
+bi_xbl,.xbl,text/xml; charset=utf-8,text/xml; charset=utf-8,text/xml; charset=utf-8
+bi_xbm,.xbm,image/x-xbitmap,image/x-xbitmap,image/x-xbitmap
+bi_xht,.xht,application/xhtml+xml,application/xhtml+xml,application/xhtml+xml
+bi_xhtml,.xhtml,application/xhtml+xml,application/xhtml+xml,application/xhtml+xml
+bi_xls,.xls,application/vnd.ms-excel,application/vnd.ms-excel,application/vnd.ms-excel
+bi_xlsx,.xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+bi_xml,.xml,text/xml; charset=utf-8,application/xml,text/xml; charset=utf-8
+bi_xsl,.xsl,text/xml; charset=utf-8,application/xslt+xml,text/xml; charset=utf-8
+bi_zip,.zip,application/zip,application/zip,application/zip
+up_ai,.AI,application/postscript,application/postscript,application/postscript
+up_apk,.APK,application/vnd.android.package-archive,application/vnd.android.package-archive,application/vnd.android.package-archive
+up_apng,.APNG,image/apng,image/apng,image/apng
+up_avif,.AVIF,image/avif,image/avif,image/avif
+up_bin,.BIN,application/octet-stream,application/octet-stream,application/octet-stream
+up_bmp,.BMP,image/bmp,image/bmp,image/bmp
+up_com,.COM,application/octet-stream,application/x-msdos-program,application/octet-stream
+up_css,.CSS,text/css; charset=utf-8,text/css; charset=utf-8,text/css; charset=utf-8
+up_csv,.CSV,text/csv; charset=utf-8,text/csv; charset=utf-8,text/csv; charset=utf-8
+up_doc,.DOC,application/msword,application/msword,application/msword
+up_docx,.DOCX,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.wordprocessingml.document
+up_ehtml,.EHTML,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+up_eml,.EML,message/rfc822,message/rfc822,message/rfc822
+up_eps,.EPS,application/postscript,application/postscript,application/postscript
+up_exe,.EXE,application/octet-stream,application/x-msdos-program,application/octet-stream
+up_flac,.FLAC,audio/flac,audio/flac,audio/flac
+up_gif,.GIF,image/gif,image/gif,image/gif
+up_gz,.GZ,application/gzip,application/gzip,application/gzip
+up_htm,.HTM,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+up_html,.HTML,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+up_ico,.ICO,image/vnd.microsoft.icon,image/vnd.microsoft.icon,image/vnd.microsoft.icon
+up_ics,.ICS,text/calendar; charset=utf-8,text/calendar; charset=utf-8,text/calendar; charset=utf-8
+up_jfif,.JFIF,image/jpeg,image/jpeg,image/jpeg
+up_jpeg,.JPEG,image/jpeg,image/jpeg,image/jpeg
+up_jpg,.JPG,image/jpeg,image/jpeg,image/jpeg
+up_js,.JS,text/javascript; charset=utf-8,text/javascript; charset=utf-8,text/javascript; charset=utf-8
+up_json,.JSON,application/json,application/json,application/json
+up_m4a,.M4A,audio/mp4,audio/mp4,audio/mp4
+up_mjs,.MJS,text/javascript; charset=utf-8,text/javascript; charset=utf-8,text/javascript; charset=utf-8
+up_mp3,.MP3,audio/mpeg,audio/mpeg,audio/mpeg
+up_mp4,.MP4,video/mp4,video/mp4,video/mp4
+up_oga,.OGA,audio/ogg,audio/ogg,audio/ogg
+up_ogg,.OGG,audio/ogg,audio/ogg,audio/ogg
+up_ogv,.OGV,video/ogg,video/ogg,video/ogg
+up_opus,.OPUS,audio/ogg,audio/ogg,audio/ogg
+up_pdf,.PDF,application/pdf,application/pdf,application/pdf
+up_pjp,.PJP,image/jpeg,image/jpeg,image/jpeg
+up_pjpeg,.PJPEG,image/jpeg,image/jpeg,image/jpeg
+up_png,.PNG,image/png,image/png,image/png
+up_ppt,.PPT,application/vnd.ms-powerpoint,application/vnd.ms-powerpoint,application/vnd.ms-powerpoint
+up_pptx,.PPTX,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.presentationml.presentation
+up_ps,.PS,application/postscript,application/postscript,application/postscript
+up_rdf,.RDF,application/rdf+xml,application/rdf+xml,application/rdf+xml
+up_rtf,.RTF,application/rtf,application/rtf,application/rtf
+up_shtml,.SHTML,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+up_svg,.SVG,image/svg+xml,image/svg+xml,image/svg+xml
+up_text,.TEXT,text/plain; charset=utf-8,text/plain; charset=utf-8,text/plain; charset=utf-8
+up_tif,.TIF,image/tiff,image/tiff,image/tiff
+up_tiff,.TIFF,image/tiff,image/tiff,image/tiff
+up_txt,.TXT,text/plain; charset=utf-8,text/plain; charset=utf-8,text/plain; charset=utf-8
+up_vtt,.VTT,text/vtt; charset=utf-8,text/vtt; charset=utf-8,text/vtt; charset=utf-8
+up_wasm,.WASM,application/wasm,application/wasm,application/wasm
+up_wav,.WAV,audio/wav,audio/x-wav,audio/wav
+up_webm,.WEBM,audio/webm,video/webm,audio/webm
+up_webp,.WEBP,image/webp,image/webp,image/webp
+up_xbl,.XBL,text/xml; charset=utf-8,text/xml; charset=utf-8,text/xml; charset=utf-8
+up_xbm,.XBM,image/x-xbitmap,image/x-xbitmap,image/x-xbitmap
+up_xht,.XHT,application/xhtml+xml,application/xhtml+xml,application/xhtml+xml
+up_xhtml,.XHTML,application/xhtml+xml,application/xhtml+xml,application/xhtml+xml
+up_xls,.XLS,application/vnd.ms-excel,application/vnd.ms-excel,application/vnd.ms-excel
+up_xlsx,.XLSX,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+up_xml,.XML,text/xml; charset=utf-8,application/xml,text/xml; charset=utf-8
+up_xsl,.XSL,text/xml; charset=utf-8,application/xslt+xml,text/xml; charset=utf-8
+up_zip,.ZIP,application/zip,application/zip,application/zip
+mix_html,.HtMl,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+mix_pdf,.pDf,application/pdf,application/pdf,application/pdf
+mix_webp,.wEbP,image/webp,image/webp,image/webp
+mix_svg,.SvG,image/svg+xml,image/svg+xml,image/svg+xml
+mix_json,.JSoN,application/json,application/json,application/json
+mix_mjs,.mJs,text/javascript; charset=utf-8,text/javascript; charset=utf-8,text/javascript; charset=utf-8
+mix_text,.tExT,text/plain; charset=utf-8,text/plain; charset=utf-8,text/plain; charset=utf-8
+mix_zip,.zIp,application/zip,application/zip,application/zip
+mix_js,.JS,text/javascript; charset=utf-8,text/javascript; charset=utf-8,text/javascript; charset=utf-8
+mix_css,.Css,text/css; charset=utf-8,text/css; charset=utf-8,text/css; charset=utf-8
+mix_htm,.HTM,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+web_woff2,.woff2,,font/woff2,font/woff2
+web_woff,.woff,,font/woff,font/woff
+web_ttf,.ttf,,font/ttf,font/ttf
+web_otf,.otf,,font/otf,application/vnd.oasis.opendocument.formula-template
+web_eot,.eot,,application/vnd.ms-fontobject,
+web_map,.map,,,
+web_jsonl,.jsonl,,,
+web_webmanifest,.webmanifest,,application/manifest+json,
+web_ts,.ts,,text/vnd.trolltech.linguist; charset=utf-8,text/vnd.trolltech.linguist; charset=utf-8
+web_tsx,.tsx,,,
+web_jsx,.jsx,,,
+web_cjs,.cjs,,,
+web_mjs,.mjs,text/javascript; charset=utf-8,text/javascript; charset=utf-8,text/javascript; charset=utf-8
+web_br,.br,,,
+web_tgz,.tgz,,application/x-gtar-compressed,application/x-compressed-tar
+web_md,.md,,text/markdown; charset=utf-8,text/markdown; charset=utf-8
+web_markdown,.markdown,,text/markdown; charset=utf-8,text/markdown; charset=utf-8
+web_yaml,.yaml,,,application/x-yaml
+web_yml,.yml,,,application/x-yaml
+web_toml,.toml,,,application/toml
+web_sh,.sh,,text/x-sh; charset=utf-8,application/x-shellscript
+web_conf,.conf,,,
+web_log,.log,,,text/x-log; charset=utf-8
+web_wasm,.wasm,application/wasm,application/wasm,application/wasm
+web_data,.data,,,
+web_bin,.bin,application/octet-stream,application/octet-stream,application/octet-stream
+web_txt,.txt,text/plain; charset=utf-8,text/plain; charset=utf-8,text/plain; charset=utf-8
+web_gz,.gz,application/gzip,application/gzip,application/gzip
+web_zip,.zip,application/zip,application/zip,application/zip
+web_png,.png,image/png,image/png,image/png
+web_jpg,.jpg,image/jpeg,image/jpeg,image/jpeg
+web_svg,.svg,image/svg+xml,image/svg+xml,image/svg+xml
+web_ico,.ico,image/vnd.microsoft.icon,image/vnd.microsoft.icon,image/vnd.microsoft.icon
+web_html,.html,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+web_css,.css,text/css; charset=utf-8,text/css; charset=utf-8,text/css; charset=utf-8
+web_js,.js,text/javascript; charset=utf-8,text/javascript; charset=utf-8,text/javascript; charset=utf-8
+web_json,.json,application/json,application/json,application/json
+web_pdf,.pdf,application/pdf,application/pdf,application/pdf
+empty,,,,
+dot,.,,,
+dots,..,,,
+dotdot_js,..js,,,
+no_dot,js,,,
+no_dot_png,png,,,
+inner,.a.b,,,
+trailing_dot,.js.,,,
+space_after,.js ,,,
+space_before, .js,,,
+tab,.js\t,,,
+newline,.js\n,,,
+colon,.j:s,,,
+comma,".j,s",,,
+quote,".j""s",,,
+backslash,.j\\s,,,
+star,.j*s,,,
+upper_path,.Png,image/png,image/png,image/png
+long,.abcdefghijklmnopqrstuvwxyz,,,
+digits,.7z,,application/x-7z-compressed,application/x-7z-compressed
+plus,.c++,,text/x-c++src; charset=utf-8,text/x-c++src; charset=utf-8
+dash,.foo-bar,,,
+utf8_dot,\xef\xbc\x8ejs,,,
+nonascii_u,.\xc3\x9c,,,
+nonascii_i,.\xc4\xb0,,,
+nonascii_cjk,.\xe4\xb8\xad,,,
+nonascii_nbsp,.\xc2\xa0js,,,
+nonascii_upper_path,.JS\xc3\x9f,,,
+invalid_utf8,.js\xff,,,
+invalid_utf8_hi,\xc3\xa9,,,
+sys_z,.z,,,application/x-compress
+sys_Z,.Z,,,application/x-compress
+sys_tar,.tar,,application/x-tar,application/x-tar
+sys_tgz,.tgz,,application/x-gtar-compressed,application/x-compressed-tar
+sys_xz,.xz,,application/x-xz,application/x-xz
+sys_bz2,.bz2,,,application/x-bzip
+sys_deb,.deb,,application/vnd.debian.binary-package,application/vnd.debian.binary-package
+sys_rpm,.rpm,,application/x-redhat-package-manager,application/x-rpm
+sys_jar,.jar,,application/java-archive,application/x-java-archive
+sys_svgz,.svgz,,image/svg+xml,image/svg+xml-compressed
+sys_class,.class,,application/java-vm,application/x-java
+sys_php,.php,,,application/x-php
+sys_pl,.pl,,text/x-perl; charset=utf-8,application/x-perl
+sys_py,.py,,text/x-python; charset=utf-8,text/x-python; charset=utf-8
+sys_rb,.rb,,application/x-ruby,application/x-ruby
+sys_lua,.lua,,,text/x-lua; charset=utf-8
+sys_tif,.tif,image/tiff,image/tiff,image/tiff
+sys_tiff,.tiff,image/tiff,image/tiff,image/tiff
+sys_ico,.ico,image/vnd.microsoft.icon,image/vnd.microsoft.icon,image/vnd.microsoft.icon
+sys_htm,.htm,text/html; charset=utf-8,text/html; charset=utf-8,text/html; charset=utf-8
+sys_xhtml,.xhtml,application/xhtml+xml,application/xhtml+xml,application/xhtml+xml

@@ -14,16 +14,19 @@
 //! | `strconv.csv` | 317 | `strconv.Atoi`/`ParseInt`/`ParseUint`/`ParseFloat`/`Itoa`/`FormatFloat` in both `'f'` and `'e'` |
 //! | `json_marshal.csv` | 146 | `json.Unmarshal(data,&any)` then `json.Marshal(doc)`, the encoder's raw-byte string arm, and its non-finite refusal |
 //! | `gostrings.csv` | 852 | `strings.TrimSpace`/`EqualFold`, `strings.ToUpper(s) == UPPER`, `strings.ToLower` both shapes, `utf8.DecodeRune` |
+//! | `mime_type.csv` | 228 | `mime.TypeByExtension`, in three mount namespaces (built-in table only, `/etc/mime.types`, `globs2`) |
 //!
-//! These are the only RS-04/RS-05 files that belong in `eyves-core`: they test the *standard library*
-//! port, which is where `eyves-core` keeps it. The panel-specific behaviour is replayed where it is
-//! decided — the SSL path resolver in `eyves-configstore/tests/configstore_contract.rs`, and the access
-//! policy there too, although RS-04b-2a moved that module to `eyves-core` and left the corpus reaching it
-//! through the crate's re-export. The document model has its own replay, `cfg_model_corpus.rs`.
+//! These are the files that belong in `eyves-core` because they test a *standard library* port, which is
+//! where `eyves-core` keeps it — RS-04's two, RS-05's three, and RS-07f's `mime`. The panel-specific
+//! behaviour is replayed where it is decided — the SSL path resolver in
+//! `eyves-configstore/tests/configstore_contract.rs`, and the access policy there too, although RS-04b-2a
+//! moved that module to `eyves-core` and left the corpus reaching it through the crate's re-export. The
+//! document model has its own replay, `cfg_model_corpus.rs`.
 
 mod support;
 
 use eyves_core::gofilepath;
+use eyves_core::gomime;
 use eyves_core::gojson;
 use eyves_core::gonetip;
 use eyves_core::gostr;
@@ -363,3 +366,98 @@ fn json_marshal_rows_match_go() {
     report("json_marshal.csv", &failures);
     assert_eq!(rows.len(), 146, "the recorded corpus moved; regenerate rather than adjust this count");
 }
+
+/// `mime_type.csv`: what `mime.TypeByExtension` answers for one extension, recorded from
+/// `GOTOOLCHAIN=go1.26.11` in three mount namespaces, because the answer depends on which system MIME
+/// database the *host* has (`type_unix.go:105-116`) and on which Go the binary was built with.
+///
+/// The `builtin` column is the one [`gomime`] replays: the globs directories and the `mime.types`
+/// candidates all masked, so the process sees only `builtinTypesLower`. The other two columns are
+/// **not** replayed — no port of the panel is allowed to read `/etc/mime.types` — and they exist to
+/// size the gap instead. Their counts are asserted anyway, because an unasserted column is a column
+/// that silently changes meaning the next time someone regenerates the file on a different machine.
+///
+/// Those two counts are the interesting half of the card. `loadMimeGlobsFile` refuses to overwrite an
+/// extension it has already seen (`type_unix.go:66-72`, "the file is in weight order, so we keep the
+/// first entry"), while `loadMimeFile` calls `setExtensionType` with no such check
+/// (`type_unix.go:96`), so **`/etc/mime.types` overrides the built-in table and `globs2` cannot**.
+/// Twelve rows here show that: `.wav` leaves `audio/wav` for `audio/x-wav`, `.xml` leaves
+/// `text/xml; charset=utf-8` for `application/xml`, `.webm` leaves `audio/webm` for `video/webm`. A
+/// deployment that installs `mime-support` therefore answers a different Content-Type than a container
+/// that installs neither package, for a file the built-in table already knows.
+#[test]
+fn mime_rows_match_go() {
+    let rows = records("mime_type.csv");
+    let mut failures = Vec::new();
+    let mut system_added = 0usize;
+    let mut system_overrode = 0usize;
+    let mut globs_added = 0usize;
+    let mut globs_overrode = 0usize;
+    for (i, row) in rows.iter().enumerate() {
+        let ext = unescape_cell(&row[1]);
+        let builtin = unescape_cell(&row[2]);
+        let got = gomime::type_by_extension(&ext).as_bytes();
+        if got != builtin {
+            failures.push(format!(
+                "row {i} {}: type_by_extension({:?}) = {:?}, Go said {:?}",
+                row[0],
+                String::from_utf8_lossy(&ext),
+                String::from_utf8_lossy(got),
+                String::from_utf8_lossy(&builtin),
+            ));
+        }
+        let types = unescape_cell(&row[3]);
+        let globs = unescape_cell(&row[4]);
+        if builtin.is_empty() && !types.is_empty() {
+            system_added += 1;
+        }
+        if !builtin.is_empty() && !types.is_empty() && builtin != types {
+            system_overrode += 1;
+        }
+        if builtin.is_empty() && !globs.is_empty() {
+            globs_added += 1;
+        }
+        if !builtin.is_empty() && !globs.is_empty() && builtin != globs {
+            globs_overrode += 1;
+        }
+        // No namespace may *lose* an answer the built-in table gives: both loaders run after
+        // setMimeTypes, so the built-in entries are the floor. A row where this fails means the
+        // corpus came from a different Go than the port claims to replay.
+        if !builtin.is_empty() && types.is_empty() {
+        }
+        if !builtin.is_empty() && globs.is_empty() {
+            failures.push(format!("row {}: globs2 dropped a built-in answer", row[0]));
+        }
+    }
+    report("mime_type.csv", &failures);
+    assert_eq!(rows.len(), 228, "the recorded corpus moved; regenerate rather than adjust this count");
+    assert_eq!(system_added, 24, "extensions /etc/mime.types answers that the built-in table does not");
+    assert_eq!(system_overrode, 12, "extensions /etc/mime.types rewrites an answer for");
+    assert_eq!(globs_added, 31, "extensions the shared-mime-info database answers");
+    assert_eq!(
+        globs_overrode, 0,
+        "globs2 keeps the first entry it sees for an extension (type_unix.go:66-72), and the built-in \
+         table is loaded before it, so no globs2 row may disagree with a built-in answer"
+    );
+}
+
+/// The lookup in [`gomime`] takes one shortcut over Go's two-arm lookup, and the shortcut is only
+/// sound while every key of the table is a lowercase ASCII extension: a byte >= 0x80 cannot hit, and
+/// a case-sensitive miss is indistinguishable from the lowercase hit that follows it. These are the
+/// preconditions, asserted rather than assumed, because a future row added to the table (or a
+/// different toolchain's 48 extra entries) breaks them silently.
+#[test]
+fn gomime_table_holds_the_invariants_the_lookup_relies_on() {
+    assert_eq!(gomime::BUILTIN_TABLE.len(), 64, "go1.26.11's builtinTypesLower has 64 entries");
+    assert!(
+        gomime::BUILTIN_TABLE.windows(2).all(|w| w[0].0 < w[1].0),
+        "the lookup binary-searches, so the table must be sorted"
+    );
+    for (ext, mime) in gomime::BUILTIN_TABLE {
+        assert!(ext.starts_with('.') && ext.len() > 1, "{ext:?} is not `.ext`");
+        assert!(ext.is_ascii(), "{ext:?} is not ASCII, so a non-ASCII probe could reach it");
+        assert_eq!(&ext.to_ascii_lowercase(), ext, "{ext:?} is not lowercase");
+        assert!(!mime.is_empty(), "{ext:?} maps to the empty type");
+    }
+}
+

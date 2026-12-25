@@ -1348,9 +1348,10 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (75 corpus files, 29,717 lines, counted 2026-12-25; 41 of
+  eyves-impl/refbackend (76 corpus files, 29,946 lines, counted 2026-12-25; 41 of
   those lines are `embed_select.csv` rows whose oracle is `go build` on this
-  host, not a file in that tree - see §6).
+  host and 228 are `mime_type.csv` rows whose oracle is `go run` in a mount
+  namespace, neither of them a file in that tree - see §6).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1442,25 +1443,70 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        (RT-51), and `updated_at` is dropped from every input map
                        and marked `ts` in every output map (RT-48 again).
     internal/api       origins.go, session_cookie.go, rbac.go, the JWT/session
-                       claims path of auth.go, ratelimit.go   (9,696 lines in
-                       eyves-auth)
+                       claims path of auth.go, ratelimit.go
     internal/{sts,kms,license,rbac,apiratelimit}  whole-package surfaces
     internal/server    setupRoutes as the Go 1.26 ServeMux sees it (all 341
                        registrations), the request-line adapter, the HTTPS 301,
                        the two refusal shapes, sslEnabled, clientAddress
-                       (3,862 lines in eyves-http)
     Go stdlib ported here  net/url, net, net/netip, net/http (Cookie, ServeMux,
                        ReadRequest), encoding/json (decode *and* encode),
                        encoding/base64, encoding/hex, strconv, strings, unicode,
-                       unicode/utf8, path/filepath, time (RFC3339), and the
-                       AES-GCM / ed25519 agreement between `ring` and Go
-                       (1,577 lines in eyves-core). `strings.ToLower` joined that
-                       list in RS-05b-3-n: `gostrings.csv` went 711 -> 852 rows, of
+                       unicode/utf8, path/filepath, mime (`TypeByExtension`),
+                       time (RFC3339), and the AES-GCM / ed25519 agreement
+                       between `ring` and Go. The parenthetical line counts that
+                       used to close these entries no longer reconcile with any
+                       measurement reproducible from the tree, so they are
+                       replaced by their definition: `crates/*/src/*.rs`, counted
+                       2026-12-25 - eyves-core 21,120 (of which 6,490 are
+                       standard-library ports), eyves-auth 4,303, eyves-http
+                       4,981. `strings.ToLower` joined that list in RS-05b-3-n:
+                       `gostrings.csv` went 711 -> 852 rows, of
                        which 21 materialise the lowered bytes (including one
                        U+FFFD per ill-formed byte, as Go's `Map` emits them) and
                        120 answer `ToLower(s) == target` for five ASCII targets.
                        The subset is exact by RD-25's closed form, not by taste -
                        see RT-46 for the one shape it cannot answer.
+                       `mime` joined it in RS-07f, and it is the one entry whose
+                       answer is not a property of Go alone. `mime_type.csv`
+                       carries 228 rows x 3 columns, recorded by running a
+                       31-line `main.go` - base64 probes in on stdin, one line
+                       out per probe as `probe<TAB>mime.TypeByExtension(probe)` -
+                       in three mount namespaces, because `initMime` augments the
+                       built-in table from the host at process start
+                       (`type.go:140`, `type_unix.go:105-116`).
+                       `gomime.rs` replays the masked column - 64 entries,
+                       go1.26.11's, since `backend/go.mod:3` names that
+                       toolchain; go1.25.0 ships 16 and 107 of the 228 rows move
+                       between the two - and the other two columns are held by
+                       their asserted counts, which is where the finding is:
+                       `loadMimeGlobsFile` refuses to overwrite an extension the
+                       table already has (`type_unix.go:66-72`) while
+                       `loadMimeFile` calls `setExtensionType` with no such check
+                       (`type_unix.go:96`), so `globs2` adds 31 extensions and
+                       rewrites none while `/etc/mime.types` adds 24 and
+                       **rewrites 12** - `.wav` to `audio/x-wav`, `.xml` to
+                       `application/xml`, `.webm` to `video/webm`. What
+                       `Content-Type` a browser sees for a file the standard
+                       library already knows therefore depends on which mime
+                       package the deployment host installed. The port declines
+                       that dependence and reads no files; the two columns are
+                       the evidence that the decline costs something real. The
+                       namespace recipe has one trap worth writing down, because
+                       getting it wrong silently produces the wrong column:
+                       `initMimeUnix` stops at the first globs file it can *open*
+                       (`type_unix.go:106-110`), so shadowing
+                       `/usr/share/mime/globs2` with `/dev/null` yields an
+                       empty-but-readable file, the
+                       loader returns nil, and the `mime.types` fallback never
+                       runs - the `mime_types` column would then be a second copy
+                       of `builtin` and look plausible. The globs *directories*
+                       are masked with `mount -t tmpfs` instead, and only
+                       `/etc/mime.types` is masked with `/dev/null`. Each column
+                       was produced by two runs whose output was compared: RT-50
+                       states that rule for sequence-valued cells, and here it
+                       guards a different thing, namely that an answer comes from
+                       the toolchain rather than from host state that happens to
+                       be stable between one invocation and the next.
 
   Not pinned - no differential evidence exists for these yet
     internal/api      87,738 non-test lines / 168 files. Only the routing layer
@@ -1569,9 +1615,16 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                       offline registry, so the decision is corrected to
                       `build.rs` + `include_bytes!`. `whmcs`'s
                       `//go:embed module` stays out of scope with the rest of
-                      billing (§4), and `mime.TypeByExtension` / the
-                      `Content-Type` half of `serveSPAIndex` is the next card
-                      (RS-07f), also unpinned until then.
+                      billing (§4). `mime.TypeByExtension` was the other half of
+                      that sentence and is no longer unpinned (RS-07f, §6
+                      "pinned"); what is left unpinned on this card is the
+                      caller, not the lookup: `serveContent` only consults the
+                      extension and falls back to 512 bytes of
+                      `DetectContentType` when it answers nothing
+                      (`fs.go:288-301`), so `.woff2` - absent from every
+                      built-in table - is still an unanswered question, and
+                      until it is ported no caller may compose the two and call
+                      the result upstream's `Content-Type`.
 
   Gaps that no corpus can close on this machine, recorded rather than hidden
     RT-1   the generated schema has never been executed against a real

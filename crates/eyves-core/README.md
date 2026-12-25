@@ -10,7 +10,7 @@ Provenance for each behaviour, and which of them has a real Go answer on record:
 
 ## What lives here
 
-44 files / 20,953 source lines. Two groups, and the distinction matters more than the layout:
+45 files / 21,120 source lines. Two groups, and the distinction matters more than the layout:
 
 **Standard-library ports.** Go code in this panel calls these, and the panel's behaviour *is*
 their behaviour, so they are ported as written rather than re-implemented "equivalently":
@@ -25,6 +25,7 @@ their behaviour, so they are ported as written rather than re-implemented "equiv
 | `gourl.rs` | 875 | `net/url` (Go 1.26 host grammar) |
 | `gonetip.rs` | 573 | `net/netip` (`ParsePrefix`, `Masked`, `Contains`) and the `net` split helpers |
 | `gofilepath.rs` | 368 | `path/filepath` |
+| `gomime.rs` | 164 | `mime` — `TypeByExtension` over go1.26.11's 64-entry built-in table, and *only* that table |
 | `gob64.rs` / `gohex.rs` | 321 | `encoding/base64` (`StdEncoding`) / `encoding/hex` |
 | `clock.rs` | 461 | the `time` subset the panel depends on, in the microsecond-integer form **A-6** demands |
 
@@ -51,13 +52,26 @@ behavioural diff unreviewable (**RD-22②**: a move changes visibility and names
 
 ## Contract surface
 
-8 corpora under `tests/` (10,760 file lines, header included), replayed by
+9 corpora under `tests/` (10,989 file lines, header included), replayed by
 `tests/stdlib_corpus.rs` (the stdlib ports) and `tests/cfg_model_corpus.rs` (the generated
 model). Every one of them is written by a real `TestReal*` in
 `/tmp/eyves-impl/refbackend` (`internal/rs04oracle`, `internal/rs05oracle`,
 `internal/config/rustoracle_model*_test.go`, `rustoracle_fingerprint_test.go`) —
 **RT-24**: a corpus produced with `EYVES_RS_GENERATE=1` is not evidence until the same file
 also passes in *check* mode, without that variable, against a second run of Go.
+
+`mime_type.csv` (228 rows) is the exception, and deliberately so: `mime.TypeByExtension` is
+resolved at *runtime* from files under `/usr/share/mime` and `/etc`, so no `_test.go` can pin
+one answer for every host. Its oracle is a 31-line `main.go` — read base64 probes from stdin,
+print `probe<TAB>mime.TypeByExtension(probe)` — run three times in three mount namespaces
+(built-ins only, `/etc/mime.types`, unmasked), which is what makes the three columns mean
+different things rather than the same thing three times. The port replays the masked column
+and asserts the other two's counts, because the interesting fact is asymmetric: `globs2` can
+only *add* extensions while `/etc/mime.types` also *rewrites* twelve of them (**RT-51**'s
+"who escaped and joined this column", applied to a whole file). Mask the globs *directories*
+with a tmpfs, not `globs2` itself: an empty-but-openable globs file makes `initMimeUnix`
+return before the `mime.types` fallback, and the column silently becomes a second copy of the
+built-ins.
 
 The headline rows: `cfg_fingerprint.csv` 5,095 (76 structs hashed whole + 943 fields
 separately), `cfg_model_read.csv` 3,800, `cfg_model.csv` 380 write rows, `gostrings.csv` 852,
@@ -72,6 +86,13 @@ RD-25: Go's Unicode case tables are ported only as far as a closed-form scan of 
 point justified (`RT-46`), so a `version.Repo` containing a cased non-ASCII letter is a known
 divergence rather than a supported case. RT-45's `fmt.Sprintf("%v", …)` arm for a decoded
 `interface{}` is deliberately not ported at all. `NOTICE` §6 lists this crate's open risks.
+
+`gomime` refuses three things it could have taken for free, and each is measured rather than
+assumed: the system MIME databases (31 extensions `globs2` adds, 24 `/etc/mime.types` adds and
+**12 it rewrites**, all of them visible as columns in `mime_type.csv`), the fact that
+`builtinTypesLower` is a *toolchain* constant (16 entries in go1.25.0 against 64 here — 107 of
+228 rows change), and `net/http`'s sniff fallback, which `serveContent` reaches only when the
+extension answers nothing and which is not this module's question.
 
 ## Ground rules for adding to this crate
 

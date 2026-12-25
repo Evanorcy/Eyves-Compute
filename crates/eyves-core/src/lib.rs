@@ -14,6 +14,8 @@
 //! | [`clock`] | what time is it, in the microsecond integer form **A-6** demands? |
 //! | [`error`] | which envelope does this failure leave in, and with which frozen message? |
 //! | [`gofilepath`] | what does Go's `path/filepath` make of these two paths, and is one under the other? |
+//! | [`gomime`] | what `Content-Type` does Go's `mime.TypeByExtension` give this extension, on a host that
+//! | has no system MIME database at all? |
 //! | [`gonetip`] | what does Go's `net/netip` make of this address, and does that CIDR cover it? |
 //! | [`goenc`] | what does `json.Marshal` write for a **struct** — field-declaration order, exact
 //! | integers, and the same HTML escaper for keys as for values? |
@@ -97,6 +99,7 @@ pub mod goenc;
 pub mod gob64;
 pub mod godecode;
 pub mod gofilepath;
+pub mod gomime;
 pub mod gohex;
 pub mod gojson;
 pub mod gonetip;
