@@ -456,7 +456,7 @@ fn quote_char(c: u8) -> String {
     format!("'{body}'")
 }
 
-/// The body of `strconv.Quote(string(r))` for one rune — `appendEscapedRune` (`strconv/quote.go:64-112`)
+/// The body of `strconv.Quote(string(r))` for one rune — `appendEscapedRune` (`strconv/quote.go:64-115`)
 /// over the Latin-1 range a scanner byte can denote, where the `\U%08x` arm is unreachable.
 fn quote_rune(r: char) -> String {
     if is_print(r) {

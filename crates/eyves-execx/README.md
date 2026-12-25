@@ -1,6 +1,6 @@
 # eyves-execx
 
-The only crate in the EyvesCloud v3.6.37 Rust port (**Apache-2.0**) that may start a process.
+The only crate in the EyvesCloud v3.6.37+db49fdb Rust port (**Apache-2.0**) that may start a process.
 Everything else — the planned `eyves-driver-lxc` (RS-10) / `eyves-driver-kvm` (RS-11) drivers and
 the panel — asks for a `CommandSpec` and gets a result or an error. Argv only, never a shell
 string, always a deadline, never a discarded failure.

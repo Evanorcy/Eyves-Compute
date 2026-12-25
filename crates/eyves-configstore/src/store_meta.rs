@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/config`:
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/config`:
 //   store_db.go:3158-3233  boolInt, normalizeFirewallDefaultAction, boolPtrInt, btoa, atob, atobDefault,
 //                          atoi, atof
 //   store_meta.go:33-146   metaForceRewrite, metaEntry, textKey, normalizedTextKey, boolKey, intKey,
@@ -213,7 +213,7 @@ impl MetaSource {
     ///
     /// **`None` is [`MetaSource::Json`], and only that arm.** Upstream's plan for a decoded document recurses
     /// into `interface{}`-typed children, which `fpFeed` hashes as `fmt.Sprintf("%v", …)`
-    /// (`store_fingerprint.go:234-236`) — the arm RT-45 records as not ported, because a `%v` of a nested
+    /// (`store_fingerprint.go:230-232`) — the arm RT-45 records as not ported, because a `%v` of a nested
     /// `map[string]interface{}` has no field names in it and a port that "implemented" it would be guessing
     /// at bytes. No key `metaEntries` produces reaches it: every one of the 124 sources is a scalar or a
     /// typed field. The `Option` is the hole drawn on the map rather than filled in.

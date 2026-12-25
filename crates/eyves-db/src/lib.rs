@@ -2,7 +2,7 @@
 //
 // PostgreSQL access layer for the EyvesCloud Rust port.
 //
-// Provenance: EyvesCloud v3.6.37 `backend/internal/config/store_postgres.go`,
+// Provenance: EyvesCloud v3.6.37+db49fdb `backend/internal/config/store_postgres.go`,
 // `store_db.go`, `store_index.go` (Apache-2.0). See NOTICE.
 
 //! Database plumbing.

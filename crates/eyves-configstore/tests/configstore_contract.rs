@@ -7,7 +7,7 @@
 // rustoracle_secrets_test.go (RS-05b-2) + rustoracle_keys_test.go (RS-05b-3) +
 // rustoracle_metadiff_test.go (RS-05b-3-sd).
 //
-// Provenance: fixtures recorded from EyvesCloud v3.6.37 (Apache-2.0) running Go 1.26.11. See NOTICE.
+// Provenance: fixtures recorded from EyvesCloud v3.6.37+db49fdb (Apache-2.0) running Go 1.26.11. See NOTICE.
 
 //! RS-04 + RS-05: the config edge, replayed row for row against what real Go said.
 //!

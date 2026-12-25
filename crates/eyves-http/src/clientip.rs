@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/server/server.go:52-64` (`clientAddress`) and the
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/server/server.go:52-64` (`clientAddress`) and the
 // `net.SplitHostPort`/`strings.TrimSpace` steps it starts from (Apache-2.0). See NOTICE.
 
 //! RS-07c, part 2: the peer address, before anyone asks what it means.

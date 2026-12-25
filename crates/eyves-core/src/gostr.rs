@@ -118,10 +118,10 @@ pub fn parse_int(s: &str) -> (i64, Option<NumError>) {
 /// RS-04b-2b-2 adds it because that is the call `literalStore` makes for an unsigned field
 /// (decode.go:1010-1016), and a `u64` field cannot borrow [`parse_int`]'s answer: at base 10 a **sign
 /// prefix is not permitted**, so `-0` and `+5` are syntax errors yielding `0` where `ParseInt` returns
-/// `0` and `5`. Letters fail the same way — `atoi.go:107-122` maps `a..z` to digits 10..35 and then
+/// `0` and `5`. Letters fail the same way — `internal/strconv/atoi.go:107-122` maps `a..z` to digits 10..35 and then
 /// rejects `d >= base` — as does `_`, which `ParseUint` honours only when the *argument* `base` is 0.
 ///
-/// Range keeps Go's two-step test (`atoi.go:89-131`): `n >= cutoff` before the multiply with
+/// Range keeps Go's two-step test (`internal/strconv/atoi.go:91-136`): `n >= cutoff` before the multiply with
 /// `cutoff = maxUint64/10 + 1`, then the addition, and the value handed back is `MaxUint64`, not `0`.
 /// Leading zeros are free under that rule, so the 60-character `000…005` is still `5`.
 ///
@@ -257,7 +257,7 @@ struct Scanned {
     hex: bool,
 }
 
-/// `strconv.special` (atof.go:44-71), case-insensitive, including its rule that a prefix longer than
+/// `strconv.special` (internal/strconv/atof.go:37-67), case-insensitive, including its rule that a prefix longer than
 /// `inf` but shorter than `infinity` consumes exactly three bytes.
 fn special(b: &[u8]) -> Option<(f64, usize)> {
     if b.is_empty() {
@@ -295,7 +295,7 @@ fn common_prefix_ignore_case(s: &[u8], prefix: &[u8]) -> usize {
     n
 }
 
-/// Go's `readFloat` mantissa+exponent scan (atof.go:175-312), including the rule that underscores are
+/// Go's `readFloat` mantissa+exponent scan (internal/strconv/atof.go:171-306), including the rule that underscores are
 /// skipped during the scan and validated only afterwards, over the **consumed** prefix. The second
 /// element of the pair is how much of the input the scan took, which the caller must compare against
 /// the full length the way `ParseFloat` does.
@@ -390,7 +390,7 @@ fn scan_float(b: &[u8]) -> Option<(Scanned, usize)> {
     Some((Scanned { digits, dot, exp, neg, hex }, i))
 }
 
-/// Go's `underscoreOK` (atoi.go:288-333): an underscore must sit between digits, where a base prefix
+/// Go's `underscoreOK` (internal/strconv/atoi.go:251-296): an underscore must sit between digits, where a base prefix
 /// counts as a digit.
 fn underscore_ok(s: &[u8]) -> bool {
     #[derive(PartialEq, Eq)]

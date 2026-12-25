@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/server/server.go:118-629` (the `setupRoutes`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/server/server.go:118-629` (the `setupRoutes`
 // registration table) and the routing decision of Go 1.26 `net/http.(*ServeMux)`
 // (`findHandler`, `matchOrRedirect`, `exactMatch`, `cleanPath`, `Redirect`,
 // `net/url.(*URL).String`) (Apache-2.0). See NOTICE.

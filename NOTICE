@@ -8,7 +8,18 @@ License   : Apache License 2.0, Version 2.0, January 2004
             Appendix copyright line filled in ("Copyright 2026 EyvesCloud Rust port
             contributors"), which is the name `Cargo.toml` declares as `authors`.
 Copyright : EyvesCloud (EyvesCloud v3.6.37), github.com/fenhaolost/eyves-vm-panel
-Updated on: 2026-12-25 (RS-07g: `net/http.DetectContentType` -> eyves-core/gosniff.rs, replayed
+Source    : every `file.go:123` citation in this workspace resolves against commit
+            db49fdbde55ea00d48c504d2350ad26b77a0d357 of that repository - the first commit
+            after the `v3.6.37` tag (70ccdaeac52f879c502e5ab441f0076bc1fc0425), whose
+            `internal/version.Version` still reads "3.6.37". Headers therefore spell the
+            baseline "v3.6.37+db49fdb": the release the code is from, plus the commit it is
+            actually at. RT-53 records how that was established and how to re-check it.
+Updated on: 2026-12-25 (RT-53: the anchor itself — two committed auditors under tools/oracles/
+            re-derive the config model's 943-field declaration and re-check every Go citation in the
+            workspace, which moved the baseline from the `v3.6.37` tag to its child commit db49fdb;
+            RS-07h: Go's HTTP dates, `textproto`'s header-key grammar and `http.ServeContent`'s content
+            decision, with their generator committed and the host MIME database masked;
+            RS-07g: `net/http.DetectContentType` -> eyves-core/gosniff.rs, replayed
             against 2,768 byte strings whose generator is committed under tools/oracles/sniff/ -
             the first corpus that needs no upstream tree, only the pinned toolchain;
             RS-08a: the eight subtree path-remainder helpers of
@@ -51,7 +62,7 @@ Updated on: 2026-12-25 (RS-07g: `net/http.DetectContentType` -> eyves-core/gosni
   Project : EyvesCloud (EyvesCloud v3.6.37)
   Repo    : github.com/fenhaolost/eyves-vm-panel
   Licence : Apache License 2.0
-  Snapshot: taken 2026-12-22
+  Snapshot: taken 2026-12-22, re-identified to a commit on 2026-12-25 (RT-53)
 
   Portions of this directory are translations, ports or adaptations of the
   following upstream Go / TypeScript sources, and are therefore derivative
@@ -1940,6 +1951,68 @@ Updated on: 2026-12-25 (RS-07g: `net/http.DetectContentType` -> eyves-core/gosni
            is written into `tools/oracles/README.md`: a generator is committed
            before the corpus it writes, because a generator in a temp directory
            is a generator that does not exist.
+    RT-53  the pin is not the tag it is named after, and that is
+           measured rather than assumed now. Two programs under
+           tools/oracles/ read *declarations* instead of answers,
+           which is the half an RT-52 gap leaves open: cfgschema
+           re-derives the EyvescloudConfig closure from the pinned
+           tree - 76 structs, 943 fields - and compares each
+           field's JSON key, omitempty flag and file.go:line
+           citation against the port's own declaration, joining on
+           the *upstream* type name so the two secgroup renames
+           read as renames and not as drift; citeaudit checks every
+           Go citation in crates/, tools/, NOTICE and README.md
+           against two roots, the panel tree and the pinned
+           toolchain's src/. Run against the tag v3.6.37 = 70ccdae,
+           cfgschema reported 424 citations at the wrong
+           declaration, and they were not scattered: 388 field
+           citations sat at exactly -35 lines and 7 at -65, with
+           the 29 struct-level ones a further symptom of the same
+           whole-file shift. Against db49fdb - the tag's immediate
+           child, titled feat(backup): include data volumes and
+           track restore state - all three classes came back zero,
+           the closure 76 of 76, and 943 fields rather than 939.
+           The deciding detail is membership, not arithmetic:
+           InstanceBackup models four restore-state fields that
+           upstream declares from db49fdb on and not before, so the
+           corpora cannot be describing the tag.
+           internal/version.Version still reads 3.6.37 at that
+           commit, which is why headers spell the baseline
+           v3.6.37+db49fdb: the release the code is from, plus the
+           commit it is actually at. citeaudit agrees, and the
+           agreement is an A/B rather than a single run: 3,305
+           citations scanned, 3,300 resolved against db49fdb with
+           none past the end of a file, versus 3,272 with 28 past
+           the end against the tag. The 10 it still reports as
+           misplaced were each read against the pin and are
+           statement-level citations - the append inside
+           recordFail, four lines under its signature - or names
+           that exist only in Rust, loginWindowKey at the line
+           where Go writes redisLoginWindowKey; that class is
+           reported and never asserted for exactly this reason.
+           Sixteen citations were simply wrong and are corrected:
+           ranges in auth_contract.rs, node_token.rs,
+           store_meta.rs, meta_entries.rs, store_batch.rs and
+           normalize.rs, two in goenc.rs where Go moved the integer
+           and float encoders, and five in gostr.rs because Go 1.26
+           keeps atoi.go and atof.go under internal/strconv/ rather
+           than in strconv/, plus two ranges in gojson/token.rs and
+           gourl.rs pointing at the wrong half of quote.go's rune
+           escape table. What this buys:
+           cfg_schema.csv - 943 rows, double-run byte-identical per
+           RT-50 - is the committed statement of the model's
+           provenance, citeaudit -gone lost.txt -strict exits 0 so
+           it can run as a gate, and the five lost-harness
+           citations RT-52 leaves behind are listed by file and
+           line, which is what keeps a new claim against a dead
+           file from being absorbed. What it does not buy: the
+           corpora are still not regenerable - this proved the
+           input model, not the answers - and both pins are
+           checkouts under /tmp, so tools/oracles/README.md names
+           the git archive commands that rebuild them. The rule
+           that came out of it: a version tag is a claim about a
+           tree, and the cheapest test of it is to count how many
+           of your own citations point past the end of the file.
     RS-16  that domain needs operator authorisation before it can be ported.
 
   What an operator should conclude: a green workspace here means "the pinned

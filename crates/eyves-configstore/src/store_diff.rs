@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports the incremental half of EyvesCloud v3.6.37 `backend/internal/config/store_meta.go` —
+// Ports the incremental half of EyvesCloud v3.6.37+db49fdb `backend/internal/config/store_meta.go` —
 // `seedMetaFingerprints` (:339-365) and `diffMeta` (:369-396) (Apache-2.0). See NOTICE.
 
 //! `store_meta.go:339-396`: which `app_meta` rows a save may skip, and exactly what it then sends.

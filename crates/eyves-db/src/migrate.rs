@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/config/store_db.go:538-644`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/config/store_db.go:538-644`
 // (`ensureSchemaMigrationsOn`, `ensureColumnOn`, `columnExistsOn`, `pgColumnDef`)
 // (Apache-2.0). See NOTICE.
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/config/store_fingerprint.go:29-234` — the `fpNode`
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/config/store_fingerprint.go:29-234` — the `fpNode`
 // plan, the `fpHasher` FNV-1a loop and `fingerprint`/`fpFeed`.
 //
 // The generated half (the per-struct feeds) is `cfg_model/<group>_fp.rs`, written by

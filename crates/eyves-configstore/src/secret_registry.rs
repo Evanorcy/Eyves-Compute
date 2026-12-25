@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/config/secret_registry.go`:
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/config/secret_registry.go`:
 //   :111 secretFieldRegistry (the Path / MetaKey / JSONName columns only — see the module note)
 //   :315 SecretFieldPaths
 //   :323 AtRestJSONSecretFields

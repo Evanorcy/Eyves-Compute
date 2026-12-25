@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/config/panel_access.go` (Apache-2.0). See NOTICE.
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/config/panel_access.go` (Apache-2.0). See NOTICE.
 
 //! `panel_access.go`: who may reach the panel at all.
 //!

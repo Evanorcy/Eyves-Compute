@@ -1,6 +1,6 @@
 # eyves-auth
 
-Authentication-adjacent **pure decisions** for the EyvesCloud v3.6.37 Rust port
+Authentication-adjacent **pure decisions** for the EyvesCloud v3.6.37+db49fdb Rust port
 (Apache-2.0): who may call, what a session token means, which blob decrypts. No database, no
 HTTP framework, no process state — every input arrives as an argument, which is what makes the
 whole crate replayable against upstream Go (`tests/auth_contract.rs`).

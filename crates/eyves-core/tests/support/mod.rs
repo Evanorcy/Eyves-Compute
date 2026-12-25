@@ -2,7 +2,7 @@
 //
 // Shared reader for the corpora in this crate's `tests/*.csv`.
 //
-// Provenance: the fixtures themselves were recorded from EyvesCloud v3.6.37's Go 1.26.11 standard library
+// Provenance: the fixtures themselves were recorded from EyvesCloud v3.6.37+db49fdb's Go 1.26.11 standard library
 // and `backend/internal/config` by `refbackend/internal/rs04oracle` and
 // `refbackend/internal/config/rustoracle_model_test.go`. See NOTICE.
 

@@ -1,6 +1,6 @@
 # eyves-core
 
-The foundation crate of the EyvesCloud v3.6.37 Rust port (upstream snapshot 2026-12-22,
+The foundation crate of the EyvesCloud v3.6.37+db49fdb Rust port (upstream snapshot 2026-12-22,
 Apache-2.0). Every other `eyves-*` crate may depend on this one; **this one depends on none
 of them** — rule **RA-1**, asserted by `eyves-execx`'s `gates::core_has_no_internal_dependencies`.
 External dependencies are `serde`, `serde_json` and `getrandom` only.
@@ -41,12 +41,16 @@ that holds a type every driver must reach to be the bottom crate:
 | `error.rs` | 280 | — | the frozen error envelope (**A-6**) |
 | `ids.rs` | 120 | — | random hex, the virtual-MAC form |
 
-`cfg_model/` and the fixture builder under `tests/cfg_fixture/` are **generated** by
-`gen_cfg_model.py` from one table that also emits the Go builder the oracle calls, so neither
-side hand-typed a field (**RD-20**'s one-standard-one-implementation rule). Regeneration is checked by
-`--check`, not by eye. `sniff.csv` is the tenth and the only one whose generator is still
-on this host: it is committed at `tools/oracles/sniff/` (**RT-52**), and it is the only corpus in this
-crate that regenerates without the upstream tree.
+`cfg_model/` and the fixture builder under `tests/cfg_fixture/` were **generated** by `gen_cfg_model.py`
+from one table that also emitted the Go builder the oracle calls, so neither side hand-typed a field
+(**RD-20**'s one-standard-one-implementation rule). That generator lived outside version control and is
+gone (**RT-52**), which left the largest model in the workspace described by prose instead of by a check.
+Its `--check` half is now two committed programs: `tools/oracles/cfgschema` re-derives the 76-type
+closure and its 943 fields from the pinned tree and compares every JSON key, `omitempty` flag and
+`file.go:line` citation row for row, and `tools/oracles/citeaudit` audits the range half for every other
+Go citation in the workspace (**RT-53**). `sniff.csv` is the tenth corpus and the only one whose generator
+is still on this host: it is committed at `tools/oracles/sniff/` (**RT-52**), and it is the only corpus in
+this crate that regenerates without the upstream tree.
 
 `panel_access` arrived from `eyves-configstore` in RS-04b-2a and `gourl` arrived from
 `eyves-auth` in RS-07c; both old paths still resolve as re-exports. Those shells are deleted

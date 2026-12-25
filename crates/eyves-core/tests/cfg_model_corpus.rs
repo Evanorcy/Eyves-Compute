@@ -2,7 +2,7 @@
 //
 // RS-04b-2a: replays the `app_meta` document corpus through `eyves_core::cfg_model`.
 //
-// Provenance: fixtures recorded from EyvesCloud v3.6.37's `encoding/json` at Go 1.26.11 by
+// Provenance: fixtures recorded from EyvesCloud v3.6.37+db49fdb's `encoding/json` at Go 1.26.11 by
 // `refbackend/internal/config/rustoracle_model_test.go`. See NOTICE.
 
 //! 76 structs x 5 shapes = 380 rows, each one a whole JSON document that came out of `encoding/json`'s

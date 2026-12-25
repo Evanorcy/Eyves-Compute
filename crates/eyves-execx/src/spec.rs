@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 exec helpers:
+// Ports EyvesCloud v3.6.37+db49fdb exec helpers:
 //   backend/internal/kvm/kvm.go:6608-6641   (runStdin, cmdTimeout*, execWithTimeout)
 //   backend/internal/lxc/lxc.go:5714-5735   (execWithTimeout)
 //   backend/internal/api/container_stats.go:463-482 (execCommandTimeoutSec, execLXCAttachWithTimeout)

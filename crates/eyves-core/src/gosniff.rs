@@ -2,7 +2,7 @@
 //
 // RS-07g: `net/http.DetectContentType`, ported from the Go standard library.
 //
-// Provenance: EyvesCloud v3.6.37 `backend/go.mod:3` pins `go 1.26.11`, and the panel reaches this
+// Provenance: EyvesCloud v3.6.37+db49fdb `backend/go.mod:3` pins `go 1.26.11`, and the panel reaches this
 // function through `internal/server/server.go:612` (`http.FileServer(webFS)`) →
 // `net/http.serveContent` (`fs.go:274`), which asks `mime.TypeByExtension` first (`fs.go:288`) and,
 // when that answers nothing, reads the first `sniffLen` bytes of the file and calls

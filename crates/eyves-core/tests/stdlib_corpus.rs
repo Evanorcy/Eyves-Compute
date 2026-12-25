@@ -2,7 +2,7 @@
 //
 // RS-04 stdlib corpus: replays Go's own `path/filepath` and `net/netip` answers through the port.
 //
-// Provenance: fixtures recorded from EyvesCloud v3.6.37's Go 1.26.11 standard library by
+// Provenance: fixtures recorded from EyvesCloud v3.6.37+db49fdb's Go 1.26.11 standard library by
 // `refbackend/internal/rs04oracle`. See NOTICE.
 
 //! RS-04 replayed the two standard libraries the config edge is written against.

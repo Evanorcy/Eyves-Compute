@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/api/turnstile.go:319-337`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/api/turnstile.go:319-337`
 // (`maskSecret`, `turnstileKeyFingerprint`) (Apache-2.0). See NOTICE.
 
 //! Credential masking for anything that leaves the process: log lines,

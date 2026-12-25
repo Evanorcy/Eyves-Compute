@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/api/session_cookie.go:80-135`
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/api/session_cookie.go:80-135`
 // (`sessionRevocations`, `sessionRevocationKey`, `sessionRevoked`, `revokeSession`).
 // Apache-2.0. See NOTICE.
 

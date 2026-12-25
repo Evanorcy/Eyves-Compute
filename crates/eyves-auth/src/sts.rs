@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/sts/sts.go` lines 139-163, 179-238, 266-287 and
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/sts/sts.go` lines 139-163, 179-238, 266-287 and
 // 336-351, plus the parts of Go 1.26.11 `encoding/json` that a *struct* target depends on and that
 // `gojson` deliberately leaves out: case-folded field names, repeated-key assignment, `errorContext`
 // paths and the `Unmarshal`-then-loop order of `parseTrustPolicy`. Apache-2.0. See NOTICE.

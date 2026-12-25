@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/api/ratelimit.go:17-147`, with the shared-window
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/api/ratelimit.go:17-147`, with the shared-window
 // contract read out of `backend/internal/api/redisgate.go:22-35` and
 // `backend/internal/redisclient/redisclient.go:256-293`. Apache-2.0. See NOTICE.
 

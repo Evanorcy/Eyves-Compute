@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/api/ssh.go:378-398`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/api/ssh.go:378-398`
 // (`randomHex`, `randomVirtualMAC`).
 
 //! Random identifiers and the deliberate divergences from upstream.

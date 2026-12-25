@@ -1,6 +1,6 @@
 # eyves-configstore
 
-The configuration edge of the EyvesCloud v3.6.37 Rust port (Apache-2.0): who may reach the
+The configuration edge of the EyvesCloud v3.6.37+db49fdb Rust port (Apache-2.0): who may reach the
 panel, which file may be read as a certificate, which physical database owns a row, and what a
 stored scalar *means*. No globals; the only I/O anywhere in this crate is the one key file
 `node_token` is allowed to read or create, on explicit call.

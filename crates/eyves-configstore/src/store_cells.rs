@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports the type-light half of EyvesCloud v3.6.37 `backend/internal/config/store_cells.go`
+// Ports the type-light half of EyvesCloud v3.6.37+db49fdb `backend/internal/config/store_cells.go`
 // (Apache-2.0). See NOTICE.
 
 //! `store_cells.go`: which physical database owns a row, and how that answer is encoded.

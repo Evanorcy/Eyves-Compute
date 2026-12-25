@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/license/license.go` (the pure part of 20-212:
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/license/license.go` (the pure part of 20-212:
 // `pubKey`, `MachineID`, `parseEnvelope`, `validateFile` and the `State`/`payload` types) plus the
 // behaviour it reaches through Go 1.26.11 `crypto/ed25519`, `crypto/sha256`, `encoding/base64`,
 // `encoding/json`, `strings`, `time` (`format_rfc3339.go:82-148` and the general `parse` in

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/server/server.go:1094-1160`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/server/server.go:1094-1160`
 // (`serveHTTPToHTTPSRedirect`, `httpToHTTPSRedirectHandler`, `sslEnabled`),
 // `backend/internal/server/access_policy.go` (the refusal shape) and Go 1.26.11
 // `net/http.Redirect`/`RedirectHandler`/`http.Error`/`hexEscapeNonASCII` (Apache-2.0). See NOTICE.

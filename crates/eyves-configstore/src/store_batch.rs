@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports the accumulator half of EyvesCloud v3.6.37 `backend/internal/config/store_batch.go`
+// Ports the accumulator half of EyvesCloud v3.6.37+db49fdb `backend/internal/config/store_batch.go`
 // (Apache-2.0). See NOTICE.
 
 //! `store_batch.go`: merging heartbeat writes into one transaction.
@@ -45,14 +45,14 @@
 
 use std::collections::BTreeSet;
 
-/// `deferredFlushInterval` (store_batch.go:33): the merge window.
+/// `deferredFlushInterval` (store_batch.go:32): the merge window.
 ///
 /// Carried as a plain constant in milliseconds because this crate must not depend on a timer: the owner
 /// (RS-19) converts it to `tokio::time::interval`. 250ms is upstream's own trade — one fsync per 250ms of
 /// heartbeats instead of one per node per 10s, at the cost of losing at most one window on a crash.
 pub const DEFERRED_FLUSH_INTERVAL_MS: u64 = 250;
 
-/// `deferredMaxRows` (store_batch.go:36): rows at which a burst is flushed immediately.
+/// `deferredMaxRows` (store_batch.go:35): rows at which a burst is flushed immediately.
 pub const DEFERRED_MAX_ROWS: usize = 4000;
 
 /// `DirtyIDs` (store_batch.go:44-47): the declaration that some rows changed, by primary key only.

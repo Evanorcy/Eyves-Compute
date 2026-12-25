@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/apiratelimit/apiratelimit.go:16-92`.
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/apiratelimit/apiratelimit.go:16-92`.
 // Apache-2.0. See NOTICE.
 
 //! The API-key sliding-window limiter: two namespaces, one bounded map, fail-open at the edges.

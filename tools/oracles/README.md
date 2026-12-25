@@ -66,6 +66,89 @@ answer moved. Run that way on 2026-12-25 it read *committed 195 rows, 195 probes
 *committed 1,143 rows, 1,143 probes, 0 lacking, 0 changed* — which is the statement a reviewer can check
 without trusting either the generator or the commit.
 
+## Auditors that read declarations, not answers
+
+The generators above produce *answers*: they run a Go function and record what came back. When the
+harness is gone (RT-52) there is no way to re-run that half, so the corpora can only be replayed, not
+re-recorded. Two programs here get round it from the other side, and both are worth committing because
+they turn prose claims about 51 generated files and roughly a third of the workspace's Go citations into
+checks a stranger can run.
+
+| file | checks | card | how to run |
+|---|---|---|---|
+| [`cfgschema/main.go`](cfgschema/main.go) | the 76-struct, 943-field `cfg_model` declaration, field by field, against the pinned tree | RT-53 | `cd tools/oracles/cfgschema && GOTOOLCHAIN=go1.26.11 GOPROXY=off go run . -pin <pin>/backend/internal/config -pin <pin>/backend/internal/secgroup -port ../../crates/eyves-core/src/cfg_model -root EyvescloudConfig -out cfg_schema.csv` |
+| [`citeaudit/main.go`](citeaudit/main.go) | every `file.go:123` citation in `crates/`, `tools/`, `NOTICE` and `README.md` | RT-53 | `cd tools/oracles/citeaudit && GOTOOLCHAIN=go1.26.11 GOPROXY=off go run . -panel <pin>/backend -goroot <go/src> -src ../../crates -src ../../tools -src ../../NOTICE -src ../../README.md -gone lost.txt -strict` |
+
+Neither executes a Go function, so neither is an oracle in RT-24's sense — they are the provenance half.
+`cfgschema` works because `encoding/json`'s struct encoder is *fully determined* by three things a
+declaration states outright: field order, the `json` tag, and whether `omitempty` is present. Agree on
+those, row for row, and the recorded documents describe that tree — given that the replay tests are
+green, which `cargo test --workspace` shows. It joins on the **upstream** type name recovered from each
+struct's own doc line, so the port's two renames (`Group` → `SecGroup`, `Rule` → `SecGroupRule`) read as
+renames rather than as drift.
+
+`cfg_schema.csv` is its output, committed: 943 rows of `struct,field_index,go_field,json_name,go_omitempty,port_json_name,port_omitempty,pin_decl,port_citation`.
+Two runs of it on 2026-12-25 were byte-identical, and `pin_decl` equals `port_citation` in all 943.
+
+### Which commit the pin is
+
+`citeaudit -panel` was the reason the anchor moved. Run against the `v3.6.37` tag the workspace claims,
+28 citations pointed past the end of their file; run against `db49fdb`, the tag's immediate child, none
+did. `cfgschema` said the same thing louder: against the tag, 424 of 943 field citations were off, and
+the deltas were not scattered — 388 of them were exactly −35 lines and 7 were −65, which is a whole-tree
+shift, not a list of mistakes.
+
+The clincher is a membership difference rather than a number. `InstanceBackup` has four fields the tag
+does not declare — `restore_status`, `last_restore_at`, `last_restore_error`, `last_restore_request_id` —
+and `db49fdb` is the commit that added them, titled *"feat(backup): include data volumes and track
+restore state"*. `upstream/internal/version.Version` still reads `3.6.37` at that commit, which is why
+headers spell the baseline **v3.6.37+db49fdb**: the release the code is from, plus the commit it is
+actually at. NOTICE carries the same reasoning.
+
+Final state on 2026-12-25, against `/tmp/pin-db49fdb`:
+
+| | tag `70ccdae` | `db49fdb` |
+|---|---:|---:|
+| `cfgschema` structs / fields compared | 76 / 939 | **76 / 943** |
+| class A (wire format) | 0 | **0** |
+| class B (membership, order, count) | 5 | **0** |
+| class C (citation at wrong declaration) | 424 | **0** |
+| `citeaudit` resolved of 3,305 | 3,272 | **3,300** |
+| `citeaudit` out of range | 28 | **0** |
+| `citeaudit` reported misplaced | 19 | **10** |
+
+Both columns are a fresh run of the two commands above against the tree this increment commits. The
+scanned total is not a constant to be quoted from an older run: `citeaudit` reads `NOTICE` and this
+README as well as `crates/`, so writing a citation into the record moves the total by one. An earlier
+pass over the same two pins said 3,297 and 3,269 of 3,302 resolved; the three new ones are the two
+worked examples in the paragraph below and the illustrative placeholder in the table above, and all
+three resolve under both pins — the last only because the scanner is textual and GOROOT has a file of
+that name longer than the quoted line. That is the cost of auditing prose rather than code, and it is
+why `resolved` is reported as a count and never asserted as one.
+
+The 5 `gone` entries are the RT-52 harnesses, listed in [`citeaudit/lost.txt`](citeaudit/lost.txt) so
+`-strict` can run as a gate without pretending they resolve. The key is file **and** line, so a new
+citation of a dead file at a new line still fails. The 10 remaining `misplaced` were each read against
+the pin and are statement-level citations (`recordFail` at the append on `ratelimit.go:84`, inside the
+method that starts at 76) or names that only exist in Rust (`loginWindowKey` at `redisgate.go:34`, where
+Go says `redisLoginWindowKey`); that class is reported rather than asserted for exactly this reason.
+
+### Re-materialising the pins
+
+`/tmp` is not evidence. Both trees come out of a clone of the upstream repository in a few seconds:
+
+```sh
+cd <upstream clone>            # has the v3.6.37 tag and its child commit
+git archive db49fdbde55ea00d48c504d2350ad26b77a0d357 | tar -x -C /tmp/pin-db49fdb
+git archive 70ccdaeac52f879c502e5ab441f0076bc1fc0425 | tar -x -C /tmp/pin-v3637
+```
+
+`-goroot` means the `src/` of the pinned toolchain, `GOTOOLCHAIN=go1.26.11`, i.e.
+`$(go env GOROOT)/../toolchain@v0.0.1-go1.26.11.<platform>/src`. It matters: Go 1.26 moved `atoi.go`,
+`atof.go` and friends out of `strconv/` into `internal/strconv/`, and five citations in `gostr.rs` were
+still naming the pre-1.26 path. Both auditors are ordinary modules with their own
+`go.mod` and their own tests — `go test ./...` in each directory runs 8 and 9 cases respectively.
+
 ## What is not, and what that costs
 
 The harnesses for the other 76 corpus files lived in `/tmp/eyves-impl/refbackend` — a scratch copy of

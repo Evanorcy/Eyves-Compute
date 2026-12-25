@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Port target: EyvesCloud v3.6.37 process-launch surface.
+// Port target: EyvesCloud v3.6.37+db49fdb process-launch surface.
 //   backend/internal/api/container_stats.go:463-482  (timeouts, lxc-attach wrapper)
 //   backend/internal/kvm/kvm.go:5991,6608-6641       (runQuiet, runStdin, execWithTimeout)
 //   backend/internal/lxc/lxc.go:5714-5735            (execWithTimeout)

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports behaviour from EyvesCloud v3.6.37 `backend/internal/api/session_cookie.go:159-193`
+// Ports behaviour from EyvesCloud v3.6.37+db49fdb `backend/internal/api/session_cookie.go:159-193`
 // (Apache-2.0). See NOTICE for the full provenance statement.
 
 //! The cookie CSRF guard, as a pure decision.

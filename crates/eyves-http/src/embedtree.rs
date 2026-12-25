@@ -2,7 +2,7 @@
 //
 // RS-07e: `//go:embed` pattern resolution, ported from the Go toolchain.
 //
-// Provenance: EyvesCloud v3.6.37 `backend/internal/server/embed.go:9` (`//go:embed web/**`), resolved
+// Provenance: EyvesCloud v3.6.37+db49fdb `backend/internal/server/embed.go:9` (`//go:embed web/**`), resolved
 // at build time by `cmd/go/internal/load/pkg.go:2122-2283` (`resolveEmbed`) over
 // `cmd/go/internal/fsys/glob.go` (`Glob`, `glob`, `cleanGlobPath`, `hasMeta` - a copy of
 // `path/filepath`'s, *not* `io/fs/glob.go`, and the two differ in the way this file can see),

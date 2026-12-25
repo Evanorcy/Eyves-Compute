@@ -2,7 +2,7 @@
 //
 // Origin/CSRF/session-cookie policy for the EyvesCloud Rust port.
 //
-// Provenance: EyvesCloud v3.6.37 `backend/internal/config/origins.go`,
+// Provenance: EyvesCloud v3.6.37+db49fdb `backend/internal/config/origins.go`,
 // `backend/internal/api/{session_cookie,auth,redisgate}.go` and
 // `backend/internal/config/{config,store_index}.go`, `backend/internal/rbac/rbac.go`,
 // `backend/internal/apiratelimit/apiratelimit.go`, `backend/internal/sts/sts.go` and

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/api/auth.go:33-41,261-271`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/api/auth.go:33-41,261-271`
 // (`APIResponse`, `jsonResponse`, `errResponse`) and
 // `backend/internal/api/apiv2_core.go:50-111` (`v2Envelope`, `v2Write`, `v2Error`,
 // `v2RequestID`) (Apache-2.0). See NOTICE.

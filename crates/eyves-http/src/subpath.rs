@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// RS-08a: the path-remainder helpers of EyvesCloud v3.6.37 `backend/internal/api`, ported from
+// RS-08a: the path-remainder helpers of EyvesCloud v3.6.37+db49fdb `backend/internal/api`, ported from
 // `ipam.go:736-749` (`ipamSubPath`), `network.go:144-157` (`parseNetworkIDPath`) and `:159-165`
 // (`networkIDFromPath`), `nodes.go:2957-2968` (`splitNodeSubPath`), `apikey.go:93-97`
 // (`apiKeyIDFromPath`), `admins.go:111-115` (`adminPathRest`) and `:117-119` (`adminIDFromPath`),

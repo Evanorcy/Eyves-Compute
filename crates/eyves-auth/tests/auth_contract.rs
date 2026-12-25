@@ -2,7 +2,7 @@
 //
 // Differential contract test for eyves-auth (RS-06).
 //
-// Upstream provenance: EyvesCloud v3.6.37 `backend/internal/config/origins.go`,
+// Upstream provenance: EyvesCloud v3.6.37+db49fdb `backend/internal/config/origins.go`,
 // `backend/internal/api/session_cookie.go` (Apache-2.0). See NOTICE.
 
 //! RS-06 — the origin / CSRF / session-cookie surface (plus the JWT and claims layers of RS-06b and
@@ -3407,7 +3407,7 @@ fn kms_upstream_test_cases_replay() {
         );
     }
 
-    // TestNewMaterialProducesDistinctKeys, kms_test.go:194-211.
+    // TestNewMaterialProducesDistinctKeys, kms_test.go:194-206.
     let mut seen = std::collections::BTreeSet::new();
     for _ in 0..100 {
         let m = eyves_auth::kms::new_material().expect("new_material");

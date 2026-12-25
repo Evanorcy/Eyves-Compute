@@ -1,0 +1,23 @@
+# Citations this workspace makes of Go files that no longer exist anywhere.
+#
+# Each one names a differential harness that was written outside version control and is gone; NOTICE
+# records the loss as RT-52. They are listed here rather than deleted from the prose, because the
+# sentence they appear in is the only surviving description of *how* the corpus behind it was recorded,
+# and a reader auditing that claim needs to be able to see which half they cannot check.
+#
+# `tools/oracles/citeaudit -gone <this file> -strict` treats these as reported instead of failing, so
+# every other unresolved citation still fails a build. The key is file *and* line: a new citation of the
+# same dead file at a different line is a new claim, and will show up as missing.
+
+# the auth reference binary that generated eyves-auth's corpora (RT-52)
+eyves-impl/tools/auth_ref/main.go:715
+
+# the config and api differential harnesses behind eyves-auth (RT-52)
+internal/config/rustoracle_test.go:312
+internal/api/rustoracle_test.go:119
+
+# the sts escape harness behind auth_contract.rs (RT-52)
+sts/rustoracle_test.go:95
+
+# the Go half of the cfg_model builder; its Rust half is tests/cfg_fixture (RT-52, RT-53)
+refbackend/internal/config/rustoracle_model_build_document_test.go:75

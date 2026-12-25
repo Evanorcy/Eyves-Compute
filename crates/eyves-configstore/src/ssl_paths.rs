@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/config/ssl_paths.go` (Apache-2.0). See NOTICE.
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/config/ssl_paths.go` (Apache-2.0). See NOTICE.
 
 //! `ssl_paths.go`: which files are allowed to be read as a certificate.
 //!

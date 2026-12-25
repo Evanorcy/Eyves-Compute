@@ -2,7 +2,7 @@
 //
 // HTTP edge of the EyvesCloud Rust port.
 //
-// Provenance: behaviour modelled on EyvesCloud v3.6.37
+// Provenance: behaviour modelled on EyvesCloud v3.6.37+db49fdb
 // `backend/internal/server/server.go`, `backend/internal/server/access_policy.go`,
 // `backend/internal/api/ratelimit.go` and `backend/internal/config/config.go` (Apache-2.0).
 // See NOTICE.

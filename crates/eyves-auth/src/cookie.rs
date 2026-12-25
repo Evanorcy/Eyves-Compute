@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports behaviour from EyvesCloud v3.6.37 `backend/internal/api/session_cookie.go:34-78`
+// Ports behaviour from EyvesCloud v3.6.37+db49fdb `backend/internal/api/session_cookie.go:34-78`
 // and the Go 1.26.11 serialiser in `net/http/cookie.go` — `Cookie.String` (261),
 // `sanitizeCookieValue` (510), `validCookieValueByte` (518), `sanitizeOrWarn` (532) (Apache-2.0).
 // See NOTICE for the full provenance statement.

@@ -1,6 +1,6 @@
 # eyves-http
 
-The HTTP edge of the EyvesCloud v3.6.37 Rust port (Apache-2.0): what a request line becomes,
+The HTTP edge of the EyvesCloud v3.6.37+db49fdb Rust port (Apache-2.0): what a request line becomes,
 which registration answers it, what a refusal looks like on the wire, and when TLS is on.
 Ported as **decision functions**, not as middleware — only `edge.rs` opens a socket, which is
 what keeps the other eleven modules reviewable and testable without a web framework in the graph.

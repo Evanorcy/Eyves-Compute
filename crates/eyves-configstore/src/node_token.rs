@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/config`:
-//   nodetoken_crypto.go:36-215  nodeTokenEncPrefix, nodeTokenKeyEnv, nodeTokenPrevKeyEnv,
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/config`:
+//   nodetoken_crypto.go:36-212  nodeTokenEncPrefix, nodeTokenKeyEnv, nodeTokenPrevKeyEnv,
 //                               parseHexAES256Key, nodeTokenKeys, nodeTokenKey,
 //                               loadOrCreateNodeTokenKeyFile, EncryptNodeToken, DecryptNodeToken,
 //                               newAESGCM

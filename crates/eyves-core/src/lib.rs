@@ -2,7 +2,7 @@
 //
 // Foundational types for the EyvesCloud Rust port.
 //
-// Provenance: behaviour modelled on EyvesCloud v3.6.37 `backend/internal/config`
+// Provenance: behaviour modelled on EyvesCloud v3.6.37+db49fdb `backend/internal/config`
 // and `backend/internal/api` (Apache-2.0). See NOTICE.
 
 //! Primitives shared by every `eyves-*` crate: clock, identifiers, error envelope, URL grammar.

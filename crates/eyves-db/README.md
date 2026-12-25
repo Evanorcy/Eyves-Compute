@@ -1,6 +1,6 @@
 # eyves-db
 
-The database edge of the EyvesCloud v3.6.37 Rust port (Apache-2.0): what the shipped DDL
+The database edge of the EyvesCloud v3.6.37+db49fdb Rust port (Apache-2.0): what the shipped DDL
 actually is, which columns a boot has to add to an existing database, which `UPDATE` has to run
 afterwards, and what a `?`-placeholder statement looks like on the way to PostgreSQL.
 

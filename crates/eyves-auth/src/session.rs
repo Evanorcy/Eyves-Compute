@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/api/auth.go:68-69,273-392` (token extraction and
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/api/auth.go:68-69,273-392` (token extraction and
 // `validatedSessionClaims`), `backend/internal/api/redisgate.go:31-33,108-121` (the shared version
 // signal) and `backend/internal/config/{config.go:4753,4759-4766,store_index.go:147-172}`.
 // Apache-2.0. See NOTICE.

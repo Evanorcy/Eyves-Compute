@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/server/server.go:645-692`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/server/server.go:645-692`
 // (`adminPathPlaceholder`, `adminNoncePlaceholder`, `serveSPAIndex`) and the four
 // assertions of `backend/internal/server/spa_root_test.go` (Apache-2.0). See NOTICE.
 

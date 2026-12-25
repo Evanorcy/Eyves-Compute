@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/config/store_meta.go:150-332` (`metaEntries`).
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/config/store_meta.go:150-332` (`metaEntries`).
 //
 // Differential fixture: crates/eyves-configstore/tests/meta_entries.csv (631 rows), recorded and replayed by
 // refbackend/internal/config/rustoracle_meta_entries_test.go against the real unexported function and the
@@ -201,7 +201,7 @@ where
     out.push(secret_key("admin_totp_secret", gstr(cfg, |c| &c.admin_totp_secret), provider()));
     out.push(bool_key("admin_totp_enabled", gbool(cfg, |c| c.admin_totp_enabled)));
     // Go converts the stored counter to `int` inside the getter, so the plan is the `Int` one and `%T` is
-    // `int`, even though the field is `int64` (`AdminTOTPLastCounter`, config.go:2455) and the port's is `u64`.
+    // `int`, even though the field is `int64` (`AdminTOTPLastCounter`, config.go:2479) and the port's is `u64`.
     out.push(int_key("admin_totp_last_counter", gi64(cfg, |c| c.admin_totp_last_counter as i64)));
     out.push(typed_json_key(
         "admin_backup_codes",

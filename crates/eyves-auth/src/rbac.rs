@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/rbac/rbac.go:19-342`
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/rbac/rbac.go:19-342`
 // (Permission constants, `Role.HasPermission`, `BuiltinRoles`, `Engine`, `AdminConsoleRole`,
 // `MigrateLegacyRole`). Apache-2.0. See NOTICE.
 

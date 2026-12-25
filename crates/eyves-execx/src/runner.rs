@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/kvm/kvm.go:6608-6641`,
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/kvm/kvm.go:6608-6641`,
 // `backend/internal/lxc/lxc.go:5714-5735`,
 // `backend/internal/api/container_stats.go:463-482`,
 // `backend/internal/api/antispoof.go:226-234` (Apache-2.0). See NOTICE.

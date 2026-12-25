@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports behaviour from EyvesCloud v3.6.37 `backend/internal/config/store_postgres.go:40-77`
+// Ports behaviour from EyvesCloud v3.6.37+db49fdb `backend/internal/config/store_postgres.go:40-77`
 // (Apache-2.0). See NOTICE for the full provenance statement.
 
 //! SQL placeholder rebinding: `?` → `$n` for PostgreSQL.
@@ -56,7 +56,7 @@ pub const MAX_PLACEHOLDERS: usize = u16::MAX as usize;
 /// * Backslash escapes, dollar-quoted strings (`$$ ... $$`) and `--` / `/* */`
 ///   comments are **not** special-cased, so a `?` inside them is rewritten. The
 ///   Go code behaves identically. `tests/contract.rs` replays all 143 SQL literals
-///   lifted from the v3.6.37 backend and asserts none of them uses one of those
+///   lifted from the v3.6.37+db49fdb backend and asserts none of them uses one of those
 ///   constructs (`corpus_avoids_the_unhandled_quote_contexts`), so the caveat stays
 ///   theoretical until someone writes such a statement.
 #[inline]

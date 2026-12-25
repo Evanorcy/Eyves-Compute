@@ -2,7 +2,7 @@
 //
 // Foundational types for the EyvesCloud Rust port.
 //
-// Provenance: behaviour modelled on EyvesCloud v3.6.37 `backend/internal/config` —
+// Provenance: behaviour modelled on EyvesCloud v3.6.37+db49fdb `backend/internal/config` —
 // `panel_access.go`, `ssl_paths.go`, `store_cells.go`, `store_batch.go`, `store_meta.go`,
 // `nodetoken_crypto.go`, `secrets_at_rest.go`, `secret_registry.go`, plus the update-source /
 // language normalisers in `config.go` (Apache-2.0). See NOTICE.

@@ -2,7 +2,7 @@
 //
 // RS-07f: `mime.TypeByExtension`, ported from the Go standard library.
 //
-// Provenance: EyvesCloud v3.6.37 `backend/go.mod:3` pins `go 1.26.11`, and the panel reaches this
+// Provenance: EyvesCloud v3.6.37+db49fdb `backend/go.mod:3` pins `go 1.26.11`, and the panel reaches this
 // function through `internal/server/server.go:612` (`http.FileServer(webFS)`) →
 // `net/http.serveContent` (`fs.go:289`), which asks `mime.TypeByExtension(filepath.Ext(name))` for
 // every file it serves out of the embedded web tree. Ported from `src/mime/type.go:164-195`
@@ -49,7 +49,7 @@
 //!   same masked binary is rebuilt with the older Go. The 64 below are go1.26.11's because
 //!   `backend/go.mod:3` names it.
 //! * **`AddExtensionType`.** It mutates the same two maps at runtime (`type.go:233-239`), and the
-//!   panel never calls it: `grep -rn --include='*.go' -e '"mime"' -e 'mime\.' backend` over v3.6.37
+//!   panel never calls it: `grep -rn --include='*.go' -e '"mime"' -e 'mime\.' backend` over v3.6.37+db49fdb
 //!   returns nothing at all, tests included, so `net/http` is the package's only caller here.
 //!   Porting a mutable global for a call site that does not exist would be inventing state.
 //! * **The sniff fallback.** `serveContent` consults the extension *first* and only reads 512 bytes

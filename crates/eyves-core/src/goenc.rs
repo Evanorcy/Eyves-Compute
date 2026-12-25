@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/config`'s JSON *writes*: every `app_meta` key whose
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/config`'s JSON *writes*: every `app_meta` key whose
 // value is a struct or a list of structs reaches the database through `json.Marshal` (store_meta.go:99
 // `jsonKey`, :131 `jsonSecretKey`, secrets_at_rest.go:83 `marshalEncryptingFields`).
 //
@@ -48,7 +48,7 @@ pub fn int(out: &mut Vec<u8>, v: i64) {
     out.extend_from_slice(v.to_string().as_bytes());
 }
 
-/// `uintEncoder` (encode.go:398).
+/// `uintEncoder` (encode.go:561).
 pub fn uint(out: &mut Vec<u8>, v: u64) {
     out.extend_from_slice(v.to_string().as_bytes());
 }
@@ -69,7 +69,7 @@ pub fn string(out: &mut Vec<u8>, v: &[u8]) {
     append_json_string(out, v, true);
 }
 
-/// `floatEncoder` (encode.go:588): `strconv.AppendFloat(…, 'g', -1, 64)`, which is what
+/// `floatEncoder` (encode.go:571): `strconv.AppendFloat(…, 'g', -1, 64)`, which is what
 /// [`gojson`]'s number writer already reproduces — including the refusal that this path can actually hit,
 /// since a `float64` struct field can hold a NaN while a decoded document cannot.
 pub fn float(out: &mut Vec<u8>, v: f64) -> Result<(), Error> {

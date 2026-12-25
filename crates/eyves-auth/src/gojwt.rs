@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/api/auth.go:303-311` plus the subset of
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/api/auth.go:303-311` plus the subset of
 // `github.com/golang-jwt/jwt/v5@v5.2.2` that call reaches — `parser.go` (`Parse`, `ParseUnverified`,
 // `splitToken`, `DecodeSegment`), `validator.go`, `map_claims.go`, `types.go` (`newNumericDate…`),
 // `hmac.go`, `none.go`, `errors.go`, `errors_go1_20.go` — and from Go's `encoding/base64` decoder.

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/config/config.go`:
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/config/config.go`:
 //   :2398 DefaultUpdateSourceComponents   (reads `version.Repo`, injected here as a parameter)
 //   :2428 retiredDefaultUpdateSources, :2431 isRetiredDefaultUpdateSource
 //   :2443 NormalizeUpdateSource
@@ -51,7 +51,7 @@ const FALLBACK_PLATFORM: &str = "codeberg";
 const FALLBACK_OWNER: &str = "fenhaolost";
 const FALLBACK_REPO: &str = "eyves-vm-panel";
 
-/// `retiredDefaultUpdateSources` (config.go:2428): triples that were some release's **built-in default**,
+/// `retiredDefaultUpdateSources` (config.go:2426-2428): triples that were some release's **built-in default**,
 /// and therefore got written into somebody's `app_meta`. GitHub's `eyves86/eyves-vm-panel` is dead (its
 /// Release API answers 404) and the project moved to Codeberg, but changing the built-in default alone
 /// does not help an existing install: the precedence is *config over built-in*, so the panel keeps

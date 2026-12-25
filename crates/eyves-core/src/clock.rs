@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/config/config.go:5497-5517`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/config/config.go:5497-5517`
 // (`Node.LastSeenTime`, `Node.HeartbeatFresh`) plus the microsecond clock that
 // manual constraint A-6 requires for new tables, plus stdlib `net/http`'s date
 // pair — `setLastModified`'s format and `ParseTime`'s three layouts — which is the
@@ -328,7 +328,7 @@ fn days_in_month(y: i64, m: u32) -> u32 {
 
 // ---- the HTTP date -------------------------------------------------------------------------------
 //
-// EyvesCloud v3.6.37 `backend/vendor`-equivalent stdlib: `net/http/fs.go`'s `setLastModified` and
+// EyvesCloud v3.6.37+db49fdb `backend/vendor`-equivalent stdlib: `net/http/fs.go`'s `setLastModified` and
 // `net/http/header.go`'s `ParseTime`, both built on `time/format.go`'s layout engine. Every cell of
 // `tests/http_date.csv` (151 rows, replayed by `tests/stdlib_corpus.rs`) is the output of the real Go
 // function, called by `tools/oracles/servecontent/oracle_test.go`.

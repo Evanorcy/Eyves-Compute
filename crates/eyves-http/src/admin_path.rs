@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports EyvesCloud v3.6.37 `backend/internal/config/config.go:1281-1342`
+// Ports EyvesCloud v3.6.37+db49fdb `backend/internal/config/config.go:1281-1342`
 // (`DefaultAdminPath`, `reservedAdminPathPrefixes`, `NormalizeAdminPath`,
 // `CurrentAdminPath`, `AdminPathForRequest`) (Apache-2.0). See NOTICE.
 

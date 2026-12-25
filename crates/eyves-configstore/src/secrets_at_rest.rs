@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/config`:
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/config`:
 //   secrets_at_rest.go:35-44   DecryptSecretAtRest (the read-side arm the JSON boundary calls)
 //   secrets_at_rest.go:83      marshalEncryptingFields
 //   secrets_at_rest.go:105     unmarshalDecryptingFields

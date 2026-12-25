@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ports behaviour from EyvesCloud v3.6.37 `backend/internal/config/origins.go:10-141`
+// Ports behaviour from EyvesCloud v3.6.37+db49fdb `backend/internal/config/origins.go:10-141`
 // (Apache-2.0). See NOTICE for the full provenance statement.
 
 //! Origin allowlist: the decision behind CORS, the WebSocket handshake and the CSRF guard.

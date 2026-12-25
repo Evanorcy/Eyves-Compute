@@ -87,7 +87,7 @@ impl std::error::Error for UrlError {}
 /// message quotes operator text — text that can contain a quote, a tab or a U+2028, none of which a
 /// `%q` is allowed to pass through unchanged.
 ///
-/// `appendEscapedRune` (`strconv/quote.go:68-120`), in its order:
+/// `appendEscapedRune` (`strconv/quote.go:64-115`), in its order:
 ///
 /// * `"` and `\` are always backslashed. A **single quote is not**: `strconv.Quote("a'b") == "\"a'b\""`,
 ///   because only the surrounding quote character gets escaped. (An earlier draft of this function

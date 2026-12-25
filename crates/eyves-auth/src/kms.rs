@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// Ported from EyvesCloud v3.6.37 `backend/internal/kms/kms.go` (the whole file: 20-148) plus the
+// Ported from EyvesCloud v3.6.37+db49fdb `backend/internal/kms/kms.go` (the whole file: 20-148) plus the
 // AES-256-GCM behaviour it reaches through `crypto/aes`, `crypto/cipher` and `crypto/rand`, and Go's
 // `encoding/base64` / `strconv.Atoi` / `strings` semantics on the way in. Apache-2.0. See NOTICE.
 

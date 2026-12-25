@@ -2,9 +2,10 @@
 
 A Rust implementation of the EyvesCloud control panel: backend crates, and the panel front end
 that talks to them. It is a **port**, not a rewrite from a description — every rule here is
-traced to a specific file and line of the Go original at tag `v3.6.37` (commit `70ccdae`,
-Apache-2.0), and every trace is recorded in [`NOTICE`](NOTICE) and in the header comment of the
-source file that carries it.
+traced to a specific file and line of the Go original at commit `db49fdb` of the `v3.6.37` line
+(Apache-2.0), and every trace is recorded in [`NOTICE`](NOTICE) and in the header comment of the
+source file that carries it. Two committed programs re-check those traces rather than trusting
+them: `tools/oracles/cfgschema` and `tools/oracles/citeaudit`.
 
 Status: the foundation is in place and green; no request handler executes business logic yet.
 What exists is the layer a panel is impossible to build *without* — path and routing semantics,
