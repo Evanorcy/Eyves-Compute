@@ -10,7 +10,7 @@ Provenance for each behaviour, and which of them has a real Go answer on record:
 
 ## What lives here
 
-45 files / 21,120 source lines. Two groups, and the distinction matters more than the layout:
+46 files / 21,495 source lines. Two groups, and the distinction matters more than the layout:
 
 **Standard-library ports.** Go code in this panel calls these, and the panel's behaviour *is*
 their behaviour, so they are ported as written rather than re-implemented "equivalently":
@@ -26,6 +26,7 @@ their behaviour, so they are ported as written rather than re-implemented "equiv
 | `gonetip.rs` | 573 | `net/netip` (`ParsePrefix`, `Masked`, `Contains`) and the `net` split helpers |
 | `gofilepath.rs` | 368 | `path/filepath` |
 | `gomime.rs` | 164 | `mime` — `TypeByExtension` over go1.26.11's 64-entry built-in table, and *only* that table |
+| `gosniff.rs` | 374 | `net/http` — `DetectContentType` over the 51-entry **ordered** `sniffSignatures` table, first match wins |
 | `gob64.rs` / `gohex.rs` | 321 | `encoding/base64` (`StdEncoding`) / `encoding/hex` |
 | `clock.rs` | 461 | the `time` subset the panel depends on, in the microsecond-integer form **A-6** demands |
 
@@ -43,7 +44,9 @@ that holds a type every driver must reach to be the bottom crate:
 `cfg_model/` and the fixture builder under `tests/cfg_fixture/` are **generated** by
 `gen_cfg_model.py` from one table that also emits the Go builder the oracle calls, so neither
 side hand-typed a field (**RD-20**'s one-standard-one-implementation rule). Regeneration is checked by
-`--check`, not by eye.
+`--check`, not by eye. `sniff.csv` is the tenth and the only one whose generator is still
+on this host: it is committed at `tools/oracles/sniff/` (**RT-52**), and it is the only corpus in this
+crate that regenerates without the upstream tree.
 
 `panel_access` arrived from `eyves-configstore` in RS-04b-2a and `gourl` arrived from
 `eyves-auth` in RS-07c; both old paths still resolve as re-exports. Those shells are deleted
@@ -52,9 +55,9 @@ behavioural diff unreviewable (**RD-22②**: a move changes visibility and names
 
 ## Contract surface
 
-9 corpora under `tests/` (10,989 file lines, header included), replayed by
+10 corpora under `tests/` (13,758 file lines, header included), replayed by
 `tests/stdlib_corpus.rs` (the stdlib ports) and `tests/cfg_model_corpus.rs` (the generated
-model). Every one of them is written by a real `TestReal*` in
+model). Nine of them are written by a real `TestReal*` (or a `main.go`) under
 `/tmp/eyves-impl/refbackend` (`internal/rs04oracle`, `internal/rs05oracle`,
 `internal/config/rustoracle_model*_test.go`, `rustoracle_fingerprint_test.go`) —
 **RT-24**: a corpus produced with `EYVES_RS_GENERATE=1` is not evidence until the same file
@@ -73,8 +76,22 @@ with a tmpfs, not `globs2` itself: an empty-but-openable globs file makes `initM
 return before the `mime.types` fallback, and the column silently becomes a second copy of the
 built-ins.
 
+`sniff.csv` (2,768 rows, 32 distinct answers) is the second corpus with a committed generator, and
+the first that needs nothing from the upstream tree: `http.DetectContentType` is exported, so
+`tools/oracles/sniff/oracle_test.go` is its own module and runs against the pinned toolchain alone
+(RT-52). The probes are built per rule rather than per file type, because three of them only differ
+from each other in where they look: 756 rows begin with a whitespace byte (170 answered `text/html`,
+which *does* resume at `firstNonWS`, and 9 that flip type outright if `exactSig` is made to honour it
+too), 222 rows are longer than the 512-byte window, and 329 are not valid UTF-8 at all — Go sniffs
+bytes and never decodes, so a port over `&str` cannot express the answer. Nineteen injected defects,
+nineteen killed: the two that a plausible-looking port survives nowhere else are a swap of the EOT
+rule with `font/ttf` (20 rows where a 34-byte wildcard beats a rule below it) and applying
+`firstNonWS` inside `exactSig`. One mutant — shortening `htmlSig`'s length guard by one — dies on an
+index-out-of-bounds panic rather than on a wrong cell, which is precisely the bug Go's `+1` is there
+to prevent.
+
 The headline rows: `cfg_fingerprint.csv` 5,095 (76 structs hashed whole + 943 fields
-separately), `cfg_model_read.csv` 3,800, `cfg_model.csv` 380 write rows, `gostrings.csv` 852,
+separately), `cfg_model_read.csv` 3,800, `sniff.csv` 2,768, `gostrings.csv` 852,
 `strconv.csv` 317. `cfg_model.csv` and `cfg_fingerprint.csv` are **two different standards over
 the same structs** — declaration-order JSON bytes versus `reflect.Kind`-grouped hashing — so
 both are pinned; RD-20 forbids two implementations of one standard, not one implementation of
@@ -92,7 +109,8 @@ assumed: the system MIME databases (31 extensions `globs2` adds, 24 `/etc/mime.t
 **12 it rewrites**, all of them visible as columns in `mime_type.csv`), the fact that
 `builtinTypesLower` is a *toolchain* constant (16 entries in go1.25.0 against 64 here — 107 of
 228 rows change), and `net/http`'s sniff fallback, which `serveContent` reaches only when the
-extension answers nothing and which is not this module's question.
+extension answers nothing and which is not this module's question (RS-07g pins that fallback in
+`gosniff`, and `sniff.csv` is where it is settled).
 
 ## Ground rules for adding to this crate
 

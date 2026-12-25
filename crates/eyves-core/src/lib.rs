@@ -103,6 +103,7 @@ pub mod gomime;
 pub mod gohex;
 pub mod gojson;
 pub mod gonetip;
+pub mod gosniff;
 pub mod gostr;
 pub mod gostrings;
 pub mod gourl;

@@ -8,7 +8,10 @@ License   : Apache License 2.0, Version 2.0, January 2004
             Appendix copyright line filled in ("Copyright 2026 EyvesCloud Rust port
             contributors"), which is the name `Cargo.toml` declares as `authors`.
 Copyright : EyvesCloud (EyvesCloud v3.6.37), github.com/fenhaolost/eyves-vm-panel
-Updated on: 2026-12-25 (RS-08a: the eight subtree path-remainder helpers of
+Updated on: 2026-12-25 (RS-07g: `net/http.DetectContentType` -> eyves-core/gosniff.rs, replayed
+            against 2,768 byte strings whose generator is committed under tools/oracles/sniff/ -
+            the first corpus that needs no upstream tree, only the pinned toolchain;
+            RS-08a: the eight subtree path-remainder helpers of
             `internal/api` -> eyves-http/subpath.rs, whose corpus came from a `go test`
             oracle run *inside* the pinned upstream tree because all eight are
             unexported; RS-07f: `mime.TypeByExtension` -> eyves-core/gomime.rs, probed
@@ -1363,11 +1366,13 @@ Updated on: 2026-12-25 (RS-08a: the eight subtree path-remainder helpers of
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (77 corpus files, 31,672 lines, counted 2026-12-25; 41 of
+  eyves-impl/refbackend (78 corpus files, 34,441 lines, counted 2026-12-25; 41 of
   those lines are `embed_select.csv` rows whose oracle is `go build` on this
   host, 228 are `mime_type.csv` rows whose oracle is `go run` in a mount
-  namespace, and 1,725 are `subpath.csv` rows whose oracle is `go test` inside
-  the pinned upstream tree itself, none of them a file in that tree - see §6).
+  namespace, 1,725 are `subpath.csv` rows whose oracle is `go test` inside
+  the pinned upstream tree itself, and 2,768 are `sniff.csv` rows whose oracle is
+  `go test` against an exported stdlib function from a module committed under
+  `tools/oracles/sniff/` - none of them a file in that tree - see §6).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1514,7 +1519,8 @@ Updated on: 2026-12-25 (RS-08a: the eight subtree path-remainder helpers of
                        registrations), the request-line adapter, the HTTPS 301,
                        the two refusal shapes, sslEnabled, clientAddress
     Go stdlib ported here  net/url, net, net/netip, net/http (Cookie, ServeMux,
-                       ReadRequest), encoding/json (decode *and* encode),
+                       ReadRequest, DetectContentType), encoding/json (decode
+                       *and* encode),
                        encoding/base64, encoding/hex, strconv, strings, unicode,
                        unicode/utf8, path/filepath, mime (`TypeByExtension`),
                        time (RFC3339), and the AES-GCM / ed25519 agreement
@@ -1522,7 +1528,7 @@ Updated on: 2026-12-25 (RS-08a: the eight subtree path-remainder helpers of
                        used to close these entries no longer reconcile with any
                        measurement reproducible from the tree, so they are
                        replaced by their definition: `crates/*/src/*.rs`, counted
-                       2026-12-25 - eyves-core 21,120 (of which 6,490 are
+                       2026-12-25 - eyves-core 21,495 (of which 6,864 are
                        standard-library ports), eyves-auth 4,303, eyves-http
                        5,242 - to which its `tests/` add 2,213 lines of replay and
                        5,707 of corpus. `strings.ToLower` joined that list in
@@ -1574,6 +1580,38 @@ Updated on: 2026-12-25 (RS-08a: the eight subtree path-remainder helpers of
                        guards a different thing, namely that an answer comes from
                        the toolchain rather than from host state that happens to
                        be stable between one invocation and the next.
+                       `net/http.DetectContentType` joined the same list in
+                       RS-07g (`eyves-core/gosniff.rs`, 374 lines), and it is the
+                       entry where the *order of a table* is the behaviour: the 51
+                       signatures of `sniff.go:66-190` are scanned front to back and
+                       the first match wins, so the EOT rule's 34-byte wildcard sits
+                       above `font/ttf`, `font/otf`, `wOFF` and the archive types and
+                       swallows their bodies, while `video/mp4` and `video/webm` sit
+                       above the wildcard and keep theirs. `sniff.csv` holds 2,768
+                       byte strings and all 32 answers, of which 222 are longer than
+                       the 512-byte window, 329 are not valid UTF-8 (Go sniffs bytes
+                       and never decodes, which is why the port takes `&[u8]`), and
+                       756 begin with a whitespace byte - the three ways the table
+                       treats leading whitespace being the reason one probe set is
+                       not enough: `htmlSig` always resumes at `firstNonWS`,
+                       `maskedSig` only for `<?xml`, and `exactSig` never, so
+                       `" %PDF-"` is text and not a PDF. The oracle is
+                       `tools/oracles/sniff/oracle_test.go`, a module of its own that
+                       needs the pinned toolchain and nothing else, run twice with
+                       byte-identical output (RT-50) and identical again after
+                       gofmt. Nineteen injected defects, nineteen killed - including
+                       the two a confident port would otherwise ship: moving the EOT
+                       rule below `font/ttf` (20 rows, and the table invariant test
+                       as well) and letting `exactSig` honour `firstNonWS` (9 rows).
+                       The one mutant that dies on an index-out-of-bounds panic
+                       rather than a wrong cell is Go's `len(data) < len(h)+1` guard
+                       shortened by one, which is exactly the failure that guard
+                       exists to prevent. Not pinned on this card, and recorded
+                       rather than glossed: the *caller* - `serveContent`'s
+                       three-step order of an already-set header, the extension, then
+                       512 sniffed bytes (`fs.go:288-301`) - has no corpus of its own
+                       yet, so no caller may compose the two and label the result
+                       upstream's `Content-Type`.
 
   Not pinned - no differential evidence exists for these yet
     internal/api      87,738 non-test lines / 168 files. Only the routing layer
@@ -1684,14 +1722,16 @@ Updated on: 2026-12-25 (RS-08a: the eight subtree path-remainder helpers of
                       `//go:embed module` stays out of scope with the rest of
                       billing (§4). `mime.TypeByExtension` was the other half of
                       that sentence and is no longer unpinned (RS-07f, §6
-                      "pinned"); what is left unpinned on this card is the
-                      caller, not the lookup: `serveContent` only consults the
-                      extension and falls back to 512 bytes of
-                      `DetectContentType` when it answers nothing
-                      (`fs.go:288-301`), so `.woff2` - absent from every
-                      built-in table - is still an unanswered question, and
-                      until it is ported no caller may compose the two and call
-                      the result upstream's `Content-Type`.
+                      "pinned"), and neither is the fallback it reaches for:
+                      `DetectContentType` is pinned by RS-07g, so `.woff2` - absent
+                      from every built-in table, and answered `font/woff2` by the
+                      `wOF2` signature - is a settled question, and `sniff.csv`
+                      carries the rows. What is left unpinned on this card is the
+                      caller, not either lookup: `serveContent`'s order of an
+                      already-set header, the extension, then 512 sniffed bytes
+                      (`fs.go:288-301`) has no corpus of its own, so no caller may
+                      compose the two and call the result upstream's
+                      `Content-Type`.
 
   Gaps that no corpus can close on this machine, recorded rather than hidden
     RT-1   the generated schema has never been executed against a real
@@ -1869,13 +1909,14 @@ Updated on: 2026-12-25 (RS-08a: the eight subtree path-remainder helpers of
            different helpers on purpose. Same root as RT-47 (empty element vs
            empty list), which this encoding also dissolves: `{}` and `{"": ""}`
            cannot collapse because each item carries its own length.
-    RT-52  76 of the 77 corpus files have no generator on this host. The
+    RT-52  76 of the 78 corpus files have no generator on this host. The
            harnesses lived in `/tmp/eyves-impl/refbackend`, a scratch copy of
            the upstream backend with one `rustoracle_*.go` added per card, and
-           that tree has been cleaned off this machine; the only oracle that
-           survived is RS-08a's, because it was written into the pinned
-           snapshot rather than into a copy, and it is now committed under
-           `tools/oracles/`. What this does not cost: every corpus is
+           that tree has been cleaned off this machine; the two corpora with a
+           generator on this host are RS-08a's, whose oracle was written into the
+           pinned snapshot rather than into a copy, and RS-07g's, whose oracle
+           needs no tree at all because `http.DetectContentType` is exported -
+           both are committed under `tools/oracles/`. What this does not cost: every corpus is
            committed, its cells were emitted by real Go while the harness
            existed, and `cargo test --workspace` replays all of them, so no
            assertion changed. What it does cost: (a) a probe cannot be *added*

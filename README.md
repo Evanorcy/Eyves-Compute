@@ -44,7 +44,7 @@ Measured on this commit (`find <member>/src -name '*.rs'`, and `tests/*.csv` for
 
 | member | what it owns | src | corpora |
 |---|---|---:|---:|
-| [`crates/eyves-core`](crates/eyves-core/README.md) | shared vocabulary, the envelope/error shape, the `EyvescloudConfig` document type with Go's JSON encode/decode paths, panel access policy, and the Go standard-library ports (`gofilepath`, `gourl`, `gomime`, `gostrings`, `gohex`, `gostr`) | 45 files / 21,120 | 9 / 10,989 |
+| [`crates/eyves-core`](crates/eyves-core/README.md) | shared vocabulary, the envelope/error shape, the `EyvescloudConfig` document type with Go's JSON encode/decode paths, panel access policy, and the Go standard-library ports (`gofilepath`, `gourl`, `gomime`, `gosniff`, `gostrings`, `gohex`, `gostr`) | 46 files / 21,495 | 10 / 13,758 |
 | [`crates/eyves-configstore`](crates/eyves-configstore/README.md) | the configuration edge: stored-key normalisation, `app_meta` cells and diffs, the secret registry and secrets at rest, which file may be read as a certificate, the node token | 11 / 5,054 | 19 / 4,824 |
 | [`crates/eyves-http`](crates/eyves-http/README.md) | the HTTP edge: 341 registrations and the `ServeMux` match, request-line adapter, redirects and denials, embed tree, login throttle, path remainders | 12 / 5,242 | 13 / 5,707 |
 | [`crates/eyves-auth`](crates/eyves-auth/README.md) | who may call: cookies, CSRF, JWT/session claims, origin checks, RBAC, KMS/license primitives | 12 / 4,303 | 35 / 9,696 |
@@ -52,7 +52,7 @@ Measured on this commit (`find <member>/src -name '*.rs'`, and `tests/*.csv` for
 | [`crates/eyves-execx`](crates/eyves-execx/README.md) | the only crate allowed to start a process: argv-only `CommandSpec`, deadline, never-discarded failure | 5 / 1,305 | — |
 | [`apps/panel-web`](apps/panel-web/README.md) | the panel front end (Dioxus), outside the backend dependency graph | 12 / 2,774 | — |
 
-Workspace totals: 102 source files / 41,642 lines, and 77 corpora / 31,672 lines.
+Workspace totals: 103 source files / 42,017 lines, and 78 corpora / 34,441 lines.
 
 Dependency direction and capability isolation are gates, not conventions. `cargo test -p
 eyves-execx gates` runs seven of them, and the three that hold the shape of this workspace are
@@ -73,24 +73,28 @@ cargo test -p eyves-execx gates # the dependency-direction and capability gates
 cargo doc --no-deps             # must stay warning-free; the doc tables are the review surface
 ```
 
-Current state: 404 tests pass across 16 test binaries and 7 doc-test targets, 0 failures.
+Current state: 406 tests pass across 16 test binaries and 7 doc-test targets, 0 failures.
 
 The tree is deliberately not rustfmt-normalised — prose in the module docs is hand-wrapped to the
 width of the reasoning, and formatting churn in a diff is noise in a port whose diffs are supposed
 to read as evidence. Do not add a `cargo fmt` step to the acceptance run.
 
-Regenerating a corpus needs the upstream Go tree and the pinned toolchain. The command for each
+Regenerating a corpus needs the pinned Go toolchain, and for anything that reaches an unexported
+upstream symbol the pinned tree as well. The command for each
 fixture is written in the module docs of the test file that replays it (see
 `crates/eyves-http/tests/http_contract.rs` for the fullest set), next to the name of the oracle
 file inside the Go tree that produced it. The offline case is the normal one here: `GOPROXY=off`
 and `cargo build --offline` both succeed on the build host, which is why the pinned versions in
 `Cargo.toml` are written with `=`.
 
-One caveat, recorded rather than tidied away (**RT-52**): the harnesses for 76 of the 77 corpus
+One caveat, recorded rather than tidied away (**RT-52**): the harnesses for 76 of the 78 corpus
 files lived in a scratch copy of the backend under `/tmp`, and that tree is gone — so those fixtures
-still replay, but they cannot be regenerated on this host without re-authoring their oracle. The
-one surviving generator is committed under [`tools/oracles/`](tools/oracles/README.md), and the
-rule going forward is that a generator is committed before the corpus it writes.
+still replay, but they cannot be regenerated on this host without re-authoring their oracle. The two
+surviving generators are committed under [`tools/oracles/`](tools/oracles/README.md) — RS-08a's
+`subpath_oracle_test.go`, which has to be copied into the upstream tree because the helpers it calls
+are unexported, and RS-07g's `sniff/`, which is a separate module that needs nothing but the pinned
+toolchain because `http.DetectContentType` is exported. The rule going forward is that a generator is
+committed before the corpus it writes.
 
 ## What is deliberately not here yet
 

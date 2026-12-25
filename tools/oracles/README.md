@@ -15,9 +15,16 @@ never the other way round.
 | file | corpus | card | how to run |
 |---|---|---|---|
 | [`subpath_oracle_test.go`](subpath_oracle_test.go) | `crates/eyves-http/tests/subpath.csv` (1,725 rows) | RS-08a | header comment of the file |
+| [`sniff/oracle_test.go`](sniff/oracle_test.go) | `crates/eyves-core/tests/sniff.csv` (2,768 rows) | RS-07g | `cd tools/oracles/sniff && GOTOOLCHAIN=go1.26.11 GOPROXY=off EYVES_RS_OUT=/tmp/sniff.csv go test . -run TestRealSniffOracle -count=1` |
 
-Verified on 2026-12-25: two runs of the committed file are byte-identical to each other and to the
-corpus in `tests/`.
+`subpath_oracle_test.go` has to be copied into the snapshot's `internal/api` package because every
+function it calls is unexported. `sniff/` does not: `http.DetectContentType` is exported, so that
+directory is a self-contained module needing only the pinned toolchain — which is the shape to prefer
+when the surface allows it.
+
+Verified on 2026-12-25: two runs of each committed file are byte-identical to each other and to the
+corpus in `tests/`; for `sniff/` a third run after a `gofmt -w` of the generator was also identical,
+so the fixture does not depend on the harness's own formatting.
 
 ## What is not, and what that costs
 
@@ -43,8 +50,9 @@ probes have to be the ones the Rust test expects, and the cell escaping has to m
 
 ## Adding a new oracle
 
-1. Write the harness as a `_test.go` in the upstream package whose unexported behaviour is being
-   pinned, gated on an output-path env var so it skips in a normal `go test ./...`.
+1. Write the harness as a `_test.go` — in the upstream package whose unexported behaviour is being
+   pinned, or in its own module here when the surface is exported — gated on an output-path env var so
+   it skips in a normal `go test ./...`.
 2. Escape every cell the way `rsEsc` in `subpath_oracle_test.go` does — `\\`, `\n`, `\r`, `\t`,
    `\xNN` for bytes `< 0x20` or `>= 0x80`, plus `\x2c` and `\x22`. Then no cell ever needs CSV
    quoting, and a probe holding a comma cannot shift the columns.

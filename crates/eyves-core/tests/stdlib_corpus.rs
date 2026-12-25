@@ -15,6 +15,7 @@
 //! | `json_marshal.csv` | 146 | `json.Unmarshal(data,&any)` then `json.Marshal(doc)`, the encoder's raw-byte string arm, and its non-finite refusal |
 //! | `gostrings.csv` | 852 | `strings.TrimSpace`/`EqualFold`, `strings.ToUpper(s) == UPPER`, `strings.ToLower` both shapes, `utf8.DecodeRune` |
 //! | `mime_type.csv` | 228 | `mime.TypeByExtension`, in three mount namespaces (built-in table only, `/etc/mime.types`, `globs2`) |
+//! | `sniff.csv` | 2,768 | `http.DetectContentType` on 2,768 byte strings, 222 of them longer than the 512-byte window |
 //!
 //! These are the files that belong in `eyves-core` because they test a *standard library* port, which is
 //! where `eyves-core` keeps it — RS-04's two, RS-05's three, and RS-07f's `mime`. The panel-specific
@@ -28,7 +29,7 @@ mod support;
 use eyves_core::gofilepath;
 use eyves_core::gomime;
 use eyves_core::gojson;
-use eyves_core::gonetip;
+use eyves_core::{gonetip, gosniff};
 use eyves_core::gostr;
 use eyves_core::gostrings;
 use support::{records, unescape_cell};
@@ -461,3 +462,153 @@ fn gomime_table_holds_the_invariants_the_lookup_relies_on() {
     }
 }
 
+/// `sniff.csv`: what Go's `http.DetectContentType` answers for one byte string.
+///
+/// The oracle is `tools/oracles/sniff/oracle_test.go`, which calls the exported stdlib function
+/// directly — no upstream tree required, and the same file is what makes this corpus regenerable
+/// (RT-52). Generated twice and byte-compared (RT-50).
+///
+/// Inputs go through [`unescape_cell`]: the probe column is bytes, not text, and the whole point of
+/// the fixture is that 329 of the 2,768 rows are not valid UTF-8 — Go sniffs bytes and never
+/// decodes, so a port taking `&str` cannot express the answer at all.
+#[test]
+fn sniff_rows_match_go() {
+    let rows = records("sniff.csv");
+    let mut failures: Vec<String> = Vec::new();
+    for row in &rows {
+        let probe = unescape_cell(&row[0]);
+        let want = cell(row, 1);
+        let got = gosniff::detect_content_type(&probe);
+        if got != want {
+            failures.push(format!(
+                "{} [{} bytes]: go {want}, port {got}",
+                row[0],
+                probe.len()
+            ));
+        }
+    }
+    report("sniff.csv", &failures);
+}
+
+/// The invariants the scan depends on and the corpus alone would not say out loud.
+///
+/// The counterpart to [`gomime_table_holds_the_invariants_the_lookup_relies_on`]. `gomime` looks its
+/// extension up by binary search, so the property that matters is *sortedness*; `gosniff` scans front
+/// to back and stops at the first match, so the property that matters is that the order is Go's, that
+/// `textSig` is alone at the end, and that no entry is dead code — `maskedSig.match` returns `""` for a
+/// mask/pat length mismatch (`sniff.go:216`) instead of failing, so a typo there is invisible until a
+/// body of that type is served.
+#[test]
+fn sniff_table_holds_the_invariants_the_scan_relies_on() {
+    let sigs = gosniff::SIGNATURES;
+    assert_eq!(sigs.len(), 51, "go1.26.11's sniffSignatures holds 51 entries");
+
+    // textSig last, and the only one of its kind.
+    assert!(matches!(sigs[50], gosniff::SniffSig::Text { .. }), "textSig must stay last");
+    assert_eq!(sigs.iter().filter(|s| matches!(s, gosniff::SniffSig::Text { .. })).count(), 1);
+    assert_eq!(sigs.iter().filter(|s| matches!(s, gosniff::SniffSig::Mp4 { .. })).count(), 1);
+
+    let mut dead: Vec<String> = Vec::new();
+    let mut nameless: Vec<String> = Vec::new();
+    for (i, sig) in sigs.iter().enumerate() {
+        let ct = sig.content_type();
+        if ct.is_empty() {
+            nameless.push(format!("entry {i}"));
+        }
+        assert_ne!(ct, gosniff::OCTET_STREAM, "entry {i} answers the fallback");
+        match sig {
+            gosniff::SniffSig::Masked { mask, pat, skip_ws, .. } => {
+                if mask.len() != pat.len() {
+                    dead.push(format!("entry {i}: mask {}, pat {}", mask.len(), pat.len()));
+                }
+                if *skip_ws && ct != "text/xml; charset=utf-8" {
+                    panic!("entry {i} sets skipWS; sniff.go:83 sets it for <?xml alone");
+                }
+            }
+            gosniff::SniffSig::Exact { sig, .. } => {
+                assert!(!sig.is_empty(), "entry {i} is an empty prefix, which matches every body");
+            }
+            _ => {}
+        }
+    }
+    assert!(dead.is_empty(), "masked entries that can never match: {dead:?}");
+    assert!(nameless.is_empty(), "entries with no content type: {nameless:?}");
+
+    // The EOT entry, which is the reason the order is observable at all.
+    let gosniff::SniffSig::Masked { mask, pat, ct, .. } = sigs[39] else {
+        panic!("entry 39 is the EOT rule in go1.26.11");
+    };
+    assert_eq!(ct, "application/vnd.ms-fontobject");
+    assert_eq!((mask.len(), pat.len()), (36, 36));
+    assert!(mask[..34].iter().all(|&b| b == 0), "the first 34 bytes are wildcards");
+    assert_eq!(mask[34..], [0xFF, 0xFF]);
+    assert_eq!(pat[34..], [b'L', b'P']);
+
+    let at = |want: &str| sigs.iter().position(|s| s.content_type() == want).unwrap();
+    let mp4 = sigs.iter().position(|s| matches!(s, gosniff::SniffSig::Mp4 { .. })).unwrap();
+    assert_eq!(mp4, 37);
+    assert!(mp4 < at("video/webm"), "mp4 precedes webm");
+    assert!(at("video/webm") < 39 && 39 < at("font/ttf"), "EOT sits between webm and font/ttf");
+    assert!(at("image/x-icon") < 39, "the icon rules are above EOT and keep their bodies");
+    assert!(at("audio/mpeg") < 39, "ID3 is above EOT too");
+
+    // Coverage in both directions, plus the counters the module doc quotes.
+    let rows = records("sniff.csv");
+    let mut answered: std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+    let mut over_window = 0usize;
+    let mut non_utf8 = 0usize;
+    let mut leading_ws = 0usize;
+    let mut eot_over_font = 0usize;
+    let mut mp4_over_eot = 0usize;
+    let below_eot: [&[u8]; 10] = [
+        b"\x00\x01\x00\x00",
+        b"OTTO",
+        b"ttcf",
+        b"wOFF",
+        b"wOF2",
+        b"\x1f\x8b\x08",
+        b"PK\x03\x04",
+        b"Rar!\x1a\x07\x00",
+        b"Rar!\x1a\x07\x01\x00",
+        b"\x00asm",
+    ];
+    for row in &rows {
+        let probe = unescape_cell(&row[0]);
+        let ct = cell(row, 1);
+        answered.insert(ct.clone());
+        if probe.len() > gosniff::SNIFF_LEN {
+            over_window += 1;
+        }
+        if String::from_utf8(probe.clone()).is_err() {
+            non_utf8 += 1;
+        }
+        if probe.first().is_some_and(|b| matches!(b, b'\t' | b'\n' | b'\x0c' | b'\r' | b' ')) {
+            leading_ws += 1;
+        }
+        if ct == "application/vnd.ms-fontobject"
+            && below_eot.iter().any(|s| probe.starts_with(s))
+        {
+            eot_over_font += 1;
+        }
+        if probe.len() >= 36 && probe[34..36] == [b'L', b'P'] && ct == "video/mp4" {
+            mp4_over_eot += 1;
+        }
+    }
+    let table: std::collections::BTreeSet<String> =
+        sigs.iter().map(|s| s.content_type().to_string()).collect();
+    assert_eq!(table.len(), 31, "31 distinct types above the fallback");
+    for ct in &table {
+        assert!(answered.contains(ct), "{ct} is in the table but no corpus row ever answers it");
+    }
+    let strays: Vec<&String> = answered
+        .iter()
+        .filter(|a| **a != gosniff::OCTET_STREAM && !table.contains(*a))
+        .collect();
+    assert!(strays.is_empty(), "the corpus holds answers the table cannot produce: {strays:?}");
+    assert_eq!(answered.len(), 32, "the 31 table types plus the fallback");
+    assert_eq!(over_window, 222, "rows past the 512-byte window");
+    assert_eq!(non_utf8, 329, "rows that are not valid UTF-8");
+    assert_eq!(leading_ws, 756, "rows beginning with a whitespace byte");
+    assert_eq!(eot_over_font, 20, "rows where EOT beats a lower font or archive rule");
+    assert_eq!(mp4_over_eot, 3, "rows where mp4 beats EOT");
+}
