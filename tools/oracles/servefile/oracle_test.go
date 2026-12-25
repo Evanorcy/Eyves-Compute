@@ -15,7 +15,7 @@ package main
 //	fs_valid_path.csv     crates/eyves-core/tests/    eyves_core::gofs::{valid_path, localize}
 //	dir_open.csv          crates/eyves-http/tests/    eyves_http::servefile::dir_open
 //	fs_open.csv           crates/eyves-http/tests/    eyves_http::servefile::MapTree::open
-//	serve_file.csv        crates/eyves-http/tests/    eyves_http::servefile::{serve_file_fs, file_server_fs}
+//	serve_file.csv        crates/eyves-http/tests/    eyves_http::servefile::{serve_file, serve_file_fs, file_server_fs, dir_list}
 //	serve_file_tree.csv   crates/eyves-http/tests/    the input side of the four rows above
 //
 // **`serve_file_tree.csv` is inputs, not answers.** The Go side builds each tree twice - once as a
@@ -57,11 +57,20 @@ package main
 // instead of `EYVES_RS_OUT` to audit a committed corpus: it reports probes the file lacks and cells whose
 // answer moved.
 //
-// `net/http.DirList`'s HTML body is deliberately **not** recorded as an answer: `dirList` is reached
-// here only through a directory with no `index.html`, the panel routes every directory to
-// `serveSPAIndex` (`server.go:636-639`), and so the corpus records that a row *takes that arm* - the
-// status and the header names `serveFile` set before calling it - and nothing of the listing itself.
-// That deferral is RS-07j and it is written in the replaying test, not hidden here.
+// **`dirList`'s body is recorded, so this card ports it.** Fifteen rows answer a directory whose URL path
+// already ends in a slash and which holds no `index.html`, and their `sent` cell is the listing. That is
+// deliberate rather than an oversight to carve out: the panel never renders one (`server.go:636-639`
+// sends every directory to `serveSPAIndex`), but a corpus with a placeholder in those cells would let the
+// Rust port take the *arm* correctly and render anything, which is the kind of hole a card named after the
+// dispatch layer should not leave. `t1` carries the names that make the listing worth reading - HTML
+// escapes for `"` `&` `<`, a non-ASCII name, a name holding a space, and `z-dir` beside `z-dir.txt` to
+// tell "sorted by name, slash appended after" apart from "sorted by the printed string", which differ
+// because `.` is 0x2e and `/` is 0x2f.
+//
+// The three handlers probed are the three the panel can reach: `fs` is `http.FileServerFS`, which is what
+// `server.go:613` builds (there as `http.FileServer(http.FS(sub))`, and `FileServerFS` is defined as
+// exactly that), `sfs` is `http.ServeFileFS`, and `sf` is `http.ServeFile` - the last being
+// `custom_image_upload.go:91`'s image download, and the only one that calls `filepath.Split`.
 
 import (
 	"errors"
@@ -88,8 +97,27 @@ var trees = map[string][]node{
 	"t1": {
 		f("a.txt", "hello", 1600000000),
 		f("index.html", "TOPLEVEL", 1600000100),
+		// `sub` is declared, not merely a prefix: the `sf` mode lists it, and a directory that exists
+		// only because a file was written under it carries its creation mtime on disk. Two independent
+		// runs of this harness showed that as two `Last-Modified` cells differing by two seconds, which
+		// is the whole argument for stamping every directory a row can reach.
+		d("sub", 1600000210),
 		f("sub/b.html", "<b>x</b>", 1600000200),
 		f("sub/keep/index.html", "NESTED", 1600000300),
+		// The seven names below exist for `dirList`, whose body these corpora do record (15 rows as
+		// delivered). A listing is an escaping and ordering surface, not a filename dump, and the panel
+		// never renders one - `server.go` answers every directory with `serveSPAIndex` - so the only
+		// thing that makes these rows worth having is that they are the awkward names.
+		f(`sub/q"x.txt`, "quote", 1600000201),
+		f("sub/a&b.txt", "amp", 1600000202),
+		f("sub/x<y.txt", "lt", 1600000203),
+		f("sub/日.txt", "cjk", 1600000204),
+		f("sub/deep name.txt", "space", 1600000205),
+		// `z-dir` and `z-dir.txt` are a directory and a file that sort one way by name and the other
+		// way by the string actually printed, because `dirList` appends the `/` *after* sorting:
+		// '.' (0x2e) sorts below '/' (0x2f). One row tells the two orders apart.
+		d("sub/z-dir", 1600000206),
+		f("sub/z-dir.txt", "order", 1600000207),
 	},
 	"t2": {
 		f("d/c.txt", "deep", 1600000000),
@@ -105,6 +133,7 @@ var trees = map[string][]node{
 		f("ok.txt", "fine", 1600000000),
 		f("perm.txt", "x", 1600000000),
 		e("perm.txt", "errperm"),
+		d("sub", 1600000410),
 		f("sub/perm2.txt", "x", 1600000000),
 		e("sub/perm2.txt", "errperm"),
 		f("burn.txt", "x", 1600000000),
@@ -209,6 +238,13 @@ func buildDir(t *testing.T, nodes []node) string {
 		if err := os.Chtimes(full, time.Unix(n.mt, 0), time.Unix(n.mt, 0)); err != nil {
 			t.Fatal(err)
 		}
+	}
+	// The root is stamped too, and last: writing a file updates its parent directory's mtime, so a tree
+	// whose root is unstamped carries `time.Now` into any row that reaches `setLastModified` on the
+	// directory itself. No probe takes that arm today, and an unstamped root is how one would start
+	// recording a different answer on every machine.
+	if err := os.Chtimes(root, time.Unix(1600000900, 0), time.Unix(1600000900, 0)); err != nil {
+		t.Fatal(err)
 	}
 	return root
 }
@@ -363,6 +399,48 @@ var sfsProbes = []probe{
 	{"%2e%2e/x", "/%2e%2e/x"},
 	{"./ok.txt", "/ok.txt"},
 	{"ok.txt/", "/ok.txt/"},
+}
+
+// sfProbes drives `http.ServeFile`, the one static entry point the panel reaches with a *filesystem
+// path* rather than a name (`custom_image_upload.go:91` hands it `img.LocalPath`). It is also the only
+// probe that exercises `filepath.Split`, because ServeFile is the only one of the three that splits its
+// argument into `http.Dir(dir)` plus a file half before opening anything.
+//
+// Every name is relative and the harness `os.Chdir`s into the tree for the block, so no cell can carry a
+// `$TMPDIR` path: the answers depend on the working directory, and the Rust port takes that as a `cwd`
+// argument exactly as `gofilepath::abs` already does. The names deliberately include the shapes a
+// hand-written version gets wrong - `sub/` (file half empty, so the *directory* is opened), `.` (both
+// halves degenerate), and `sub/../a.txt`, which ServeFile serves because it never sandboxes; the
+// `..` guard it does apply is on `r.URL.Path`, which is why `{"../secret", "/../secret"}` answers 400.
+//
+// Exactly one probe lists a directory on disk (`{"sub/", "/sub/"}`, whose degenerate index lookup is the
+// interesting part), and the trees that answer it declare `sub` explicitly so its `Last-Modified` comes
+// from the sidecar rather than from the moment `MkdirTemp` ran.
+var sfProbes = []probe{
+	{"a.txt", "/a.txt"},
+	{"sub/b.html", "/sub/b.html"},
+	{"sub", "/sub"},
+	{"sub/", "/sub"},
+	{"sub/", "/sub/"},
+	{"index.html", "/index.html"},
+	{".", "/root"},
+	{"./a.txt", "/a.txt"},
+	{"sub/../a.txt", "/a.txt"},
+	{"../secret", "/../secret"},
+	{"sub/../a.txt", "/sub/../a.txt"},
+	{"sub//b.html", "/sub//b.html"},
+	{"no-such.txt", "/no-such.txt"},
+	{"no-such/deep.txt", "/no-such/deep.txt"},
+	{"a.txt/b", "/a.txt/b"},
+	{"x..y.md", "/x..y.md"},
+	{"noext", "/noext"},
+	{"one.txt.bin", "/one.txt.bin"},
+	{"perm.txt", "/perm.txt"},
+	{"e", "/e"},
+	{"d/c.txt", "/d/c.txt"},
+	{`sub/q"x.txt`, `/sub/q"x.txt`},
+	{"sub/deep name.txt", "/sub/deep name.txt"},
+	{"missing.txt", "/missing.txt"},
 }
 
 // fsProbes drives http.FileServerFS, where the path is both the lookup key and the inspected string.
@@ -667,9 +745,37 @@ func guardBuiltinMimeTable(t *testing.T) {
 func TestServeFileOracle(t *testing.T) {
 	out, check := mode(t)
 	var rows [][]string
+	// http.ServeFile resolves a relative name against the process working directory, so the harness
+	// moves there and back rather than baking a temporary path into a cell. Tests in a Go package run
+	// one at a time, and every corpus reader in this file reaches its fixture through an absolute path,
+	// so the change of directory cannot leak into another test's answer.
+	prev, err := os.Getwd()
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() {
+		if err := os.Chdir(prev); err != nil {
+			t.Errorf("restore cwd: %v", err)
+		}
+	})
 	for _, tree := range sortedTrees() {
 		sys := buildMapFS(trees[tree])
+		root := buildDir(t, trees[tree])
+		if err := os.Chdir(root); err != nil {
+			t.Fatal(err)
+		}
 		for _, variant := range variants {
+			for _, p := range sfProbes {
+				if variant != variants[0] && !worthCrossing(p.urlpath) {
+					continue
+				}
+				r := request(variant.method, p.urlpath, variant.rawquery, parseReq(variant.req))
+				h := http.HandlerFunc(func(w http.ResponseWriter, req *http.Request) {
+					http.ServeFile(w, req, p.name)
+				})
+				code, hdr, body := serve(t, h, r)
+				rows = append(rows, []string{"sf", tree, p.name, p.urlpath, variant.rawquery, variant.method, encodePairs(variant.req), code, hdr, body})
+			}
 			for _, p := range sfsProbes {
 				if variant != variants[0] && !worthCrossing(p.urlpath) {
 					continue
@@ -748,12 +854,23 @@ func TestFixtureShape(t *testing.T) {
 	if _, err := fs.Stat(sys, "sub/b.html"); err != nil {
 		t.Fatalf("t1 lost sub/b.html: %v", err)
 	}
-	if _, err := fs.Stat(sys, "sub"); err != nil {
-		t.Fatalf("t1 lost the synthesised directory: %v", err)
+	// Both kinds of directory have to stay in the fixture, because they answer differently: a declared
+	// one carries the sidecar's modtime, which `setLastModified` writes, and a synthesised one reports the
+	// zero time, which it skips. If either ever stops existing the corpus quietly loses an arm.
+	sub, err := fs.Stat(sys, "sub")
+	if err != nil {
+		t.Fatalf("t1 lost its declared directory: %v", err)
 	}
-	info, err := fs.Stat(sys, "sub")
-	if err == nil && !info.ModTime().IsZero() {
-		t.Errorf("a synthesised directory reported a non-zero modtime, so setLastModified would not skip it")
+	if sub.ModTime().IsZero() {
+		t.Errorf("t1/sub is declared in the fixture but reports a zero modtime, so the tree stopped meaning what serve_file_tree.csv says")
+	}
+	two := buildMapFS(trees["t2"])
+	d, err := fs.Stat(two, "d")
+	if err != nil {
+		t.Fatalf("t2 lost the synthesised directory: %v", err)
+	}
+	if !d.ModTime().IsZero() {
+		t.Errorf("t2/d is synthesised from a prefix yet reports %s, so setLastModified would not skip it", d.ModTime())
 	}
 	burn := buildMapFS(trees["t4"])
 	if _, err := burn.Open("burn.txt"); !errors.Is(err, fs.ErrPermission) && err == nil {
