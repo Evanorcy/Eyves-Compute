@@ -158,6 +158,15 @@ func dateRows() [][3]string {
 		addF(us)
 	}
 
+	// `Format` writes the year with `appendInt(b, year, 4)`, which pads the *digits* to four and puts
+	// the sign outside them: year -1 is `-0001`, not the `-001` a Rust `{:-04}`-style pad produces, and
+	// year -290308 keeps all six digits. Nothing else in the fixture reaches a negative four-digit year,
+	// so these rows are the only thing that pins that rule, along with the weekday table's arithmetic
+	// on day numbers below zero.
+	for _, y := range []int{-100_000, -1_000, -999, -100, -1, 0, 1, 2, 9999, 10_000, 100_000} {
+		addF(time.Date(y, time.June, 15, 12, 30, 45, 0, time.UTC).UnixMicro())
+	}
+
 	// The parsing arm. `http.ParseTime` tries TimeFormat, RFC850 and ANSIC in that order and reports
 	// only the *last* failure, so an error cell here means all three rejected the value.
 	canonical := "Mon, 02 Jan 2006 15:04:05 GMT"
