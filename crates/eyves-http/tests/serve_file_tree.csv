@@ -1,8 +1,16 @@
 tree,path,kind,data,modtime
 t1,a.txt,file,hello,1600000000000000
 t1,index.html,file,TOPLEVEL,1600000100000000
+t1,sub,dir,,1600000210000000
 t1,sub/b.html,file,<b>x</b>,1600000200000000
 t1,sub/keep/index.html,file,NESTED,1600000300000000
+t1,sub/q\x22x.txt,file,quote,1600000201000000
+t1,sub/a&b.txt,file,amp,1600000202000000
+t1,sub/x<y.txt,file,lt,1600000203000000
+t1,sub/\xe6\x97\xa5.txt,file,cjk,1600000204000000
+t1,sub/deep name.txt,file,space,1600000205000000
+t1,sub/z-dir,dir,,1600000206000000
+t1,sub/z-dir.txt,file,order,1600000207000000
 t2,d/c.txt,file,deep,1600000000000000
 t2,e,dir,,1600000400000000
 t3,x..y.md,file,dots,1600000000000000
@@ -12,6 +20,7 @@ t3,noext,file,PLAIN,1600000700000000
 t4,ok.txt,file,fine,1600000000000000
 t4,perm.txt,file,x,1600000000000000
 t4,perm.txt,errperm,,0
+t4,sub,dir,,1600000410000000
 t4,sub/perm2.txt,file,x,1600000000000000
 t4,sub/perm2.txt,errperm,,0
 t4,burn.txt,file,x,1600000000000000
