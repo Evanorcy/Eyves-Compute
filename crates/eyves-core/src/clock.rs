@@ -851,7 +851,7 @@ mod tests {
     /// answer for every value — including `None`. Go's `ParseTime` does have an order-sensitive output,
     /// its error *text* (it reports only the last layout's failure), and this port deliberately does not
     /// reproduce it: `checkPreconditions` reads `err != nil` and nothing else, so the port returns
-    /// [`Option`] and RS-25 records the loss.
+    /// [`Option`] and RD-25 records the loss.
     ///
     /// The cross product below is exhaustive over the arms' discriminating position — weekday spelling ×
     /// separator × body — rather than over all strings, and it asserts the property the RS-07h mutation

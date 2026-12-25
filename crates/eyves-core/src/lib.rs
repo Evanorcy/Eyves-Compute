@@ -28,6 +28,8 @@
 //! | each key land in, what does a mismatched one leave behind, and how does Go word the error? |
 //! | [`gostr`] | what does Go's `strconv` make of this stored string, and with which value when it fails? |
 //! | [`gostrings`] | does Go see this string as blank, as `true`, or as `ACCEPT`? |
+//! | [`gosniff`] | which media type does Go's `http.DetectContentType` sniff from these leading bytes? |
+//! | [`gotextproto`] | under which key does `http.Header` store this name, and what does Go trim off a value? |
 //! | [`gourl`] | what does Go 1.26's `net/url` make of this string, and with which error text? |
 //! | [`ids`] | random hex and the virtual MAC form. |
 //! | [`panel_access`] | may this peer reach the panel at all, and which address *is* "this peer"? |
@@ -106,6 +108,7 @@ pub mod gonetip;
 pub mod gosniff;
 pub mod gostr;
 pub mod gostrings;
+pub mod gotextproto;
 pub mod gourl;
 pub mod ids;
 pub mod panel_access;

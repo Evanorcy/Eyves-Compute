@@ -90,6 +90,16 @@ rule with `font/ttf` (20 rows where a 34-byte wildcard beats a rule below it) an
 index-out-of-bounds panic rather than on a wrong cell, which is precisely the bug Go's `+1` is there
 to prevent.
 
+`gotextproto.csv` (498 rows) is the third committed generator and the smallest surface, so its evidence
+is weighted differently: 340 rows sweep *every ASCII byte* through `CanonicalMIMEHeaderKey`, alone and
+between two letters, which is what makes the token mask a measured set rather than a transcribed one, and
+106 rows run over a real `http.Header` rather than a string, because `Add`/`Set`/`Del`/`Get` are where a
+key that fails the grammar survives verbatim. Twenty-three injected defects, twenty-three killed. The one
+no cell can kill is `has()` reading *non-empty* instead of *present*, and that is a provable equivalence
+rather than a hole: `add`, `set` and `del` cannot leave a zero-length value list behind, so no `Header`
+this crate can build distinguishes the two. Go can, by writing the map directly; that input is outside
+the port's API, and the unit test stays as the tripwire for the day it is not.
+
 The headline rows: `cfg_fingerprint.csv` 5,095 (76 structs hashed whole + 943 fields
 separately), `cfg_model_read.csv` 3,800, `sniff.csv` 2,768, `gostrings.csv` 852,
 `strconv.csv` 317. `cfg_model.csv` and `cfg_fingerprint.csv` are **two different standards over

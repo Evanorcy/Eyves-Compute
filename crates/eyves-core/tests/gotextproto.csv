@@ -1,0 +1,499 @@
+kind,input,answer
+c,\x00,\x00
+c,a\x00b,a\x00b
+c,\x01,\x01
+c,a\x01b,a\x01b
+c,\x02,\x02
+c,a\x02b,a\x02b
+c,\x03,\x03
+c,a\x03b,a\x03b
+c,\x04,\x04
+c,a\x04b,a\x04b
+c,\x05,\x05
+c,a\x05b,a\x05b
+c,\x06,\x06
+c,a\x06b,a\x06b
+c,\x07,\x07
+c,a\x07b,a\x07b
+c,\x08,\x08
+c,a\x08b,a\x08b
+c,\t,\t
+c,a\tb,a\tb
+c,\n,\n
+c,a\nb,a\nb
+c,\x0b,\x0b
+c,a\x0bb,a\x0bb
+c,\x0c,\x0c
+c,a\x0cb,a\x0cb
+c,\r,\r
+c,a\rb,a\rb
+c,\x0e,\x0e
+c,a\x0eb,a\x0eb
+c,\x0f,\x0f
+c,a\x0fb,a\x0fb
+c,\x10,\x10
+c,a\x10b,a\x10b
+c,\x11,\x11
+c,a\x11b,a\x11b
+c,\x12,\x12
+c,a\x12b,a\x12b
+c,\x13,\x13
+c,a\x13b,a\x13b
+c,\x14,\x14
+c,a\x14b,a\x14b
+c,\x15,\x15
+c,a\x15b,a\x15b
+c,\x16,\x16
+c,a\x16b,a\x16b
+c,\x17,\x17
+c,a\x17b,a\x17b
+c,\x18,\x18
+c,a\x18b,a\x18b
+c,\x19,\x19
+c,a\x19b,a\x19b
+c,\x1a,\x1a
+c,a\x1ab,a\x1ab
+c,\x1b,\x1b
+c,a\x1bb,a\x1bb
+c,\x1c,\x1c
+c,a\x1cb,a\x1cb
+c,\x1d,\x1d
+c,a\x1db,a\x1db
+c,\x1e,\x1e
+c,a\x1eb,a\x1eb
+c,\x1f,\x1f
+c,a\x1fb,a\x1fb
+c, , 
+c,a b,a b
+c,!,!
+c,a!b,A!b
+c,\x22,\x22
+c,a\x22b,a\x22b
+c,#,#
+c,a#b,A#b
+c,$,$
+c,a$b,A$b
+c,%,%
+c,a%b,A%b
+c,&,&
+c,a&b,A&b
+c,','
+c,a'b,A'b
+c,(,(
+c,a(b,a(b
+c,),)
+c,a)b,a)b
+c,*,*
+c,a*b,A*b
+c,+,+
+c,a+b,A+b
+c,\x2c,\x2c
+c,a\x2cb,a\x2cb
+c,-,-
+c,a-b,A-B
+c,.,.
+c,a.b,A.b
+c,/,/
+c,a/b,a/b
+c,0,0
+c,a0b,A0b
+c,1,1
+c,a1b,A1b
+c,2,2
+c,a2b,A2b
+c,3,3
+c,a3b,A3b
+c,4,4
+c,a4b,A4b
+c,5,5
+c,a5b,A5b
+c,6,6
+c,a6b,A6b
+c,7,7
+c,a7b,A7b
+c,8,8
+c,a8b,A8b
+c,9,9
+c,a9b,A9b
+c,:,:
+c,a:b,a:b
+c,;,;
+c,a;b,a;b
+c,<,<
+c,a<b,a<b
+c,=,=
+c,a=b,a=b
+c,>,>
+c,a>b,a>b
+c,?,?
+c,a?b,a?b
+c,@,@
+c,a@b,a@b
+c,A,A
+c,aAb,Aab
+c,B,B
+c,aBb,Abb
+c,C,C
+c,aCb,Acb
+c,D,D
+c,aDb,Adb
+c,E,E
+c,aEb,Aeb
+c,F,F
+c,aFb,Afb
+c,G,G
+c,aGb,Agb
+c,H,H
+c,aHb,Ahb
+c,I,I
+c,aIb,Aib
+c,J,J
+c,aJb,Ajb
+c,K,K
+c,aKb,Akb
+c,L,L
+c,aLb,Alb
+c,M,M
+c,aMb,Amb
+c,N,N
+c,aNb,Anb
+c,O,O
+c,aOb,Aob
+c,P,P
+c,aPb,Apb
+c,Q,Q
+c,aQb,Aqb
+c,R,R
+c,aRb,Arb
+c,S,S
+c,aSb,Asb
+c,T,T
+c,aTb,Atb
+c,U,U
+c,aUb,Aub
+c,V,V
+c,aVb,Avb
+c,W,W
+c,aWb,Awb
+c,X,X
+c,aXb,Axb
+c,Y,Y
+c,aYb,Ayb
+c,Z,Z
+c,aZb,Azb
+c,[,[
+c,a[b,a[b
+c,\\,\\
+c,a\\b,a\\b
+c,],]
+c,a]b,a]b
+c,^,^
+c,a^b,A^b
+c,_,_
+c,a_b,A_b
+c,`,`
+c,a`b,A`b
+c,a,A
+c,aab,Aab
+c,b,B
+c,abb,Abb
+c,c,C
+c,acb,Acb
+c,d,D
+c,adb,Adb
+c,e,E
+c,aeb,Aeb
+c,f,F
+c,afb,Afb
+c,g,G
+c,agb,Agb
+c,h,H
+c,ahb,Ahb
+c,i,I
+c,aib,Aib
+c,j,J
+c,ajb,Ajb
+c,k,K
+c,akb,Akb
+c,l,L
+c,alb,Alb
+c,m,M
+c,amb,Amb
+c,n,N
+c,anb,Anb
+c,o,O
+c,aob,Aob
+c,p,P
+c,apb,Apb
+c,q,Q
+c,aqb,Aqb
+c,r,R
+c,arb,Arb
+c,s,S
+c,asb,Asb
+c,t,T
+c,atb,Atb
+c,u,U
+c,aub,Aub
+c,v,V
+c,avb,Avb
+c,w,W
+c,awb,Awb
+c,x,X
+c,axb,Axb
+c,y,Y
+c,ayb,Ayb
+c,z,Z
+c,azb,Azb
+c,{,{
+c,a{b,a{b
+c,|,|
+c,a|b,A|b
+c,},}
+c,a}b,a}b
+c,~,~
+c,a~b,A~b
+c,,
+c,ab,ab
+c,,
+c,123,123
+c,1a,1a
+c,a1,A1
+c,a-1b,A-1b
+c,A-1B,A-1b
+c,0-0,0-0
+c,--,--
+c,---,---
+c,x-,X-
+c,-x,-X
+c,-x-,-X-
+c,x--y,X--Y
+c,X--Y,X--Y
+c,a--b---c-,A--B---C-
+c,a-b-c,A-B-C
+c,a-B-c,A-B-C
+c,-A,-A
+c,A-,A-
+c,accept-encoding,Accept-Encoding
+c,Accept-Encoding,Accept-Encoding
+c,ACCEPT-ENCODING,Accept-Encoding
+c,acCePt-EnCoDiNg,Accept-Encoding
+c,content-type,Content-Type
+c,Content-Type,Content-Type
+c,CONTENT-TYPE,Content-Type
+c,Content-type,Content-Type
+c,cONTENT-tYPE,Content-Type
+c,If-Modified-Since,If-Modified-Since
+c,if-modified-since,If-Modified-Since
+c,IF-MODIFIED-SINCE,If-Modified-Since
+c,if-Modified-since,If-Modified-Since
+c,Last-Modified,Last-Modified
+c,last-modified,Last-Modified
+c,Cache-Control,Cache-Control
+c,Connection,Connection
+c,Date,Date
+c,date,Date
+c,Content-Length,Content-Length
+c,content-LENGTH,Content-Length
+c,Accept-ranges,Accept-Ranges
+c,accept-ranges,Accept-Ranges
+c,Content-Range,Content-Range
+c,contentRange,Contentrange
+c,Content-Encoding,Content-Encoding
+c,X-Content-Type-Options,X-Content-Type-Options
+c,x-content-type-options,X-Content-Type-Options
+c,X-Frame-Options,X-Frame-Options
+c,MIME-Version,Mime-Version
+c,mime-version,Mime-Version
+c,Sec-CH-UA,Sec-Ch-Ua
+c,sec-ch-ua,Sec-Ch-Ua
+c,SEC-CH-UA,Sec-Ch-Ua
+c,Sec-CH-UA-Mobile,Sec-Ch-Ua-Mobile
+c,ETag,Etag
+c,etag,Etag
+c,Etag,Etag
+c,ETAG,Etag
+c,eTAG,Etag
+c,X-Forwarded-For,X-Forwarded-For
+c,x-forwarded-for,X-Forwarded-For
+c,User-Agent,User-Agent
+c,user-agent,User-Agent
+c,a~B,A~b
+c,A~b,A~b
+c,a|B-c,A|b-C
+c,Content Type,Content Type
+c,content type,content type
+c, Content-Type, Content-Type
+c,Content-Type ,Content-Type 
+c,Content-Type:x,Content-Type:x
+c,Content:Type,Content:Type
+c,a[b],a[b]
+c,a(b),a(b)
+c,a\tB,a\tB
+c,caf\xc3\xa9,caf\xc3\xa9
+c,x\xc3\xa9,x\xc3\xa9
+c,\xe6\x97\xa5\xe6\x9c\xac,\xe6\x97\xa5\xe6\x9c\xac
+c,\xce\xa9,\xce\xa9
+c,\xc2\xa0x,\xc2\xa0x
+c,x\xc2\xa0,x\xc2\xa0
+c,aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa,Aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+c,aBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB,Abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+c,ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-,Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-Ab-
+t,,
+t, ,
+t,\t,
+t,\n,
+t,\r,
+t,\r\n,
+t,\n\r,
+t, \t\r\n ,
+t,\t\t,
+t,        ,
+t,\n \t \r,
+t,x,x
+t, x,x
+t,x ,x
+t,  x  ,x
+t,\tx\t,x
+t,\nx\n,x
+t,\rx\r,x
+t,x y,x y
+t,x  y,x  y
+t, x y ,x y
+t,\x0b,\x0b
+t,x\x0b,x\x0b
+t,\x0bx,\x0bx
+t,\x0c,\x0c
+t,x\x0c,x\x0c
+t,\x0cx,\x0cx
+t,\x00,\x00
+t,x\x00,x\x00
+t,\xc2\x80,\xc2\x80
+t,\xc2\xa0,\xc2\xa0
+t,\xc2\xa0x,\xc2\xa0x
+t,x\xc2\xa0,x\xc2\xa0
+t,\xe2\x80\xa8,\xe2\x80\xa8
+t,\xe2\x80\xa8x,\xe2\x80\xa8x
+t,\xe3\x80\x80,\xe3\x80\x80
+t,\x22bytes=0-1\x22,\x22bytes=0-1\x22
+t,\tbytes=0-1 ,bytes=0-1
+t,bytes = 0-1,bytes = 0-1
+t,  bytes=0-;1\t,bytes=0-;1
+t,W/\x22x\x22,W/\x22x\x22
+t, W/\x22x\x22 ,W/\x22x\x22
+t,W/\x22x\x22\t,W/\x22x\x22
+t,1234,1234
+t, 1234 ,1234
+t,-,-
+t, - ,-
+t,=,=
+t, * ,*
+t,caf\xc3\xa9 ,caf\xc3\xa9
+t, \xe6\x97\xa5\xe6\x9c\xac,\xe6\x97\xa5\xe6\x9c\xac
+t,\t\t\t\tmid\r\r\r,mid
+h,content-type\x1fContent-Type\x1ftext/html,v:text/html
+h,Content-Type\x1fcontent-type\x1ftext/html,v:text/html
+h,CONTENT-TYPE\x1fContent-Type\x1ftext/html,v:text/html
+h,Content Type\x1fContent Type\x1ftext/html,v:text/html
+h,Content Type\x1fContent-Type\x1ftext/html,absent
+h,content type\x1fContent Type\x1ftext/html,absent
+h,Content-Type \x1fContent-Type\x1ftext/html,absent
+h, Content-Type\x1fContent-Type\x1ftext/html,absent
+h,ETag\x1fETag\x1fW/\x22x\x22,v:W/\x22x\x22
+h,ETag\x1fEtag\x1fW/\x22x\x22,v:W/\x22x\x22
+h,etag\x1fETag\x1fW/\x22x\x22,v:W/\x22x\x22
+h,x--y\x1fX--Y\x1f1,v:1
+h,x--y\x1fx--y\x1f1,v:1
+h,\x1f\x1fempty-key,v:empty-key
+h,\x1fContent-Type\x1f1,absent
+h,Content-Type\x1f\x1f1,absent
+h,Content-Type\x1fContent-Type\x1f,v:
+h,Cache-Control\x1fCache-Control\x1f,v:
+h,a\x01b\x1fa\x01b\x1fctl,v:ctl
+h,a\x01b\x1fab\x1fctl,absent
+h,Sec-CH-UA\x1fSec-Ch-Ua\x1f1,v:1
+h,Sec-CH-UA\x1fSec-CH-UA\x1f1,v:1
+h,if-modified-since\x1fIf-Modified-Since\x1fMon\x2c 02 Jan 2006 15:04:05 GMT,v:Mon\x2c 02 Jan 2006 15:04:05 GMT
+h,content-range\x1fContent-Range\x1fbytes 0-1/2,v:bytes 0-1/2
+h,Content-Type\x1fContent-tYPE\x1ftext/html,v:text/html
+h,a\tb\x1fa\tb\x1ftab,v:tab
+h,a\tb\x1fab\x1ftab,absent
+k,content-type\x1f1\x1fContent-Type\x1f2,Content-Type\x1d2
+k,Content Type\x1fkeep\x1fContent-Type\x1fcanon,Content Type\x1dkeep\x1fContent-Type\x1dcanon
+k,Content Type\x1fkeep\x1fcontent type\x1fother,Content Type\x1dkeep\x1fcontent type\x1dother
+k,ETag\x1f\x22x\x22\x1fetag\x1f\x22y\x22,Etag\x1d\x22y\x22
+k,ETag\x1f\x22x\x22\x1fx-odd\x1f1,Etag\x1d\x22x\x22\x1fX-Odd\x1d1
+k,\x1fempty-key\x1fContent-Type\x1ftext/html,\x1dempty-key\x1fContent-Type\x1dtext/html
+k,x--y\x1f1\x1fX--Y\x1f2,X--Y\x1d2
+k,Sec-CH-UA\x1f1\x1fsec-ch-ua\x1f2,Sec-Ch-Ua\x1d2
+k,a\x01b\x1fctl\x1fa b\x1fspace,a\x01b\x1dctl\x1fa b\x1dspace
+k,Range\x1fbytes=0-1\x1fIf-Range\x1fx,If-Range\x1dx\x1fRange\x1dbytes=0-1
+k,Date\x1fnow\x1fdate\x1fthen,Date\x1dthen
+k,Content-Type\x1f\x1fContent-Type\x1fre-set,Content-Type\x1dre-set
+d,Content-Type\x1ftext/html\x1fEtag\x1f\x22x\x22\x1fcontent-type,Etag\x1d\x22x\x22
+d,Content-Type\x1ftext/html\x1fEtag\x1f\x22x\x22\x1fCONTENT-TYPE,Etag\x1d\x22x\x22
+d,Content Type\x1fkeep\x1fContent-Type\x1fcanon\x1fContent-Type,Content Type\x1dkeep
+d,Content Type\x1fkeep\x1fContent-Type\x1fcanon\x1fcontent type,Content Type\x1dkeep\x1fContent-Type\x1dcanon
+d,Content Type\x1fkeep\x1fContent-Type\x1fcanon\x1fContent Type,Content-Type\x1dcanon
+d,ETag\x1f\x22x\x22\x1fx-odd\x1f1\x1fetag,X-Odd\x1d1
+d,x--y\x1f1\x1fX--Y\x1f2\x1fx--y,
+d,\x1fempty-key\x1fDate\x1fnow\x1f,Date\x1dnow
+d,a\x01b\x1fctl\x1fab\x1fclean\x1fa\x01b,Ab\x1dclean
+d,Range\x1fbytes=0-1\x1fIf-Range\x1fx\x1fif-range,Range\x1dbytes=0-1
+a,Content-Type\x1ffirst\x1fcontent-type\x1fsecond\x1fContent-Type,first\x1fsecond
+a,Content-Type\x1ffirst\x1fContent Type\x1fother\x1fContent-Type,first
+a,Content Type\x1ffirst\x1fcontent type\x1fsecond\x1fContent Type,first
+a,Content Type\x1ffirst\x1fcontent type\x1fsecond\x1fContent-Type,absent
+a,ETag\x1f\x22a\x22\x1fETAG\x1f\x22b\x22\x1fetag,\x22a\x22\x1f\x22b\x22
+a,\x1fone\x1f\x1ftwo\x1f,one\x1ftwo
+a,x--y\x1f1\x1fX--y\x1f2\x1fx--Y,1\x1f2
+a,Content-Type\x1ffirst\x1fContent-Type\x1f\x1fcontent-type,first\x1f
+a,Content Type\x1fspaced\x1fContent-Type\x1fcanon\x1fContent Type,spaced
+p,Content-Type\x1ftext/html\x1fcontent-type,1
+p,Content-Type\x1ftext/html\x1fContent-Type ,0
+p,content-type\x1ftext/html\x1fCONTENT-TYPE,1
+p,Content-Type\x1f\x1fContent-Type,1
+p,Content Type\x1fkept\x1fContent Type,1
+p,Content Type\x1fkept\x1fContent-Type,0
+p,Content Type\x1f\x1fcontent type,0
+p,\x1fempty-key\x1f,1
+p,Etag\x1f\x22x\x22\x1fETag,1
+p,a\x01b\x1fctl\x1fa\x01b,1
+p,a\x01b\x1fctl\x1fab,0
+p,x--y\x1f1\x1fX--Y,1
+g,content-type\x1fContent-Type\x1ftext/html,text/html
+g,Content-Type\x1fcontent-type\x1ftext/html,text/html
+g,CONTENT-TYPE\x1fContent-Type\x1ftext/html,text/html
+g,Content Type\x1fContent Type\x1ftext/html,text/html
+g,Content Type\x1fContent-Type\x1ftext/html,
+g,content type\x1fContent Type\x1ftext/html,
+g,Content-Type \x1fContent-Type\x1ftext/html,
+g, Content-Type\x1fContent-Type\x1ftext/html,
+g,ETag\x1fETag\x1fW/\x22x\x22,W/\x22x\x22
+g,ETag\x1fEtag\x1fW/\x22x\x22,W/\x22x\x22
+g,etag\x1fETag\x1fW/\x22x\x22,W/\x22x\x22
+g,x--y\x1fX--Y\x1f1,1
+g,x--y\x1fx--y\x1f1,1
+g,\x1f\x1fempty-key,empty-key
+g,\x1fContent-Type\x1f1,
+g,Content-Type\x1f\x1f1,
+g,Content-Type\x1fContent-Type\x1f,
+g,Cache-Control\x1fCache-Control\x1f,
+g,a\x01b\x1fa\x01b\x1fctl,ctl
+g,a\x01b\x1fab\x1fctl,
+g,Sec-CH-UA\x1fSec-Ch-Ua\x1f1,1
+g,Sec-CH-UA\x1fSec-CH-UA\x1f1,1
+g,if-modified-since\x1fIf-Modified-Since\x1fMon\x2c 02 Jan 2006 15:04:05 GMT,Mon\x2c 02 Jan 2006 15:04:05 GMT
+g,content-range\x1fContent-Range\x1fbytes 0-1/2,bytes 0-1/2
+g,Content-Type\x1fContent-tYPE\x1ftext/html,text/html
+g,a\tb\x1fa\tb\x1ftab,tab
+g,a\tb\x1fab\x1ftab,
+f,Content-Type\x1ffirst\x1fcontent-type\x1fsecond\x1fContent-Type,first
+f,Content-Type\x1ffirst\x1fContent Type\x1fother\x1fContent-Type,first
+f,Content Type\x1ffirst\x1fcontent type\x1fsecond\x1fContent Type,first
+f,Content Type\x1ffirst\x1fcontent type\x1fsecond\x1fContent-Type,
+f,ETag\x1f\x22a\x22\x1fETAG\x1f\x22b\x22\x1fetag,\x22a\x22
+f,\x1fone\x1f\x1ftwo\x1f,one
+f,x--y\x1f1\x1fX--y\x1f2\x1fx--Y,1
+f,Content-Type\x1ffirst\x1fContent-Type\x1f\x1fcontent-type,first
+f,Content Type\x1fspaced\x1fContent-Type\x1fcanon\x1fContent Type,spaced

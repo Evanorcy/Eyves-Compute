@@ -17,6 +17,7 @@
 //! | `mime_type.csv` | 228 | `mime.TypeByExtension`, in three mount namespaces (built-in table only, `/etc/mime.types`, `globs2`) |
 //! | `sniff.csv` | 2,768 | `http.DetectContentType` on 2,768 byte strings, 222 of them longer than the 512-byte window |
 //! | `http_date.csv` | 195 | `time.Format(http.TimeFormat)` and `http.ParseTime`, 36 renders and 159 reads |
+//! | `gotextproto.csv` | 498 | `textproto.CanonicalMIMEHeaderKey`/`TrimString`, and `http.Header` set/add/get/del/has round trips against a real map |
 //!
 //! The last row is RS-07h's `time` half; its `net/http` half is
 //! `crates/eyves-http/tests/serve_content.csv`, replayed there because `serveContent` is the consumer.
@@ -37,6 +38,7 @@ use eyves_core::gojson;
 use eyves_core::{gonetip, gosniff};
 use eyves_core::gostr;
 use eyves_core::gostrings;
+use eyves_core::gotextproto::{self, Header};
 use support::{records, unescape_cell};
 
 /// Every RS-04 fixture cell is text — paths and IP literals are ASCII by construction — but the
@@ -677,4 +679,145 @@ fn http_date_rows_match_go() {
     // six-letter name.
     assert_eq!((rendered, read), (36, 159), "the render/read split moved");
     report("http_date.csv", &failures);
+}
+
+/// `gotextproto.csv`: the header-key grammar `http.Header` is built on, replayed against real Go.
+///
+/// The oracle is `tools/oracles/textproto/oracle_test.go`, run twice and byte-compared (RT-50). Nine arms
+/// share the file, because one function's answer is not enough to pin a *map*:
+///
+/// * `c` — canonicalise one key. All 128 ASCII bytes appear alone and again between two letters, so the
+///   positive and negative halves of `validHeaderFieldByte` are each witnessed byte by byte rather than by
+///   a comment claiming RFC 9110.
+/// * `t` — `TrimString` of one value, including the bytes that look like whitespace and are not.
+/// * `h` — `Set` then `Get`, answering `v:<value>` or `absent`: the only way to see that a key the
+///   canonicaliser refused (`Content Type`) is unreachable under the canonical name, and that `Get` cannot
+///   tell a stored empty value from a missing key (`v:` and `absent` are different cells).
+/// * `k`, `d` — two writes then the whole map rendered key-value pairs, so storage is visible rather than
+///   only the read: two spellings that fold alike collapse to one entry, `Set` replaces instead of
+///   appending, and `d`'s third field shows `Del` runs the same fold.
+/// * `a` — two `Add` calls then the value list, which pins the append order and `Get`'s "first wins".
+/// * `g` — the same triples as `h` answered with `Header.Get`, which *cannot* tell a stored empty value
+///   from a missing key. That is the call `serveContent` makes, and it is the arm that fails if a port
+///   looks the map up under the caller's spelling rather than the canonical one.
+/// * `f` — the `a` triples answered with `Get`, pinning "the first value wins" next to the list order.
+/// * `p` — `Set` then *presence*, which is a different question than `Get`: `Content-Type` set to `""` is
+///   present, and that is exactly the test `serveContent` uses to decide whether to sniff a type at all.
+///
+/// Twenty-three defects were injected into `gotextproto.rs` and twenty-three are caught; twenty-two of them
+/// by a cell in this file, and the twenty-third is the provable equivalence written up in the module's own
+/// docs (`has()` as non-empty is unreachable through `Add`/`Set`/`Del`). The sweep was re-run after C-88 —
+/// which bans `.expect` on a shipped path — forced the fold to build its `String` byte by byte instead of
+/// folding a `Vec<u8>` and validating it afterwards; the fold's shape changed, its answers did not, and no
+/// row moved.
+#[test]
+fn gotextproto_rows_match_go() {
+    let rows = records("gotextproto.csv");
+    assert_eq!(
+        rows.len(),
+        498,
+        "the recorded corpus moved; regenerate rather than adjust this count"
+    );
+    let mut failures: Vec<String> = Vec::new();
+    let mut counts = [0usize; 9];
+    // The map arms render a Header the way the harness's `pairs` does: keys in sort order, one cell per
+    // value, values in insertion order. `Header` is a BTreeMap, so the key order needs no second sort.
+    let pairs = |h: &Header| -> String {
+        h.iter()
+            .flat_map(|(k, vs)| vs.iter().map(move |v| format!("{k}\u{1d}{v}")))
+            .collect::<Vec<_>>()
+            .join("\u{1f}")
+    };
+    for row in &rows {
+        let input = String::from_utf8(unescape_cell(&row[1]))
+            .unwrap_or_else(|e| panic!("input is not UTF-8: {e}"));
+        let want = cell(row, 2);
+        let fields = |n| {
+            let f: Vec<&str> = input.splitn(n, '\u{1f}').collect();
+            assert_eq!(f.len(), n, "{} input {:?} has no {n} fields", row[0], input);
+            f
+        };
+        let got = match row[0].as_str() {
+            "c" => {
+                counts[0] += 1;
+                gotextproto::canonical_mime_header_key(&input)
+            }
+            "t" => {
+                counts[1] += 1;
+                gotextproto::trim_string(&input).to_string()
+            }
+            "h" => {
+                counts[2] += 1;
+                let f = fields(3);
+                let mut h = Header::new();
+                h.set(f[0], f[2]);
+                match h.values(f[1]).first() {
+                    None => "absent".to_string(),
+                    Some(v) => format!("v:{v}"),
+                }
+            }
+            "k" => {
+                counts[3] += 1;
+                let f = fields(4);
+                let mut h = Header::new();
+                h.set(f[0], f[1]);
+                h.set(f[2], f[3]);
+                pairs(&h)
+            }
+            "d" => {
+                counts[4] += 1;
+                let f = fields(5);
+                let mut h = Header::new();
+                h.set(f[0], f[1]);
+                h.set(f[2], f[3]);
+                h.del(f[4]);
+                pairs(&h)
+            }
+            "a" => {
+                counts[5] += 1;
+                let f = fields(5);
+                let mut h = Header::new();
+                h.add(f[0], f[1]);
+                h.add(f[2], f[3]);
+                match h.values(f[4]).first() {
+                    None => "absent".to_string(),
+                    Some(_) => h.values(f[4]).join("\u{1f}"),
+                }
+            }
+            "p" => {
+                counts[6] += 1;
+                let f = fields(3);
+                let mut h = Header::new();
+                h.set(f[0], f[1]);
+                num(h.has(f[2]))
+            }
+            "g" => {
+                counts[7] += 1;
+                let f = fields(3);
+                let mut h = Header::new();
+                h.set(f[0], f[2]);
+                h.get(f[1]).to_string()
+            }
+            "f" => {
+                counts[8] += 1;
+                let f = fields(5);
+                let mut h = Header::new();
+                h.add(f[0], f[1]);
+                h.add(f[2], f[3]);
+                h.get(f[4]).to_string()
+            }
+            other => panic!("gotextproto.csv row kind {other:?} is not c, t, h, k, d, a, g, f or p"),
+        };
+        if got != want {
+            failures.push(format!("{} {input:?}: go {want:?}, port {got:?}", row[0]));
+        }
+    }
+    // As in `http_date_rows_match_go`, the split is a claim of its own: a corpus that drifted to all-`c`
+    // would replay the pure function and leave the map behaviour unreplayed at the same total.
+    assert_eq!(
+        counts,
+        [340, 52, 27, 12, 10, 9, 12, 27, 9],
+        "the arm split moved"
+    );
+    report("gotextproto.csv", &failures);
 }
