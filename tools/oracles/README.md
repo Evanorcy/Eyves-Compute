@@ -16,15 +16,18 @@ never the other way round.
 |---|---|---|---|
 | [`subpath_oracle_test.go`](subpath_oracle_test.go) | `crates/eyves-http/tests/subpath.csv` (1,725 rows) | RS-08a | header comment of the file |
 | [`sniff/oracle_test.go`](sniff/oracle_test.go) | `crates/eyves-core/tests/sniff.csv` (2,768 rows) | RS-07g | `cd tools/oracles/sniff && GOTOOLCHAIN=go1.26.11 GOPROXY=off EYVES_RS_OUT=/tmp/sniff.csv go test . -run TestRealSniffOracle -count=1` |
+| [`servecontent/oracle_test.go`](servecontent/oracle_test.go) | `crates/eyves-core/tests/http_date.csv` (140 rows) and `crates/eyves-http/tests/serve_content.csv` (958 rows) | RS-07h | header comment of the file — it writes both corpora from one run, and one of its tests is the fixture's own timezone guard |
 
 `subpath_oracle_test.go` has to be copied into the snapshot's `internal/api` package because every
-function it calls is unexported. `sniff/` does not: `http.DetectContentType` is exported, so that
-directory is a self-contained module needing only the pinned toolchain — which is the shape to prefer
-when the surface allows it.
+function it calls is unexported. `sniff/` and `servecontent/` do not: `http.DetectContentType`,
+`http.ServeContent`, `http.ParseTime` and `httptest.NewRecorder` are all exported, so those directories
+are self-contained modules needing only the pinned toolchain — which is the shape to prefer when the
+surface allows it. `servecontent/` differs in one detail: `EYVES_RS_OUT` names a *directory*, because a
+single run of it produces two corpora.
 
-Verified on 2026-12-25: two runs of each committed file are byte-identical to each other and to the
-corpus in `tests/`; for `sniff/` a third run after a `gofmt -w` of the generator was also identical,
-so the fixture does not depend on the harness's own formatting.
+Verified on 2026-12-25: two independent runs of each generator produce byte-identical files (RT-50);
+for `sniff/` the run also matches the corpus in `tests/`, and a third run after a `gofmt -w` of the
+generator was still identical, so the fixture does not depend on the harness's own formatting.
 
 ## What is not, and what that costs
 
