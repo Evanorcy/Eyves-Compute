@@ -39,8 +39,13 @@ the hyper accept loop get assembled to reproduce behaviour Go spread over `serve
 `refbackend/internal/server/adapteroracle_test.go` (the adapter five), plus
 `refbackend/internal/api/loginlimit_oracle_test.go` for the three `login_*.csv`.
 `subpath.csv` is the one corpus whose oracle is **not** a `refbackend` file: the eight helpers it
-records are unexported, so its oracle is `/tmp/eyves-3.6.37/backend/internal/api/zz_rs08_oracle_test.go`,
-a `_test.go` dropped into the pinned upstream tree and run from inside package `api`.
+records are unexported, so its oracle is a `_test.go` dropped into the pinned upstream tree and run from
+inside package `api` — committed as [`../../tools/oracles/subpath_oracle_test.go`](../../tools/oracles/subpath_oracle_test.go).
+
+**RT-52**: the `refbackend` tree above is gone from the build host, so the four harnesses named there
+produce their corpora no longer. The corpora are committed and replayed; regenerating them means
+re-authoring the harness. `subpath_oracle_test.go` is the worked example of what that takes, and the
+rule now is that a generator is committed before the corpus it writes.
 
 The two that carry the weight:
 

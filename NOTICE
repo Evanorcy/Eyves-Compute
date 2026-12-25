@@ -4,8 +4,23 @@ Legal attribution for the derivative work in this directory.
 Required by Apache License 2.0, Section 4(b) and 4(d).
 
 License   : Apache License 2.0, Version 2.0, January 2004
+            The license text is `LICENSE` in this directory, verbatim, with only the
+            Appendix copyright line filled in ("Copyright 2026 EyvesCloud Rust port
+            contributors"), which is the name `Cargo.toml` declares as `authors`.
 Copyright : EyvesCloud (EyvesCloud v3.6.37), github.com/fenhaolost/eyves-vm-panel
-Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 types, 943
+Updated on: 2026-12-25 (RS-08a: the eight subtree path-remainder helpers of
+            `internal/api` -> eyves-http/subpath.rs, whose corpus came from a `go test`
+            oracle run *inside* the pinned upstream tree because all eight are
+            unexported; RS-07f: `mime.TypeByExtension` -> eyves-core/gomime.rs, probed
+            in three mount namespaces because `initMime` reads the host's mime tables;
+            RS-07e: what `//go:embed web/**` selects, from `go build`, plus the
+            resolver in eyves-http/embedtree.rs; RS-07d: the axum/hyper/rustls
+            assembly in eyves-http/edge.rs; RS-07c: the request-line adapter, the
+            HTTPS 301, the two panel-access denial shapes, `sslEnabled`,
+            `clientAddress` and `json.Marshal`'s string escaping; RS-07b: all 341
+            `setupRoutes` registrations as the Go 1.26 `ServeMux` sees them; RS-07a:
+            `loginRateLimiter` and its Redis gate, driven against a live RESP stub;
+            RS-04b-2a: the `EyvescloudConfig` struct closure — 76 types, 943
             fields, `cfg_model/` plus `goenc.rs` — generated from the AST inventory, and
             `panel_access.rs` moved out of eyves-configstore into eyves-core; the same batch then
             split `gojson.rs` into `gojson/{mod,scan,write}.rs` for RD-18 and gave
@@ -1447,7 +1462,10 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        claims path of auth.go, ratelimit.go, and the eight
                        subtree path-remainder helpers (RS-08a)
                        `subpath.csv` is the corpus whose oracle is not in
-                       refbackend at all: `ipamSubPath`, `parseNetworkIDPath`,
+                       refbackend at all - and, unlike every other corpus here,
+                       whose oracle is committed: `tools/oracles/subpath_oracle_test.go`,
+                       which is a checkout of the copy that runs in the snapshot
+                       (RT-52): `ipamSubPath`, `parseNetworkIDPath`,
                        `networkIDFromPath`, `splitNodeSubPath`, `apiKeyIDFromPath`,
                        `adminPathRest`, `adminIDFromPath` and
                        `subUserAPIKeyIDFromPath` are all unexported, so the only way
@@ -1851,6 +1869,25 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
            different helpers on purpose. Same root as RT-47 (empty element vs
            empty list), which this encoding also dissolves: `{}` and `{"": ""}`
            cannot collapse because each item carries its own length.
+    RT-52  76 of the 77 corpus files have no generator on this host. The
+           harnesses lived in `/tmp/eyves-impl/refbackend`, a scratch copy of
+           the upstream backend with one `rustoracle_*.go` added per card, and
+           that tree has been cleaned off this machine; the only oracle that
+           survived is RS-08a's, because it was written into the pinned
+           snapshot rather than into a copy, and it is now committed under
+           `tools/oracles/`. What this does not cost: every corpus is
+           committed, its cells were emitted by real Go while the harness
+           existed, and `cargo test --workspace` replays all of them, so no
+           assertion changed. What it does cost: (a) a probe cannot be *added*
+           to a lost-harness corpus without re-authoring the harness first,
+           which turns "widen the corpus" from twenty minutes into a card -
+           the exact move that closed RS-08a's surviving mutant; and (b) the
+           RT-50 double-run record for those files is historical and cannot be
+           re-executed, so a suspected nondeterminism there is argued from the
+           fixture's shape instead of measured. The rule that came out of it
+           is written into `tools/oracles/README.md`: a generator is committed
+           before the corpus it writes, because a generator in a temp directory
+           is a generator that does not exist.
     RS-16  that domain needs operator authorisation before it can be ported.
 
   What an operator should conclude: a green workspace here means "the pinned

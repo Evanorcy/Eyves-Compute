@@ -22,9 +22,12 @@
 //! | `remote_host.csv` | 486 | `clientAddress()` over 18 addresses × 9 header chains × 3 trust groups | the address the limiter keys on |
 //! | `subpath.csv` | 1,725 | the eight unexported `r.URL.Path` remainder helpers, called from inside package `api` | id, sub-action/flag, ok |
 //!
-//! The Go harnesses are `/tmp/eyves-impl/refbackend/internal/api/loginlimit_oracle_test.go` and
+//! The Go harnesses were `/tmp/eyves-impl/refbackend/internal/api/loginlimit_oracle_test.go` and
 //! `/tmp/eyves-impl/refbackend/internal/server/routeoracle_test.go` (RS-07a/b) plus
-//! `adapteroracle_test.go` (RS-07c). Regenerate with
+//! `adapteroracle_test.go` (RS-07c). That scratch tree is no longer on this host (**RT-52**), so the
+//! commands below are the recipe that produced the committed files rather than something that runs
+//! today; restoring them means re-authoring the harness inside a fresh copy of the snapshot. Regenerate
+//! from a tree at that path with
 //!
 //! ```text
 //! cd /tmp/eyves-impl/refbackend && GOTOOLCHAIN=go1.26.11 GOFLAGS=-mod=mod \
@@ -42,10 +45,12 @@
 //!     ./internal/server/
 //! ```
 //!
-//! RS-08a's oracle is not in `refbackend` at all: it runs against the pinned upstream tree itself,
-//! because these helpers are unexported and only package `api` can call them.
+//! RS-08a's oracle is the one generator under version control: `tools/oracles/subpath_oracle_test.go`,
+//! which runs against the pinned upstream tree itself because these helpers are unexported and only
+//! package `api` can call them.
 //!
 //! ```text
+//! cp tools/oracles/subpath_oracle_test.go /tmp/eyves-3.6.37/backend/internal/api/zz_rs08_oracle_test.go
 //! cd /tmp/eyves-3.6.37/backend && GOTOOLCHAIN=go1.26.11 GOPROXY=off \
 //!   EYVES_RS_OUT=/tmp/rs08/subpath.csv go test ./internal/api -run TestRealSubPathOracle -count=1
 //! ```
@@ -1171,10 +1176,11 @@ fn client_address_direct_peer_matches_upstream() {
 
 /// `subpath.csv`: what each of the eight unexported remainder helpers answers for one path.
 ///
-/// The oracle is `go test` **inside package `api`**
-/// (`/tmp/eyves-3.6.37/backend/internal/api/zz_rs08_oracle_test.go`), because none of these functions is
-/// exported and RT-24 forbids substituting a transcription of the source for a real answer. Run it twice
-/// and compare bytes (RT-50); the file is stable, 1,725 rows of 75 paths × 23 (helper, prefix) families.
+/// The oracle is `go test` **inside package `api`**, committed as
+/// `tools/oracles/subpath_oracle_test.go`, because none of these functions is exported and RT-24 forbids
+/// substituting a transcription of the source for a real answer. Run it twice and compare bytes (RT-50);
+/// the file is stable, 1,725 rows of 75 paths × 23 (helper, prefix) families — re-verified 2026-12-25,
+/// two runs identical to each other and to the committed corpus.
 ///
 /// Every cell is an escaped byte string and 92 of the paths are not valid UTF-8 at all, which is why
 /// [`subpath`] takes `&[u8]`: 72 of Go's *answers* are themselves non-UTF-8 bytes that a handler goes on
