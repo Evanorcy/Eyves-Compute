@@ -2,13 +2,22 @@
 //
 // Ports EyvesCloud v3.6.37 `backend/internal/config/config.go:5497-5517`
 // (`Node.LastSeenTime`, `Node.HeartbeatFresh`) plus the microsecond clock that
-// manual constraint A-6 requires for new tables.
+// manual constraint A-6 requires for new tables, plus stdlib `net/http`'s date
+// pair — `setLastModified`'s format and `ParseTime`'s three layouts — which is the
+// `time` half of RS-07h.
 
 //! Clock and timestamp helpers.
 //!
 //! Upstream stores timestamps as **strings** in two formats and reads them back
 //! leniently. The Rust port keeps both readable while new tables switch to
 //! `BIGINT` microseconds (`*_us` columns).
+//!
+//! The HTTP date is a third format and a different problem: it is the only one that crosses the wire,
+//! so both directions have to be Go's exactly. [`format_http_date_us`] is what `Last-Modified` says,
+//! and [`parse_http_date`] accepts the three spellings `http.ParseTime` tries — a header date comes back
+//! as seconds plus nanoseconds rather than as one of A-6's microsecond integers, because the
+//! precondition comparisons in `serveContent` are decided by whether the parsed value has a fraction at
+//! all.
 
 use std::time::Duration;
 #[cfg(not(target_arch = "wasm32"))]
@@ -317,6 +326,375 @@ fn days_in_month(y: i64, m: u32) -> u32 {
     }
 }
 
+// ---- the HTTP date -------------------------------------------------------------------------------
+//
+// EyvesCloud v3.6.37 `backend/vendor`-equivalent stdlib: `net/http/fs.go`'s `setLastModified` and
+// `net/http/header.go`'s `ParseTime`, both built on `time/format.go`'s layout engine. Every cell of
+// `tests/http_date.csv` (151 rows, replayed by `tests/stdlib_corpus.rs`) is the output of the real Go
+// function, called by `tools/oracles/servecontent/oracle_test.go`.
+
+/// Go's `http.TimeFormat`, the layout `setLastModified` writes and the first of the three
+/// [`parse_http_date`] tries.
+pub const HTTP_TIME_FORMAT: &str = "Mon, 02 Jan 2006 15:04:05 GMT";
+
+const SHORT_WEEKDAYS: [&str; 7] = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const LONG_WEEKDAYS: [&str; 7] =
+    ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const SHORT_MONTHS: [&str; 12] = [
+    "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/// `modtime.UTC().Format(http.TimeFormat)` — the `Last-Modified` header, and the only date format the
+/// panel is allowed to *write*.
+///
+/// Two of Go's rules here are not the obvious ones, and each is pinned by a row of the corpus rather
+/// than by prose:
+///
+/// * the year goes through `appendInt(b, year, 4)`, which pads the *digits* to four and leaves the sign
+///   outside them, so year `-999` renders `-0999` where an integer width pad renders `-999`, and
+///   `-290308` keeps all six digits;
+/// * the sub-second part is **floored**, not rounded, which is observable on either side of a second
+///   boundary and on both sides of the epoch (`-1µs` is `23:59:59` of the day before).
+pub fn format_http_date_us(us: i64) -> String {
+    let secs = us.div_euclid(1_000_000);
+    let days = secs.div_euclid(86_400);
+    let sod = secs.rem_euclid(86_400);
+    let (y, m, d) = civil_from_days(days);
+    // 1970-01-01 was a Thursday, and Go's day tables are indexed from Sunday.
+    let wday = SHORT_WEEKDAYS[(days + 4).rem_euclid(7) as usize];
+    let year = format!("{}{:04}", if y < 0 { "-" } else { "" }, y.unsigned_abs());
+    format!(
+        "{wday}, {d:02} {} {year} {:02}:{:02}:{:02} GMT",
+        SHORT_MONTHS[m as usize - 1],
+        sod / 3_600,
+        (sod % 3_600) / 60,
+        sod % 60,
+    )
+}
+
+/// An instant as Go's parse hands one back: whole seconds since the epoch, plus the nanoseconds after
+/// them.
+///
+/// Nanoseconds rather than A-6's microseconds because that is what a header can actually carry —
+/// `15:04:05.123456789123` parses to 123456789ns, the extra digits truncated rather than rounded — and
+/// because the comparison `checkPreconditions` makes is `modtime.Compare(t)`, whose answer when both
+/// land in the same second turns on nothing else than whether `t` has a fraction at all.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct HttpTime {
+    /// `t.Unix()`
+    pub secs: i64,
+    /// `t.Nanosecond()`
+    pub nanos: u32,
+}
+
+impl HttpTime {
+    /// `modtime.Truncate(time.Second).Compare(self)`, which is the entire decision behind
+    /// `If-Unmodified-Since` (≤ 0 means "still unmodified") and `If-Modified-Since` (≤ 0 means "not
+    /// modified").
+    ///
+    /// Truncating to a second makes `modtime`'s own fraction irrelevant, so the only thing that can put
+    /// the two on the same second and still order them is *this* value's fraction.
+    pub fn cmp_truncated_modtime(&self, modtime_us: i64) -> core::cmp::Ordering {
+        let modtime_secs = modtime_us.div_euclid(1_000_000);
+        match modtime_secs.cmp(&self.secs) {
+            core::cmp::Ordering::Equal if self.nanos != 0 => core::cmp::Ordering::Less,
+            other => other,
+        }
+    }
+
+    /// `self.Unix() == modtime.Unix()`, which is what `checkIfRange` compares — a *second* equality, not
+    /// an ordering, so a modtime of `X.999999s` and a header of `X.000000s` match.
+    pub fn same_second_as_us(&self, modtime_us: i64) -> bool {
+        modtime_us.div_euclid(1_000_000) == self.secs
+    }
+}
+
+/// Go's `http.ParseTime`: try [`HTTP_TIME_FORMAT`], then RFC850, then ANSIC, and keep the first that
+/// matches. All three have to be *tried* — a value the first rejects and the third accepts is a valid
+/// date — but their order changes nothing, because no value is accepted by two of them; the test
+/// `the_three_layouts_are_disjoint_so_their_order_changes_nothing` below checks that. What Go's order
+/// does decide, and this port does not carry, is which layout's failure text reaches the caller:
+/// `ParseTime` returns only the last one.
+///
+/// **The zone token is parsed for its length and never applied.** Go resolves an abbreviation it does
+/// not recognise through `Local` (`local.lookupName`); with the oracle's `Local = UTC` the lookup always
+/// misses, and the fall-through builds the instant from the wall-clock fields as if they were UTC. So
+/// `15:04:05 EST`, `15:04:05 +05` and `15:04:05 GMT+7` all mean `15:04:05Z`, and the corpus says so.
+/// This is not a limitation to revisit: the port has no local zone to look a name up in, so it is the
+/// only answer available. What the token *does* decide is how much of the value it eats, and therefore
+/// whether the rest still fits the layout — which is why `+05` parses and `+0500` does not, since
+/// `parseSignedOffset` refuses any number above 23 and leaves the run unconsumed, and why `+0` is too
+/// short for `parseTimeZone`'s own opening test while `GMT+0` is not.
+pub fn parse_http_date(value: &str) -> Option<HttpTime> {
+    let v = value.as_bytes();
+    parse_rfc1123(v).or_else(|| parse_rfc850(v)).or_else(|| parse_ansic(v))
+}
+
+/// The `Mon, 02 Jan 2006 15:04:05 GMT` arm, written out rather than driven by the layout table because
+/// it is the one the panel both writes and reads.
+fn parse_rfc1123(value: &[u8]) -> Option<HttpTime> {
+    let (_, mut value) = lookup(&SHORT_WEEKDAYS, value)?;
+    value = skip(value, b", ")?;
+    let (day, rest) = getnum(value, true)?;
+    value = skip(rest, b" ")?;
+    let (month, rest) = lookup(&SHORT_MONTHS, value)?;
+    value = skip(rest, b" ")?;
+    let (year, rest) = getnum4(value)?;
+    value = skip(rest, b" ")?;
+    let (value, hour, min, sec, nanos) = parse_clock(value)?;
+    // The layout's "GMT" is a literal, not a zone directive, and `skip` demands its space.
+    let value = skip(value, b" GMT")?;
+    if !value.is_empty() {
+        return None;
+    }
+    assemble(year, month + 1, day, hour, min, sec, nanos)
+}
+
+/// RFC850's `Monday, 02-Jan-06 15:04:05 MST`: day before month, a two-digit year with Go's 69 pivot,
+/// and a real zone token instead of a literal `GMT`.
+fn parse_rfc850(value: &[u8]) -> Option<HttpTime> {
+    let (_, mut value) = lookup(&LONG_WEEKDAYS, value)?;
+    value = skip(value, b", ")?;
+    let (day, rest) = getnum(value, true)?;
+    value = skip(rest, b"-")?;
+    let (month, rest) = lookup(&SHORT_MONTHS, value)?;
+    value = rest;
+    value = skip(value, b"-")?;
+    let (y, rest) = getnum2(value)?;
+    // Go's comment on stdYear: "Unix time starts Dec 31 1969 in some time zones".
+    let year = if y >= 69 { y + 1900 } else { y + 2000 };
+    value = skip(rest, b" ")?;
+    let (value, hour, min, sec, nanos) = parse_clock(value)?;
+    let mut value = skip(value, b" ")?;
+    // stdTZ: a literal "UTC" is case-sensitive and sets the zone outright; any other name Go would look
+    // up is consumed only for its length (see [`parse_http_date`]).
+    if value.len() >= 3 && &value[..3] == b"UTC" {
+        value = &value[3..];
+    } else {
+        let n = parse_time_zone(value)?;
+        value = &value[n..];
+    }
+    if !value.is_empty() {
+        return None;
+    }
+    assemble(year, month + 1, day, hour, min, sec, nanos)
+}
+
+/// ANSIC's `Mon Jan _2 15:04:05 2006`: no zone token, so the wall time is read in the process's zone,
+/// which the oracle fixes to UTC.
+fn parse_ansic(value: &[u8]) -> Option<HttpTime> {
+    let (_, mut value) = lookup(&SHORT_WEEKDAYS, value)?;
+    value = skip(value, b" ")?;
+    let (month, rest) = lookup(&SHORT_MONTHS, value)?;
+    value = rest;
+    value = skip(value, b" ")?;
+    // stdUnderDay: the layout's underscore means one optional leading space, which Go strips by hand
+    // before a *non*-fixed getnum. `skip` cannot stand in for it, because its rule for a layout space is
+    // "one or more" and this arm removes exactly one.
+    if value.first() == Some(&b' ') {
+        value = &value[1..];
+    }
+    let (day, value) = getnum(value, false)?;
+    let value = skip(value, b" ")?;
+    let (value, hour, min, sec, nanos) = parse_clock(value)?;
+    let value = skip(value, b" ")?;
+    let (year, rest) = getnum4(value)?;
+    // No zone token follows the year, so anything left over is extra text.
+    if !rest.is_empty() {
+        return None;
+    }
+    assemble(year, month + 1, day, hour, min, sec, nanos)
+}
+
+/// `15:04:05`, plus the fractional-second special case: `time.Parse` accepts `.5` or `,5` straight
+/// after the seconds even though no layout here contains a fraction field, and takes the whole digit
+/// run while keeping only nine digits' worth.
+fn parse_clock(value: &[u8]) -> Option<(&[u8], i32, i32, i32, u32)> {
+    let (hour, value) = getnum(value, false)?;
+    if !(0..24).contains(&hour) {
+        return None;
+    }
+    let value = skip(value, b":")?;
+    let (min, value) = getnum(value, true)?;
+    if !(0..60).contains(&min) {
+        return None;
+    }
+    let value = skip(value, b":")?;
+    let (sec, mut value) = getnum(value, true)?;
+    if !(0..60).contains(&sec) {
+        return None;
+    }
+    let mut nanos = 0u32;
+    if value.len() >= 2 && comma_or_period(value[0]) && is_digit(value, 1) {
+        let mut n = 2;
+        while n < value.len() && is_digit(value, n) {
+            n += 1;
+        }
+        nanos = parse_nanoseconds(&value[..n])?;
+        value = &value[n..];
+    }
+    Some((value, hour, min, sec, nanos))
+}
+
+fn assemble(year: i32, month: i32, day: i32, hour: i32, min: i32, sec: i32, nanos: u32) -> Option<HttpTime> {
+    let days = days_from_civil(year as i64, month as u32, day as u32)?;
+    Some(HttpTime { secs: days * 86_400 + i64::from(hour * 3_600 + min * 60 + sec), nanos })
+}
+
+/// `parseNanoseconds`: nbytes counts the leading `,`/`.` too, so the digits are `value[1..]`, and a run
+/// longer than ten digits is cut to ten before scaling, which is what makes the eleventh digit vanish
+/// rather than overflowing.
+fn parse_nanoseconds(value: &[u8]) -> Option<u32> {
+    let mut digits = &value[1..];
+    if digits.len() > 9 {
+        digits = &digits[..9];
+    }
+    let n = atoi(digits)?;
+    Some((n as u64 * 10u64.pow(9 - digits.len() as u32)) as u32)
+}
+
+/// `skip` — a space in the layout matches a *run* of spaces in the value, and a run in the layout
+/// demands at least one space unless the value has already run out. Non-spaces compare exactly, with no
+/// case folding: `match`, the case-folding helper, is only used for the name tables.
+fn skip<'a>(mut value: &'a [u8], mut prefix: &[u8]) -> Option<&'a [u8]> {
+    while !prefix.is_empty() {
+        if prefix[0] == b' ' {
+            if value.first().is_some_and(|c| *c != b' ') {
+                return None;
+            }
+            while prefix.first() == Some(&b' ') {
+                prefix = &prefix[1..];
+            }
+            while value.first() == Some(&b' ') {
+                value = &value[1..];
+            }
+            continue;
+        }
+        if value.first() != prefix.first() {
+            return None;
+        }
+        prefix = &prefix[1..];
+        value = &value[1..];
+    }
+    Some(value)
+}
+
+/// `getnum`: one digit, or two when the layout pins the width. Not zero-padding-tolerant in the way a
+/// plain integer parse is — `"1x"` gives 1 and leaves `"x"` for the next chunk.
+fn getnum(s: &[u8], fixed: bool) -> Option<(i32, &[u8])> {
+    if !is_digit(s, 0) {
+        return None;
+    }
+    if !is_digit(s, 1) {
+        if fixed {
+            return None;
+        }
+        return Some((i32::from(s[0] - b'0'), &s[1..]));
+    }
+    Some((i32::from(s[0] - b'0') * 10 + i32::from(s[1] - b'0'), &s[2..]))
+}
+
+/// `stdLongYear`: four characters, all digits, no sign — which is why `Format` of a year below 1 cannot
+/// be read back.
+fn getnum4(s: &[u8]) -> Option<(i32, &[u8])> {
+    if s.len() < 4 || !is_digit(s, 0) {
+        return None;
+    }
+    let n = atoi(&s[..4])?;
+    Some((n, &s[4..]))
+}
+
+/// `stdYear`: two characters through `atoi`, which unlike `getnum` would accept a sign, followed by the
+/// 69 pivot the caller applies.
+fn getnum2(s: &[u8]) -> Option<(i32, &[u8])> {
+    if s.len() < 2 {
+        return None;
+    }
+    let n = atoi(&s[..2])?;
+    Some((n, &s[2..]))
+}
+
+/// Go's unexported `atoi`: an optional sign, then at least one digit and nothing else.
+fn atoi(s: &[u8]) -> Option<i32> {
+    let (neg, digits) = match s.first() {
+        Some(b'-') => (true, &s[1..]),
+        Some(b'+') => (false, &s[1..]),
+        _ => (false, s),
+    };
+    if digits.is_empty() || !digits.iter().all(u8::is_ascii_digit) {
+        return None;
+    }
+    let mut x: i64 = 0;
+    for d in digits {
+        x = x * 10 + i64::from(d - b'0');
+    }
+    i32::try_from(if neg { -x } else { x }).ok()
+}
+
+fn is_digit(s: &[u8], i: usize) -> bool {
+    s.get(i).is_some_and(u8::is_ascii_digit)
+}
+
+fn comma_or_period(c: u8) -> bool {
+    c == b'.' || c == b','
+}
+
+/// `lookup`: the first table entry that matches the front of the value, case-folded. A weekday match
+/// returns an index Go then throws away, which is why a *wrong* weekday still parses.
+fn lookup<'a>(tab: &[&str], val: &'a [u8]) -> Option<(i32, &'a [u8])> {
+    tab.iter()
+        .enumerate()
+        .find(|(_, name)| val.len() >= name.len() && val[..name.len()].eq_ignore_ascii_case(name.as_bytes()))
+        .map(|(i, name)| (i as i32, &val[name.len()..]))
+}
+
+/// `parseTimeZone`: ChST/MeST are the only names with a lower-case letter, `GMT` may carry an hour
+/// offset, an unnamed `+hh` is its own arm, and otherwise the value must be a run of three to five
+/// upper-case letters that ends in `T` when it is four or five — `WITA` excepted.
+fn parse_time_zone(value: &[u8]) -> Option<usize> {
+    if value.len() < 3 {
+        return None;
+    }
+    if value.starts_with(b"ChST") || value.starts_with(b"MeST") {
+        return Some(4);
+    }
+    if value.starts_with(b"GMT") {
+        return Some(3 + if value.len() == 3 { 0 } else { parse_signed_offset(&value[3..]) });
+    }
+    if matches!(value[0], b'+' | b'-') {
+        let n = parse_signed_offset(value);
+        return (n > 0).then_some(n);
+    }
+    let n_upper = (0..6).take_while(|i| value.get(*i).is_some_and(u8::is_ascii_uppercase)).count();
+    match n_upper {
+        3 => Some(3),
+        4 if value[3] == b'T' || value.starts_with(b"WITA") => Some(4),
+        5 if value[4] == b'T' => Some(5),
+        _ => None,
+    }
+}
+
+/// `parseSignedOffset`: a sign and a run of digits worth at most 23, or nothing at all. The limit is
+/// what rejects `+0500` (five hundred hours) while accepting `+05`.
+fn parse_signed_offset(value: &[u8]) -> usize {
+    if !matches!(value.first(), Some(b'+') | Some(b'-')) {
+        return 0;
+    }
+    let digits = &value[1..];
+    let used = digits.iter().take_while(|c| c.is_ascii_digit()).count();
+    if used == 0 {
+        return 0;
+    }
+    let mut x: u64 = 0;
+    for c in &digits[..used] {
+        x = x.saturating_mul(10).saturating_add(u64::from(c - b'0'));
+    }
+    if x > 23 {
+        return 0;
+    }
+    used + 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -456,6 +834,92 @@ mod tests {
         assert_eq!(
             parse_legacy_ts("2026-12-23 15:42:07").unwrap(),
             parse_legacy_ts("2026-12-23T15:42:07Z").unwrap()
+        );
+    }
+
+    /// Why [`parse_http_date`]'s three arms may be tried in any order, which is the one claim of the port
+    /// that a corpus cannot falsify and so has to be argued and then *checked* instead.
+    ///
+    /// The arms differ at byte 3 of the value, before any of them can consume anything else:
+    ///
+    /// * TimeFormat matches a three-letter weekday and then demands a comma at index 3;
+    /// * RFC850 matches a whole long weekday, so index 3 is a *letter* (no long name is three letters
+    ///   long) and the comma, if any, comes later;
+    /// * ANSIC matches a three-letter weekday and then demands a space at index 3.
+    ///
+    /// So no value reaches the body of two arms, and the six permutations of the arms return the same
+    /// answer for every value — including `None`. Go's `ParseTime` does have an order-sensitive output,
+    /// its error *text* (it reports only the last layout's failure), and this port deliberately does not
+    /// reproduce it: `checkPreconditions` reads `err != nil` and nothing else, so the port returns
+    /// [`Option`] and RS-25 records the loss.
+    ///
+    /// The cross product below is exhaustive over the arms' discriminating position — weekday spelling ×
+    /// separator × body — rather than over all strings, and it asserts the property the RS-07h mutation
+    /// sweep could not kill with a row: that reordering the arms changes nothing.
+    #[test]
+    fn the_three_layouts_are_disjoint_so_their_order_changes_nothing() {
+        let heads = [
+            "Mon", "Monday", "Tue", "Tuesday", "Sun", "Sunday", "Sat", "Wedn", "Mondayer", "MON",
+            "MONDAY", "Mo", "Xxx", "",
+        ];
+        let separators = [",", ", ", ",  ", " ", "  ", "", ",,", "-"];
+        let bodies = [
+            "02 Jan 2006 15:04:05 GMT",
+            "02 Jan 2006 15:04:05 EST",
+            "02-Jan-06 15:04:05 GMT",
+            "02-Jan-06 15:04:05 +05",
+            "Jan  2 15:04:05 2006",
+            "2 15:04:05 2006",
+        ];
+        let mut inputs = Vec::new();
+        for head in heads {
+            for separator in separators {
+                for body in bodies {
+                    inputs.push(format!("{head}{separator}{body}"));
+                }
+            }
+        }
+        assert_eq!(
+            inputs.len(),
+            heads.len() * separators.len() * bodies.len(),
+            "the cross product collapsed, so this test checked less than it claims"
+        );
+        let orders = [
+            [0usize, 1, 2],
+            [0, 2, 1],
+            [1, 0, 2],
+            [1, 2, 0],
+            [2, 0, 1],
+            [2, 1, 0],
+        ];
+        let mut accepted = 0;
+        for input in &inputs {
+            let v = input.as_bytes();
+            let arms: [Option<HttpTime>; 3] =
+                [parse_rfc1123(v), parse_rfc850(v), parse_ansic(v)];
+            let hits = arms.iter().filter(|arm| arm.is_some()).count();
+            assert!(
+                hits <= 1,
+                "{input:?} is accepted by {hits} layouts, so the order of the arms can matter"
+            );
+            let unique = arms.iter().copied().flatten().next();
+            accepted += usize::from(unique.is_some());
+            assert_eq!(parse_http_date(input), unique, "{input:?}");
+            for order in orders {
+                let got = order.iter().map(|i| arms[*i]).flatten().next();
+                assert_eq!(got, unique, "{input:?} under the arm order {order:?}");
+            }
+        }
+        // A cross product that accepted nothing would satisfy every assertion above while proving
+        // nothing, so the accepted count is a claim of its own. It factors by arm: 5 three-letter heads
+        // (`Mon`, `Tue`, `Sun`, `Sat`, `MON`) times 2 comma-space separators times 1 TimeFormat body = 10,
+        // the same 5 heads times 2 space separators times 1 ANSIC body = 10, and 4 whole-long-weekday
+        // heads (`Monday`, `Tuesday`, `Sunday`, `MONDAY`) times 2 comma-space separators times 2 RFC850
+        // bodies (`GMT` and `+05`, which differ only in how the tail is eaten) = 16.
+        assert_eq!(
+            accepted, 36,
+            "the accepted set changed shape; the disjointness argument needs re-deriving, not this \
+             count adjusting"
         );
     }
 }

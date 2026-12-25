@@ -110,7 +110,10 @@ pub mod gourl;
 pub mod ids;
 pub mod panel_access;
 
-pub use clock::{format_rfc3339_us, heartbeat_fresh, now_ms, now_rfc3339, now_us, parse_legacy_ts};
+pub use clock::{
+    HttpTime, format_http_date_us, format_rfc3339_us, heartbeat_fresh, now_ms, now_rfc3339, now_us,
+    parse_http_date, parse_legacy_ts,
+};
 pub use error::{
     FrozenMessage, LEGACY_CODES, LegacyEnvelope, PANIC_BODY, RATE_LIMIT_BODY, V2Envelope,
     request_id, v2_code,

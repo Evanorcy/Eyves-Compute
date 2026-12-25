@@ -234,6 +234,29 @@ func dateRows() [][3]string {
 		addP(s)
 	}
 
+	// The zone-token arm, driven from one RFC850 prefix so the *only* variable is how much of the tail
+	// `parseTimeZone` eats. Nothing here is inferable from the shape of a date: `-23..+23` is why
+	// `+05` parses and `+0500` does not, `"GMT"+x` is parsed even though the offset never moves the
+	// instant, both `ChST`/`MeST` and the literal `UTC` are matched case-*sensitively* while the name
+	// tables are folded, six upper-case letters are refused by count rather than by rule, and an offset
+	// of exactly zero is accepted although `parseGMT`'s comment says "excluding zero".
+	//
+	// Each row's answer is `err` or `ok` for the whole value, so a token that is *rejected* and one that
+	// is accepted but leaves a tail look the same from here. That is fine for `checkPreconditions`,
+	// which is the only caller: it reads `err`, never a length.
+	zonePrefix := "Monday, 02-Jan-06 15:04:05 "
+	for _, z := range []string{
+		"GMT", "gmt", "UTC", "utc", "Utc", "UTCX", "UTC+0",
+		"ChST", "chst", "CHST", "Chst", "MeST", "mEST", "MEst",
+		"AB", "ABC", "ABCD", "ABCDE", "ABCDEF", "ABCDEFG",
+		"ABCDT", "ABCDET", "ABCDEX", "WITA", "WITAX", "EST5EDT", "1234",
+		"GMT+", "GMT-", "GMT+0", "GMT-0", "GMT+07", "GMT+23", "GMT+24", "GMT+25",
+		"GMT-23", "GMT-24", "GMT+-3", "GMT-+3", "GMT+99999999999999999999999",
+		"+0", "+23", "+24", "-23", "-24", "+024", "+7x", "+12:34",
+	} {
+		addP(zonePrefix + z)
+	}
+
 	// Every RFC1123 second that a Last-Modified value could round-trip through, at the edges of the
 	// two predicates that read it: `modtime.Truncate(time.Second)` (which floors relative to the zero
 	// time, so it changes direction one second before year 1) and `modtime.Compare(t)`. The bases are

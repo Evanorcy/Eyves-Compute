@@ -16,6 +16,10 @@
 //! | `gostrings.csv` | 852 | `strings.TrimSpace`/`EqualFold`, `strings.ToUpper(s) == UPPER`, `strings.ToLower` both shapes, `utf8.DecodeRune` |
 //! | `mime_type.csv` | 228 | `mime.TypeByExtension`, in three mount namespaces (built-in table only, `/etc/mime.types`, `globs2`) |
 //! | `sniff.csv` | 2,768 | `http.DetectContentType` on 2,768 byte strings, 222 of them longer than the 512-byte window |
+//! | `http_date.csv` | 195 | `time.Format(http.TimeFormat)` and `http.ParseTime`, 36 renders and 159 reads |
+//!
+//! The last row is RS-07h's `time` half; its `net/http` half is
+//! `crates/eyves-http/tests/serve_content.csv`, replayed there because `serveContent` is the consumer.
 //!
 //! These are the files that belong in `eyves-core` because they test a *standard library* port, which is
 //! where `eyves-core` keeps it — RS-04's two, RS-05's three, and RS-07f's `mime`. The panel-specific
@@ -26,6 +30,7 @@
 
 mod support;
 
+use eyves_core::clock;
 use eyves_core::gofilepath;
 use eyves_core::gomime;
 use eyves_core::gojson;
@@ -611,4 +616,65 @@ fn sniff_table_holds_the_invariants_the_scan_relies_on() {
     assert_eq!(leading_ws, 756, "rows beginning with a whitespace byte");
     assert_eq!(eot_over_font, 20, "rows where EOT beats a lower font or archive rule");
     assert_eq!(mp4_over_eot, 3, "rows where mp4 beats EOT");
+}
+
+/// `http_date.csv`: what Go's `http.TimeFormat` renders for one microsecond instant, and what
+/// `http.ParseTime` reads back from one header value.
+///
+/// The oracle is `tools/oracles/servecontent/oracle_test.go`, RS-07h's generator: the same Go run that
+/// writes `crates/eyves-http/tests/serve_content.csv` writes this file, because `serveContent` is the
+/// consumer of both halves. Generated twice and byte-compared (RT-50).
+///
+/// Two kinds of row share the file. `f` holds microseconds and expects the rendered header. `p` holds a
+/// header value and expects `err` — which is one sentinel because `ParseTime` only reports the *last* of
+/// its three layouts' failures, and the caller reads `err != nil` and nothing more — or
+/// `ok:<unix-sec>:<nanosecond>`. That answer is a *pair* rather than one of A-6's microsecond integers
+/// because Go keeps the fraction it parsed, and the comparison `serveContent` makes is decided by whether
+/// that fraction is zero.
+#[test]
+fn http_date_rows_match_go() {
+    let rows = records("http_date.csv");
+    assert_eq!(
+        rows.len(),
+        195,
+        "the recorded corpus moved; regenerate rather than adjust this count"
+    );
+    let mut failures: Vec<String> = Vec::new();
+    let mut rendered = 0;
+    let mut read = 0;
+    for row in &rows {
+        match row[0].as_str() {
+            "f" => {
+                rendered += 1;
+                let us: i64 = row[1].parse().unwrap_or_else(|e| panic!("f input {:?}: {e}", row[1]));
+                let want = cell(row, 2);
+                let got = clock::format_http_date_us(us);
+                if got != want {
+                    failures.push(format!("render {us}: go {want:?}, port {got:?}"));
+                }
+            }
+            "p" => {
+                read += 1;
+                let input = String::from_utf8(unescape_cell(&row[1]))
+                    .unwrap_or_else(|e| panic!("p input is not UTF-8: {e}"));
+                let want = cell(row, 2);
+                let got = match clock::parse_http_date(&input) {
+                    None => "err".to_string(),
+                    Some(t) => format!("ok:{}:{}", t.secs, t.nanos),
+                };
+                if got != want {
+                    failures.push(format!("read {input:?}: go {want}, port {got}"));
+                }
+            }
+            other => panic!("http_date.csv row kind {other:?} is neither f nor p"),
+        }
+    }
+    // The two arms are separate claims. A corpus that drifted to all-`f` would leave the parser
+    // unreplayed while the total stayed right, so the split is asserted next to the cells. Of the reads,
+    // 44 are the zone-token arm of RFC850 driven from one prefix (`how much of the tail does
+    // parseTimeZone eat` is the only thing that varies across them), and they are what pins the
+    // `-23..+23` bound, the case-sensitivity of `ChST` and of the literal `UTC`, and the refusal of a
+    // six-letter name.
+    assert_eq!((rendered, read), (36, 159), "the render/read split moved");
+    report("http_date.csv", &failures);
 }
