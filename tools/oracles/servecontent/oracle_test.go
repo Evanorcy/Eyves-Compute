@@ -5,7 +5,8 @@ package main
 // SPDX-License-Identifier: Apache-2.0
 //
 // This is the generator for the two corpora replayed by
-// crates/eyves-http/tests/serve_content_corpus.rs:
+// crates/eyves-core/tests/stdlib_corpus.rs (`http_date_rows_match_go`) and
+// crates/eyves-http/tests/http_contract.rs (`serve_content_rows_match_go`):
 //
 //	http_date.csv      crates/eyves-core/tests/   (the `time` half: format + the three HTTP layouts)
 //	serve_content.csv  crates/eyves-http/tests/   (the `net/http` half: one ServeContent call per row)
@@ -22,19 +23,27 @@ package main
 // re-asserts the consequence from the corpus's own probes, so a harness that silently picked up a real
 // zone cannot pass.
 //
-// Run it twice into two directories and compare byte for byte (RT-50), then install one of the pairs:
+// Run it twice into two directories and compare byte for byte (RT-50), then install one of the pairs.
+// **The `unshare` is not decoration**: `serveContent` asks `mime.TypeByExtension`, which on unix consults
+// the system MIME database before the built-in table answers (see `guardBuiltinMimeTable`), so a plain run
+// on this host records `application/x-compressed-tar` for a `.tgz` where RS-07f's port — deliberately —
+// records the sniffed fallback. The masking binds an empty file over each path Go would read:
 //
 //	cd tools/oracles/servecontent
-//	for d in /tmp/rs07h.a /tmp/rs07h.b; do GOTOOLCHAIN=go1.26.11 GOPROXY=off \
-//	  EYVES_RS_OUT=$d /usr/local/go/bin/go test . -count=1; done
+//	for d in /tmp/rs07h.a /tmp/rs07h.b; do unshare -rm bash -c '
+//	  for f in /usr/local/share/mime/globs2 /usr/share/mime/globs2 \
+//	           /etc/mime.types /etc/apache2/mime.types /etc/apache/mime.types \
+//	           /etc/httpd/conf/mime.types; do
+//	    [ -f "$f" ] && mount --bind /dev/null "$f"; done
+//	  cd /root/eyves-vm/tools/oracles/servecontent
+//	  GOTOOLCHAIN=go1.26.11 GOPROXY=off EYVES_RS_OUT=$1 /usr/local/go/bin/go test . -count=1' _ $d; done
 //	cmp /tmp/rs07h.a/http_date.csv      <checkout>/crates/eyves-core/tests/http_date.csv
 //	cmp /tmp/rs07h.a/serve_content.csv  <checkout>/crates/eyves-http/tests/serve_content.csv
 //
 // To check that a committed corpus still holds every probe this file runs (it must not shrink) and
-// that the toolchain still gives the same answers for the inputs it does hold:
-//
-//	EYVES_RS_CHECK=<checkout>/crates/eyves-core/tests:<checkout>/crates/eyves-http/tests \
-//	  GOTOOLCHAIN=go1.26.11 GOPROXY=off /usr/local/go/bin/go test . -count=1
+// that the toolchain still gives the same answers for the inputs it does hold, run the same masked
+// command with `EYVES_RS_CHECK=<checkout>/crates/eyves-core/tests:<checkout>/crates/eyves-http/tests`
+// instead of `EYVES_RS_OUT`.
 
 import (
 	"bytes"
@@ -536,6 +545,67 @@ func probes() []probe {
 	// A 412 and a 304 come from different writers: the 412 is `w.WriteHeader` directly (so the headers
 	// serveContent already put there survive) and the 304 goes through writeNotModified, which deletes
 	// Content-Type, Content-Length and Content-Encoding, and Last-Modified only when an Etag is set.
+	//
+	// `setLastModified` is a `Set`, so a caller's own date is *replaced* and one value is left. A port
+	// that appends looks correct on every row where the caller set nothing, which is all of section A
+	// above, so this block is the only place the two differ: with a known modtime Go leaves exactly the
+	// date it computed, and with an unknown one it leaves exactly the caller's. The empty-value row is
+	// the sharpest of them, because an append there is a visible `=|=` in the headers cell.
+	for _, mt := range []int64{goZeroMicros, 0, 1_234_567_890_000_000, -1} {
+		for _, lm := range []string{"", imsNow, imsBefore, "Wed, 01 Jan 1800 00:00:00 GMT", "garbage"} {
+			add(probe{name: "a.bin", mod: at(mt), content: digits, pre: h("Last-Modified", lm)})
+		}
+		// A caller-set date is also the only way `writeNotModified`'s conditional delete shows up: the 304
+		// drops Last-Modified *only* when an Etag is present, so with a caller date and no Etag it survives.
+		for _, ims := range []string{imsNow, imsBefore} {
+			add(probe{name: "a.bin", mod: at(mt), content: digits, pre: h("Last-Modified", ims),
+				req: h("If-Modified-Since", ims)})
+			add(probe{name: "a.bin", mod: at(mt), content: digits,
+				pre: h("Last-Modified", ims, "Etag", `"x"`), req: h("If-None-Match", `"x"`)})
+		}
+	}
+	// `Accept-Ranges` is a plain `Set` at fs.go:397 with no "did the caller already answer this" guard, so
+	// a caller who said `none` is overruled and left with one value. A port that appends instead leaves
+	// two, and only these rows can see it — every other row in this file has no caller-set Accept-Ranges
+	// to double. The 412 and 416 rows pin the other half: `Set` happens after checkPreconditions returns,
+	// so on an aborted response the caller's own value is all that is there.
+	for _, ar := range []string{"", "bytes", "none", "none, bytes"} {
+		for _, pre := range [][][2]string{h("Accept-Ranges", ar), h("accept-ranges", ar), h("Accept-Ranges", ar, "Accept-Ranges", ar)} {
+			add(probe{name: "a.bin", content: digits, pre: pre})
+			add(probe{name: "a.bin", content: digits, pre: pre, method: "HEAD"})
+			add(probe{name: "a.bin", content: digits, pre: pre, req: h("Range", "bytes=0-1,2-3")})
+			add(probe{name: "a.bin", content: digits, pre: pre, req: h("Range", "bytes=100-200")})
+			add(probe{name: "a.bin", content: digits, pre: pre, req: h("If-Unmodified-Since", imsAfter)})
+			add(probe{
+				name: "a.bin", mod: at(goZeroMicros), content: digits, pre: pre,
+			})
+		}
+	}
+	// The three writers that *remove* headers, seen from the side of a caller who put them there.
+	// `serveError` deletes Cache-Control, Content-Encoding, Etag and Last-Modified and then `Error` deletes
+	// Content-Length and overwrites Content-Type and X-Content-Type-Options; `writeNotModified` deletes a
+	// different three; and the plain 200 deletes nothing. None of that is visible from an empty map, which is
+	// what every other row here starts from, so a port that forgets a delete passes the rest of this file.
+	// `Content-Range` is in the list because the 416-from-no-overlap sets it *before* calling serveError, and
+	// two of the values are there to pin the shape of the deletion rather than its fact: an empty
+	// Content-Length is still a key, and a repeated Etag is two values.
+	for _, kv := range [][2]string{
+		{"Content-Length", "1234"}, {"Content-Length", "0"}, {"Content-Length", ""},
+		{"Cache-Control", "no-store"}, {"Content-Encoding", "gzip"},
+		{"Etag", `"stale"`}, {"Last-Modified", imsNow}, {"Accept-Ranges", "none"},
+		{"Content-Range", "bytes 0-1/2"}, {"Content-Type", "text/plain"},
+		{"X-Content-Type-Options", "nosniff"}, {"Etag", "W/\"x\""},
+	} {
+		add(probe{name: "a.bin", content: digits,
+			pre: h("Etag", `"x"`, kv[0], kv[1]), req: h("If-Match", `"y"`)})
+		add(probe{name: "a.bin", content: digits, pre: h(kv[0], kv[1]),
+			req: h("Range", "bytes=0-1;garbage")})
+		add(probe{name: "a.bin", content: digits, pre: h(kv[0], kv[1]),
+			req: h("Range", "bytes=200-300")})
+		add(probe{name: "a.bin", content: digits,
+			pre: h("Etag", `"x"`, kv[0], kv[1]), req: h("If-None-Match", `"x"`)})
+		add(probe{name: "a.bin", content: digits, pre: h(kv[0], kv[1])})
+	}
 
 	// ---- C: Range, and the two guards on it ----------------------------------------------------
 	rangeHeaders := []string{
@@ -548,6 +618,16 @@ func probes() []probe {
 		"bytes=0-9223372036854775807", "bytes=-9223372036854775807",
 		"bytes=9223372036854775808-", "bytes=-9223372036854775808", "bytes=0-1,3-", "bytes=0-1,99-",
 		"bytes=50-49", "bytes=0-1\t", "bytes=\t0-1", "bytes=0-1;q=2", "bytes=0-1 , 2-3",
+		// Three spellings that only the *candidate* trim can see. `bytes=0-1, ` and `bytes= ,0-1` have a
+		// whitespace-only candidate, which `TrimString` empties and the loop skips; untrimmed it holds no
+		// `-`, so a port that skips the trim answers 416 where Go answers 206. The numbers keep their own
+		// trim, which is why `bytes= 0-1` cannot tell the two apart.
+		"bytes=0-1, ", "bytes= ,0-1", "bytes=0-1,\t",
+		// `--0` is the only suffix spelling whose rejection rests on the `end[0] == '-'` test alone: the
+		// length check that follows it accepts `-0`, because `ParseInt` gives 0 and 0 is not negative. So
+		// Go's answer here is the 416, and a port that drops the dash test serves a zero-length range
+		// pinned past the end of the body instead.
+		"bytes=--0", "bytes=--0,0-1",
 	}
 	for _, size := range []int{0, 1, 4, 100} {
 		body := digits[:size]
@@ -634,12 +714,52 @@ func probes() []probe {
 
 // ---- the test --------------------------------------------------------------------------------
 
+// guardBuiltinMimeTable refuses to record on a host whose system MIME database Go would read.
+//
+// `net/http.serveContent` falls back to `mime.TypeByExtension(filepath.Ext(name))`, and
+// `mime.initMimeUnix` (`src/mime/type_unix.go:105-116`) consults the six paths below before the built-in
+// table is the whole answer: the first `globs2` that opens wins outright and returns, and otherwise every
+// `mime.types` that opens is merged, with later files overriding earlier ones. RS-07f ported the
+// built-in table *only* — deliberately, so that a Content-Type cannot depend on which packages the
+// deployment host has installed (`crates/eyves-core/src/gomime.rs`) — so a corpus recorded against a
+// populated system table would be evidence about a different function than the one the port has.
+//
+// The check is "would the loader have seen any bytes", which is exactly the condition the loader acts
+// on: a file that does not open is skipped, and `/dev/null` opened and read gives zero bytes. So masking
+// the paths satisfies it, a host with no MIME database satisfies it on its own, and neither has to be
+// detected by name.
+func guardBuiltinMimeTable(t *testing.T) {
+	t.Helper()
+	for _, f := range []string{
+		"/usr/local/share/mime/globs2",
+		"/usr/share/mime/globs2",
+		"/etc/mime.types",
+		"/etc/apache2/mime.types",
+		"/etc/apache/mime.types",
+		"/etc/httpd/conf/mime.types",
+	} {
+		h, err := os.Open(f)
+		if err != nil {
+			continue
+		}
+		one := make([]byte, 1)
+		n, _ := h.Read(one)
+		h.Close()
+		if n != 0 {
+			t.Fatalf("%s holds bytes, so Go's mime.TypeByExtension would consult it and the recorded "+
+				"Content-Type cells would describe the host, not the port. Run the masked command in this "+
+				"file's header comment.", f)
+		}
+	}
+}
+
 func TestRealServeContentOracle(t *testing.T) {
 	out := os.Getenv("EYVES_RS_OUT")
 	check := os.Getenv("EYVES_RS_CHECK")
 	if out == "" && check == "" {
 		t.Skip("RS-07h: set EYVES_RS_OUT=<dir> to generate, or EYVES_RS_CHECK=<dir>[:<dir>] to audit")
 	}
+	guardBuiltinMimeTable(t)
 	time.Local = time.UTC
 	if _, offset := time.Unix(0, 0).In(time.Local).Zone(); offset != 0 {
 		t.Fatalf("the fixture's zone resolution is not UTC (offset %d)", offset)

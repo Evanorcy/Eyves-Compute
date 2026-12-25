@@ -65,7 +65,9 @@ use std::path::Path;
 use std::time::Duration;
 
 use csv::ReaderBuilder;
+use eyves_core::gotextproto::Header;
 use eyves_http::clientip::{client_address, direct_peer};
+use eyves_http::content::serve_content;
 use eyves_http::login_limit::{
     DEFAULT_MAX_FAIL, DEFAULT_MAX_KEYS, DEFAULT_WINDOW_US, JSON_CONTENT_TYPE, LOGIN_RATE_LIMITED_BODY,
     LOGIN_RATE_LIMITED_MESSAGE, LOGIN_RATE_LIMITED_STATUS, LOGIN_WINDOW_KEY_PREFIX, LoginLimiter,
@@ -1479,4 +1481,152 @@ fn fixture_corpus_sizes_are_the_ones_the_docs_quote() {
     // subUserAPIKeyIDFromPath. 75 × 23 = 1,725, and `subpath_helpers_match_go` asserts the per-helper
     // breakdown as well, so the total cannot stay right by trading one helper's rows for another's.
     assert_eq!(subpath_total, 75 * 23, "total RS-08a differential records");
+    // RS-07h: one `http.ServeContent` call per row, so there are no arms to count — the status
+    // distribution below is the coverage statement instead.
+    let content = [("serve_content.csv", 1143usize)];
+    let mut content_total = 0usize;
+    for (name, rows) in content {
+        let got = records(name).len();
+        assert_eq!(
+            got, rows,
+            "{name} now has {got} records, not {rows}: regenerate the corpus deliberately, then \
+             update this test, the table above, and NOTICE"
+        );
+        content_total += got;
+    }
+    assert_eq!(content_total, 1143, "total RS-07h differential records");
+}
+
+// ---- RS-07h: the content decision -------------------------------------------------------------
+
+/// The Go harness's `rsEsc`, so a response can be compared as text against the cell that stores it.
+///
+/// The set is the union of "what [`unescape_cell`] understands" and "what a reader would take for a
+/// delimiter": the CSV comma, the `|` between header pairs, and the backslash and quote that would make a
+/// cell ambiguous about itself. Everything below 0x20 and at or above 0x80 goes out as `\xNN`, which is
+/// why a cell never needs CSV quoting and a body holding a comma cannot shift the columns after it.
+fn rs_esc(bytes: &[u8]) -> String {
+    let mut out = String::with_capacity(bytes.len());
+    for &c in bytes {
+        match c {
+            b'\\' => out.push_str(r"\\"),
+            b',' => out.push_str(r"\x2c"),
+            b'"' => out.push_str(r"\x22"),
+            b'|' => out.push_str(r"\x7c"),
+            b'\n' => out.push_str(r"\n"),
+            b'\r' => out.push_str(r"\r"),
+            b'\t' => out.push_str(r"\t"),
+            0x00..=0x1f | 0x80..=0xff => out.push_str(&format!(r"\x{c:02x}")),
+            _ => out.push(c as char),
+        }
+    }
+    out
+}
+
+/// The harness's `encPairs` / `encReq`, read back: `|` between pairs and the *first* `=` between a key and
+/// its value.
+///
+/// Ordered rather than a map, because the same name can appear twice and `Header.Add` keeps both values in
+/// the order it was handed them — and `Header.Get` answers the first, so which order they went in is part
+/// of the input. The `=` assertion is the encoding's one ambiguity stated as a guard: `rsEsc` does not
+/// escape `=`, so a *name* holding one could not survive the round trip. Header names in the fixture never
+/// do (an `=` is not a token byte, so Go would have stored such a key verbatim anyway); this makes the
+/// fixture say so loudly if a probe is ever added that does.
+fn parse_pairs(cell: &str) -> Vec<(String, String)> {
+    if cell.is_empty() {
+        return Vec::new();
+    }
+    cell.split('|')
+        .map(|pair| {
+            let (key, value) =
+                pair.split_once('=').unwrap_or_else(|| panic!("pair {pair:?} has no '=' separator"));
+            let decode = |s: &str, which: &str| {
+                String::from_utf8(unescape_cell(s))
+                    .unwrap_or_else(|e| panic!("pair {pair:?} {which}: {e}"))
+            };
+            let key = decode(key, "key");
+            assert!(!key.contains('='), "header name {key:?} holds a '=', which the cell encoding lost");
+            (key, decode(value, "value"))
+        })
+        .collect()
+}
+
+/// The encoder side, so a whole header map is one string comparison: keys in byte order, one cell per
+/// value, values in insertion order. `Header` is a BTreeMap, so no second sort is needed.
+fn enc_pairs(headers: &Header) -> String {
+    headers
+        .iter()
+        .flat_map(|(k, vs)| {
+            vs.iter().map(move |v| format!("{}={}", rs_esc(k.as_bytes()), rs_esc(v.as_bytes())))
+        })
+        .collect::<Vec<_>>()
+        .join("|")
+}
+
+/// Replays `crates/eyves-http/tests/serve_content.csv` against [`serve_content`].
+///
+/// Every row is one real `http.ServeContent` into a real `httptest.ResponseRecorder`, recorded by
+/// `tools/oracles/servecontent/oracle_test.go`. Six input cells — method, name, modtime in
+/// microseconds, request headers, caller-set response headers, body — against three answers: the status,
+/// the *whole* header map as Go's `Result()` snapshot left it, and the bytes actually written.
+///
+/// The harness cannot be run plainly on a host with a MIME database: Go asks `mime.TypeByExtension`, which
+/// reads the host before its built-in table, and RS-07f ported the built-in table on purpose. The run masks
+/// the six paths Go consults inside a private mount namespace and `guardBuiltinMimeTable` refuses to record
+/// if any of them still has bytes, so every `Content-Type` cell here is the answer this port is built to
+/// give. See `tools/oracles/README.md` for the command and for what the mask moves.
+///
+/// The boundary is not an input, because Go draws it from crypto/rand. The harness replaces it with sixty
+/// `*` in both the `Content-Type` and the body, and asserts the random one was sixty hex characters, so
+/// the recorded `Content-Length` still describes the bytes in the `sent` cell; the replay passes the same
+/// token in.
+#[test]
+fn serve_content_rows_match_go() {
+    let rows = records("serve_content.csv");
+    assert_eq!(
+        rows.len(),
+        1143,
+        "the recorded corpus moved; regenerate rather than adjust this count"
+    );
+    let boundary = "*".repeat(60);
+    let mut failures: Vec<String> = Vec::new();
+    let mut seen: BTreeMap<&str, usize> = BTreeMap::new();
+    for row in &rows {
+        let id = format!("{} name={:?} mod={}", row[0], row[1], row[2]);
+        let modtime: i64 =
+            row[2].parse().unwrap_or_else(|e| panic!("{id}: modtime cell {:?}: {e}", row[2]));
+        let request = build_header(&parse_pairs(&row[3]));
+        let headers = build_header(&parse_pairs(&row[4]));
+        let content = unescape_cell(&row[5]);
+        let served = serve_content(&row[0], &row[1], modtime, &request, headers, &content, &boundary);
+        *seen.entry(row[6].as_str()).or_default() += 1;
+        got(&row[6], &id, "status", &served.status.to_string(), &mut failures);
+        got(&row[7], &id, "headers", &enc_pairs(&served.headers), &mut failures);
+        got_bytes(&unescape_cell(&row[8]), &id, "sent", &served.body, &mut failures);
+    }
+    assert!(failures.is_empty(), "serveContent diverged:\n{}", failures.join("\n"));
+    // The coverage statement RT-28 wants: 1,143 rows are only worth what they cover, and a regeneration that
+    // quietly drops an arm changes this table rather than the row count.
+    assert_eq!(
+        seen,
+        [
+            ("200", 740),
+            ("206", 178),
+            ("304", 57),
+            ("412", 50),
+            ("416", 118),
+        ]
+        .into_iter()
+        .collect::<BTreeMap<_, _>>(),
+        "the status split moved, so the corpus no longer covers what its docs say it does"
+    );
+}
+
+/// `Header.Add` over an ordered pair list, which is exactly how the harness built both maps.
+fn build_header(pairs: &[(String, String)]) -> Header {
+    let mut h = Header::new();
+    for (k, v) in pairs {
+        h.add(k, v);
+    }
+    h
 }

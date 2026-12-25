@@ -22,6 +22,7 @@
 //! | [`login_limit`] | failed-login throttle — sliding window, identity cap, Redis fixed window | `api/ratelimit.go:17-147`, `api/redisgate.go:22-35` |
 //! | [`embedtree`] | **RS-07e** — which files `//go:embed web/**` selects, and the five build errors it can raise | `embed.go:9`, `cmd/go/internal/load/pkg.go:2122-2305`, `cmd/go/internal/fsys/glob.go` |
 //! | [`subpath`] | **RS-08a** — how a subtree handler carves a resource id and a remainder out of `r.URL.Path` | `api/ipam.go:736`, `api/network.go:144`, `api/nodes.go:2957`, `api/apikey.go:93`, `api/admins.go:111`, `api/subuser_apikey.go:91` |
+//! | [`content`] | **RS-07h** — the whole response `ServeContent` derives from a name, a modtime and a body | `net/http/fs.go:275-432,437-677,999-1146`, `net/http/server.go:2281-2299` |
 //!
 //! `edge` is the only module here that opens a socket; everything above it is a decision function, so
 //! RS-07a…c stay reviewable (and testable) without a web framework in the graph. Envelopes and request
@@ -33,6 +34,7 @@
 
 pub mod admin_path;
 pub mod clientip;
+pub mod content;
 pub mod edge;
 pub mod embedtree;
 pub mod login_limit;
@@ -48,6 +50,10 @@ pub use admin_path::{
     normalize_admin_path,
 };
 pub use clientip::{client_address, direct_peer};
+pub use content::{
+    ByteRange, DEFAULT_MAX_CONTENT_RANGES, GO_ZERO_TIME_US, Selected, Served, instant_is_zero,
+    is_zero_time, parse_range, serve_content,
+};
 pub use embedtree::{Entry, Kind, Outcome, resolve_embed};
 pub use login_limit::{
     DEFAULT_MAX_FAIL, DEFAULT_MAX_KEYS, DEFAULT_WINDOW_US, JSON_CONTENT_TYPE, LOGIN_RATE_LIMITED_BODY,

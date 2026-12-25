@@ -1366,13 +1366,15 @@ Updated on: 2026-12-25 (RS-07g: `net/http.DetectContentType` -> eyves-core/gosni
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (78 corpus files, 34,441 lines, counted 2026-12-25; 41 of
+  eyves-impl/refbackend (81 corpus files, 36,280 lines, counted 2026-12-25; 41 of
   those lines are `embed_select.csv` rows whose oracle is `go build` on this
   host, 228 are `mime_type.csv` rows whose oracle is `go run` in a mount
   namespace, 1,725 are `subpath.csv` rows whose oracle is `go test` inside
-  the pinned upstream tree itself, and 2,768 are `sniff.csv` rows whose oracle is
-  `go test` against an exported stdlib function from a module committed under
-  `tools/oracles/sniff/` - none of them a file in that tree - see §6).
+  the pinned upstream tree itself, 2,768 are `sniff.csv` rows whose oracle is
+  `go test` against an exported stdlib function, 195 are `http_date.csv` rows
+  and 1,143 are `serve_content.csv` rows from the same run, and 498 are
+  `gotextproto.csv` rows - the last four of those from a module committed under
+  `tools/oracles/`, none of them a file in that tree, see §6).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1909,14 +1911,23 @@ Updated on: 2026-12-25 (RS-07g: `net/http.DetectContentType` -> eyves-core/gosni
            different helpers on purpose. Same root as RT-47 (empty element vs
            empty list), which this encoding also dissolves: `{}` and `{"": ""}`
            cannot collapse because each item carries its own length.
-    RT-52  76 of the 78 corpus files have no generator on this host. The
+    RT-52  76 of the 81 corpus files have no generator on this host. The
            harnesses lived in `/tmp/eyves-impl/refbackend`, a scratch copy of
            the upstream backend with one `rustoracle_*.go` added per card, and
-           that tree has been cleaned off this machine; the two corpora with a
+           that tree has been cleaned off this machine; the five corpora with a
            generator on this host are RS-08a's, whose oracle was written into the
-           pinned snapshot rather than into a copy, and RS-07g's, whose oracle
-           needs no tree at all because `http.DetectContentType` is exported -
-           both are committed under `tools/oracles/`. What this does not cost: every corpus is
+           pinned snapshot rather than into a copy, and the three whose surface is
+           exported - RS-07g's `sniff.csv`, RS-07h's `http_date.csv` plus
+           `serve_content.csv`, and RS-07h's header half `gotextproto.csv` - all
+           committed under `tools/oracles/`. RS-07h adds a second kind of
+           precondition, worth naming because it is the first corpus whose
+           *answer* cells depended on the machine rather than on the toolchain:
+           `serveContent` asks `mime.TypeByExtension`, which reads the host's MIME
+           database before its built-in table, so that generator masks the six
+           paths Go consults in a mount namespace and refuses to record if any of
+           them still holds bytes. RS-07f ported the built-in table on purpose, so
+           rows recorded against a populated system table would be evidence about
+           a function this port does not have. What this does not cost: every corpus is
            committed, its cells were emitted by real Go while the harness
            existed, and `cargo test --workspace` replays all of them, so no
            assertion changed. What it does cost: (a) a probe cannot be *added*
