@@ -18,13 +18,20 @@ never the other way round.
 | [`sniff/oracle_test.go`](sniff/oracle_test.go) | `crates/eyves-core/tests/sniff.csv` (2,768 rows) | RS-07g | `cd tools/oracles/sniff && GOTOOLCHAIN=go1.26.11 GOPROXY=off EYVES_RS_OUT=/tmp/sniff.csv go test . -run TestRealSniffOracle -count=1` |
 | [`servecontent/oracle_test.go`](servecontent/oracle_test.go) | `crates/eyves-core/tests/http_date.csv` (195 rows) and `crates/eyves-http/tests/serve_content.csv` (1,143 rows) | RS-07h | header comment of the file — it writes both corpora from one run, **inside a mount namespace that masks the system MIME database**, and one of its tests is the fixture's own timezone guard |
 | [`textproto/oracle_test.go`](textproto/oracle_test.go) | `crates/eyves-core/tests/gotextproto.csv` (498 rows) | RS-07h | `cd tools/oracles/textproto && GOTOOLCHAIN=go1.26.11 GOPROXY=off EYVES_RS_OUT=/tmp/gotextproto.csv go test . -run TestRealTextprotoOracle -count=1` |
+| [`servefile/oracle_test.go`](servefile/oracle_test.go) | six corpora, 1,648 rows: `filepath_split.csv` (55) and `fs_valid_path.csv` (44) in `crates/eyves-core/tests/`, `dir_open.csv` (150), `fs_open.csv` (235), `serve_file.csv` (1,145) and `serve_file_tree.csv` (19) in `crates/eyves-http/tests/` | RS-07i | header comment of the file — same MIME mask as `servecontent/`, because it too records `Content-Type`, and it writes the *inputs* to a sidecar so no layout is hand-copied to the Rust side |
 
 `subpath_oracle_test.go` has to be copied into the snapshot's `internal/api` package because every
-function it calls is unexported. `sniff/`, `servecontent/` and `textproto/` do not: `http.DetectContentType`,
+function it calls is unexported. `sniff/`, `servecontent/`, `textproto/` and `servefile/` do not: `http.DetectContentType`,
 `http.ServeContent`, `http.ParseTime`, `httptest.NewRecorder`, `textproto.CanonicalMIMEHeaderKey` and
 `http.Header` are all exported, so those directories are self-contained modules needing only the pinned
-toolchain — which is the shape to prefer when the surface allows it. `servecontent/` differs in one detail:
-`EYVES_RS_OUT` names a *directory*, because a single run of it produces two corpora.
+toolchain — which is the shape to prefer when the surface allows it. `servecontent/` and `servefile/` differ
+in one detail: `EYVES_RS_OUT` names a *directory*, because a single run of either produces more than one corpus.
+
+A corpus is keyed, so `writeCSV` rejects two rows that share their key columns — an audit that folds
+duplicate keys together cannot report an answer that moved. One corpus needs a key wider than its obvious
+input pair: in `serve_file_tree.csv` a fault path is listed twice, once as a plain file for the on-disk build
+and once as an error for the MapFS build, so its key is `(tree, path, kind)` and a replay that collapses the
+pair loses both the 403 and the 500 arms.
 
 **`servecontent/` cannot be run plainly on a host that has a MIME database.** `mime.initMimeUnix` reads
 `/usr/share/mime/globs2` (or the four `mime.types` candidates) before the built-in table is the whole

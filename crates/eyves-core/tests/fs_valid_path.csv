@@ -1,0 +1,45 @@
+name,valid,localize,err
+,0,,invalid
+.,1,.,
+..,0,,invalid
+./,0,,invalid
+/.,0,,invalid
+/,0,,invalid
+//,0,,invalid
+///,0,,invalid
+a,1,a,
+a/,0,,invalid
+/a,0,,invalid
+a//b,0,,invalid
+a/./b,0,,invalid
+a/../b,0,,invalid
+../a,0,,invalid
+../,0,,invalid
+a/..,0,,invalid
+...,1,...,
+a/...,1,a/...,
+%2e%2e,1,%2e%2e,
+a\\b,1,a\\b,
+a/./,0,,invalid
+./..,0,,invalid
+dir/sub,1,dir/sub,
+dir/sub/,0,,invalid
+dir//sub,0,,invalid
+\x00,1,,invalid
+a\x00b,1,,invalid
+\xc3\xa9,1,\xc3\xa9,
+\xc3\xa9/\xc3\xbc,1,\xc3\xa9/\xc3\xbc,
+\xff\xfe,0,,invalid
+a/\xff,0,,invalid
+ ,1, ,
+a ,1,a ,
+ a,1, a,
+-,1,-,
+a-b/c_d,1,a-b/c_d,
+a./b,1,a./b,
+./a,0,,invalid
+.//,0,,invalid
+..//,0,,invalid
+a/./b/./c,0,,invalid
+x/y/../../z,0,,invalid
+x/y/../z,0,,invalid

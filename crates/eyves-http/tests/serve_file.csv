@@ -1,0 +1,1146 @@
+mode,tree,name,urlpath,rawquery,method,req,status,headers,sent
+sfs,t0,a.txt,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t0,a.txt,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/../a.txt,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t0,a.txt,/a\\..\\b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t0,a.txt,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/a\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/a.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,.,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n</pre>\n
+sfs,t0,/a.txt,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,index.html,/index.html,,GET,,301,Location\x1e./,
+sfs,t0,index.html,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub,/sub/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/keep,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/keep/,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d,/d,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d/,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,e,/e,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t0,d/c.txt,/d/c.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d/c.txt,/sub/keep/index.html,,GET,,301,Location\x1e./,
+sfs,t0,x..y.md,/x..y.md,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,one.txt.bin,/one.txt.bin,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,noext,/noext,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,dir/index.css,/dir/index.css,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,burn.txt,/burn.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,perm.txt,/perm.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/perm2.txt,/sub/perm2.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt/b,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/./sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub//b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,../secret,/../secret,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t0,a/../../b,/a/../../b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t0,%2e%2e/x,/%2e%2e/x,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,./ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,ok.txt/,/ok.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n</pre>\n
+fs,t0,-,/index.html,,GET,,301,Location\x1e./,
+fs,t0,-,/sub/keep/index.html,,GET,,301,Location\x1e./,
+fs,t0,-,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/a.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/d,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/e,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/missing/deep.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/x..y.md,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/one.txt.bin,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/noext,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/dir/index.css,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/..,,GET,,301,Location\x1e../,
+fs,t0,-,/a/../b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/a\\..\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/./a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub//b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/burn.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/perm.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/perm2.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/%2e%2e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/index.html?x=1,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t0,/a.txt,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,index.html,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t0,sub,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub/b.html,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d,/d,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,e,/e,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t0,d/c.txt,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t0,one.txt.bin,/one.txt.bin,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,noext,/noext,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t0,-,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t0,-,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/b.html,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/d,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/e,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/one.txt.bin,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/noext,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t0,/a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,index.html,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t0,sub,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,e,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t0,d/c.txt,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t0,one.txt.bin,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,noext,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t0,-,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t0,-,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t0,/a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,index.html,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t0,sub,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,e,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t0,d/c.txt,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t0,one.txt.bin,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,noext,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t0,-,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t0,-,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t0,/a.txt,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,index.html,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t0,sub,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub/b.html,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d,/d,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,e,/e,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t0,d/c.txt,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+sfs,t0,one.txt.bin,/one.txt.bin,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,noext,/noext,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/index.html,,HEAD,,301,Location\x1e./,
+fs,t0,-,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+fs,t0,-,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/b.html,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/d,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/e,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/one.txt.bin,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/noext,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t0,/a.txt,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,index.html,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t0,sub,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub/b.html,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d,/d,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,e,/e,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t0,d/c.txt,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t0,one.txt.bin,/one.txt.bin,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,noext,/noext,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t0,-,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t0,-,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/b.html,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/d,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/e,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/one.txt.bin,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/noext,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,a.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t0,/a.txt,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,index.html,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t0,sub,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub/b.html,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,sub/b.html,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,d,/d,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,e,/e,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,missing.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t0,d/c.txt,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t0,one.txt.bin,/one.txt.bin,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t0,noext,/noext,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t0,-,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t0,-,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/sub/b.html,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/d,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/e,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/one.txt.bin,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t0,-,/noext,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,a.txt,/a.txt,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,a.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t1,a.txt,/,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,a.txt,/../a.txt,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t1,a.txt,/a\\..\\b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t1,a.txt,/a..b,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,a.txt,/a\\b,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,a.txt,/a.txt/,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,.,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22a.txt\x22>a.txt</a>\n<a href=\x22index.html\x22>index.html</a>\n<a href=\x22sub/\x22>sub/</a>\n</pre>\n
+sfs,t1,/a.txt,/a.txt,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,index.html,/index.html,,GET,,301,Location\x1e./,
+sfs,t1,index.html,/,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:28:20 GMT,TOPLEVEL
+sfs,t1,sub,/sub,,GET,,301,Location\x1esub/,
+sfs,t1,sub,/sub/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22b.html\x22>b.html</a>\n<a href=\x22keep/\x22>keep/</a>\n</pre>\n
+sfs,t1,sub/,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/b.html,/sub/b.html,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,sub/b.html,/sub,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,sub/keep,/sub/keep,,GET,,301,Location\x1ekeep/,
+sfs,t1,sub/keep/,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,d,/d,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,d/,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,e,/e,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t1,d/c.txt,/d/c.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,d/c.txt,/sub/keep/index.html,,GET,,301,Location\x1e./,
+sfs,t1,x..y.md,/x..y.md,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,one.txt.bin,/one.txt.bin,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,noext,/noext,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,dir/index.css,/dir/index.css,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,burn.txt,/burn.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,perm.txt,/perm.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/perm2.txt,/sub/perm2.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,a.txt/b,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/b.html,sub/b.html,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,sub/b.html,/./sub/b.html,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,sub/b.html,/sub//b.html,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,sub/b.html,/sub/keep,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,../secret,/../secret,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t1,a/../../b,/a/../../b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t1,%2e%2e/x,/%2e%2e/x,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,./ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,ok.txt/,/ok.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:28:20 GMT,TOPLEVEL
+fs,t1,-,/index.html,,GET,,301,Location\x1e./,
+fs,t1,-,/sub/keep/index.html,,GET,,301,Location\x1e./,
+fs,t1,-,/a.txt,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+fs,t1,-,/a.txt/,,GET,,301,Location\x1e../a.txt,
+fs,t1,-,/sub,,GET,,301,Location\x1esub/,
+fs,t1,-,/sub/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22b.html\x22>b.html</a>\n<a href=\x22keep/\x22>keep/</a>\n</pre>\n
+fs,t1,-,/sub/b.html,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+fs,t1,-,/sub/keep,,GET,,301,Location\x1ekeep/,
+fs,t1,-,/sub/keep/,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:31:40 GMT,NESTED
+fs,t1,-,/d,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/e,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/missing/deep.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/x..y.md,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/one.txt.bin,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/noext,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/dir/index.css,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/..,,GET,,301,Location\x1e../,
+fs,t1,-,/a/../b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/a\\..\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/./a.txt,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+fs,t1,-,/sub//b.html,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+fs,t1,-,/burn.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/perm.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/sub/perm2.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,a.txt,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+fs,t1,-,sub/b.html,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+fs,t1,-,/%2e%2e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/index.html?x=1,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,a.txt,/a.txt,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,a.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t1,/a.txt,/a.txt,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,index.html,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t1,sub,/sub,x=1,GET,,301,Location\x1esub/?x=1,
+sfs,t1,sub/,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/b.html,/sub/b.html,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,sub/b.html,/sub,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,d,/d,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,e,/e,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t1,d/c.txt,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t1,one.txt.bin,/one.txt.bin,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,noext,/noext,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t1,-,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t1,-,/a.txt,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+fs,t1,-,/sub,x=1,GET,,301,Location\x1esub/?x=1,
+fs,t1,-,/sub/b.html,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+fs,t1,-,/d,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/e,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/one.txt.bin,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/noext,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,
+sfs,t1,a.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t1,/a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,
+sfs,t1,index.html,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t1,sub,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1esub/?a=1&b=2,
+sfs,t1,sub/,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/b.html,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,
+sfs,t1,sub/b.html,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,
+sfs,t1,d,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,e,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t1,d/c.txt,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t1,one.txt.bin,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,noext,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t1,-,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t1,-,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,
+fs,t1,-,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1esub/?a=1&b=2,
+fs,t1,-,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,
+fs,t1,-,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,a.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t1,/a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,index.html,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t1,sub,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1esub/,
+sfs,t1,sub/,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/b.html,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,sub/b.html,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,d,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,e,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t1,d/c.txt,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t1,one.txt.bin,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,noext,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t1,-,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t1,-,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+fs,t1,-,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1esub/,
+fs,t1,-,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+fs,t1,-,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,a.txt,/a.txt,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,
+sfs,t1,a.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t1,/a.txt,/a.txt,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,
+sfs,t1,index.html,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t1,sub,/sub,,HEAD,,301,Location\x1esub/,
+sfs,t1,sub/,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/b.html,/sub/b.html,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,
+sfs,t1,sub/b.html,/sub,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,
+sfs,t1,d,/d,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,e,/e,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t1,d/c.txt,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+sfs,t1,one.txt.bin,/one.txt.bin,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,noext,/noext,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/index.html,,HEAD,,301,Location\x1e./,
+fs,t1,-,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+fs,t1,-,/a.txt,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,
+fs,t1,-,/sub,,HEAD,,301,Location\x1esub/,
+fs,t1,-,/sub/b.html,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,
+fs,t1,-,/d,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/e,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/one.txt.bin,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/noext,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,a.txt,/a.txt,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,a.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t1,/a.txt,/a.txt,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+sfs,t1,index.html,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t1,sub,/sub,q=a b,POST,,301,Location\x1esub/?q=a b,
+sfs,t1,sub/,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/b.html,/sub/b.html,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,sub/b.html,/sub,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+sfs,t1,d,/d,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,e,/e,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t1,d/c.txt,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t1,one.txt.bin,/one.txt.bin,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,noext,/noext,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t1,-,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t1,-,/a.txt,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hello
+fs,t1,-,/sub,q=a b,POST,,301,Location\x1esub/?q=a b,
+fs,t1,-,/sub/b.html,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>x</b>
+fs,t1,-,/d,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/e,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/one.txt.bin,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/noext,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,a.txt,/a.txt,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hel
+sfs,t1,a.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t1,/a.txt,/a.txt,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hel
+sfs,t1,index.html,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t1,sub,/sub,,GET,Range\x1ebytes=0-2,301,Location\x1esub/,
+sfs,t1,sub/,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,sub/b.html,/sub/b.html,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>
+sfs,t1,sub/b.html,/sub,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>
+sfs,t1,d,/d,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,e,/e,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,missing.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t1,d/c.txt,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t1,one.txt.bin,/one.txt.bin,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t1,noext,/noext,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t1,-,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t1,-,/a.txt,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,hel
+fs,t1,-,/sub,,GET,Range\x1ebytes=0-2,301,Location\x1esub/,
+fs,t1,-,/sub/b.html,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/8\x1fContent-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:30:00 GMT,<b>
+fs,t1,-,/d,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/e,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/one.txt.bin,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t1,-,/noext,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t2,a.txt,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/../a.txt,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t2,a.txt,/a\\..\\b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t2,a.txt,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,.,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22d/\x22>d/</a>\n<a href=\x22e/\x22>e/</a>\n</pre>\n
+sfs,t2,/a.txt,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,index.html,/index.html,,GET,,301,Location\x1e./,
+sfs,t2,index.html,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub,/sub/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/keep,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/keep/,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,d,/d,,GET,,301,Location\x1ed/,
+sfs,t2,d/,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,e,/e,,GET,,301,Location\x1ee/,
+sfs,t2,missing.txt,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,missing.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t2,d/c.txt,/d/c.txt,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e4\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,deep
+sfs,t2,d/c.txt,/sub/keep/index.html,,GET,,301,Location\x1e./,
+sfs,t2,x..y.md,/x..y.md,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,one.txt.bin,/one.txt.bin,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,noext,/noext,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,dir/index.css,/dir/index.css,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,burn.txt,/burn.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,perm.txt,/perm.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/perm2.txt,/sub/perm2.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt/b,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/./sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub//b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,../secret,/../secret,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t2,a/../../b,/a/../../b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t2,%2e%2e/x,/%2e%2e/x,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,./ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,ok.txt/,/ok.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22d/\x22>d/</a>\n<a href=\x22e/\x22>e/</a>\n</pre>\n
+fs,t2,-,/index.html,,GET,,301,Location\x1e./,
+fs,t2,-,/sub/keep/index.html,,GET,,301,Location\x1e./,
+fs,t2,-,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/a.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/d,,GET,,301,Location\x1ed/,
+fs,t2,-,/d/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22c.txt\x22>c.txt</a>\n</pre>\n
+fs,t2,-,/e,,GET,,301,Location\x1ee/,
+fs,t2,-,/e/,,GET,,200,Content-Type\x1etext/html; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:33:20 GMT,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n</pre>\n
+fs,t2,-,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/missing/deep.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/x..y.md,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/one.txt.bin,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/noext,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/dir/index.css,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/..,,GET,,301,Location\x1e../,
+fs,t2,-,/a/../b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/a\\..\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/./a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub//b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/burn.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/perm.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/perm2.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/%2e%2e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/index.html?x=1,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t2,/a.txt,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,index.html,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t2,sub,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub/b.html,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,d,/d,x=1,GET,,301,Location\x1ed/?x=1,
+sfs,t2,e,/e,x=1,GET,,301,Location\x1ee/?x=1,
+sfs,t2,missing.txt,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,missing.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t2,d/c.txt,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t2,one.txt.bin,/one.txt.bin,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,noext,/noext,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t2,-,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t2,-,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/b.html,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/d,x=1,GET,,301,Location\x1ed/?x=1,
+fs,t2,-,/e,x=1,GET,,301,Location\x1ee/?x=1,
+fs,t2,-,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/one.txt.bin,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/noext,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t2,/a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,index.html,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t2,sub,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,d,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1ed/?a=1&b=2,
+sfs,t2,e,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1ee/?a=1&b=2,
+sfs,t2,missing.txt,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,missing.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t2,d/c.txt,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t2,one.txt.bin,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,noext,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t2,-,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t2,-,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1ed/?a=1&b=2,
+fs,t2,-,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1ee/?a=1&b=2,
+fs,t2,-,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t2,/a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,index.html,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t2,sub,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,d,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1ed/,
+sfs,t2,e,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1ee/,
+sfs,t2,missing.txt,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,missing.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t2,d/c.txt,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t2,one.txt.bin,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,noext,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t2,-,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t2,-,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1ed/,
+fs,t2,-,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1ee/,
+fs,t2,-,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t2,/a.txt,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,index.html,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t2,sub,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub/b.html,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,d,/d,,HEAD,,301,Location\x1ed/,
+sfs,t2,e,/e,,HEAD,,301,Location\x1ee/,
+sfs,t2,missing.txt,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,missing.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t2,d/c.txt,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+sfs,t2,one.txt.bin,/one.txt.bin,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,noext,/noext,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/index.html,,HEAD,,301,Location\x1e./,
+fs,t2,-,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+fs,t2,-,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/b.html,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/d,,HEAD,,301,Location\x1ed/,
+fs,t2,-,/e,,HEAD,,301,Location\x1ee/,
+fs,t2,-,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/one.txt.bin,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/noext,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t2,/a.txt,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,index.html,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t2,sub,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub/b.html,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,d,/d,q=a b,POST,,301,Location\x1ed/?q=a b,
+sfs,t2,e,/e,q=a b,POST,,301,Location\x1ee/?q=a b,
+sfs,t2,missing.txt,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,missing.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t2,d/c.txt,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t2,one.txt.bin,/one.txt.bin,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,noext,/noext,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t2,-,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t2,-,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/b.html,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/d,q=a b,POST,,301,Location\x1ed/?q=a b,
+fs,t2,-,/e,q=a b,POST,,301,Location\x1ee/?q=a b,
+fs,t2,-,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/one.txt.bin,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/noext,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,a.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t2,/a.txt,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,index.html,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t2,sub,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub/b.html,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,sub/b.html,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,d,/d,,GET,Range\x1ebytes=0-2,301,Location\x1ed/,
+sfs,t2,e,/e,,GET,Range\x1ebytes=0-2,301,Location\x1ee/,
+sfs,t2,missing.txt,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,missing.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t2,d/c.txt,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t2,one.txt.bin,/one.txt.bin,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t2,noext,/noext,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t2,-,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t2,-,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/sub/b.html,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/d,,GET,Range\x1ebytes=0-2,301,Location\x1ed/,
+fs,t2,-,/e,,GET,Range\x1ebytes=0-2,301,Location\x1ee/,
+fs,t2,-,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/one.txt.bin,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t2,-,/noext,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t3,a.txt,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/../a.txt,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t3,a.txt,/a\\..\\b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t3,a.txt,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/a\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/a.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,.,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22dir/\x22>dir/</a>\n<a href=\x22noext\x22>noext</a>\n<a href=\x22one.txt.bin\x22>one.txt.bin</a>\n<a href=\x22x..y.md\x22>x..y.md</a>\n</pre>\n
+sfs,t3,/a.txt,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,index.html,/index.html,,GET,,301,Location\x1e./,
+sfs,t3,index.html,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub,/sub/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/keep,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/keep/,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d,/d,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d/,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,e,/e,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t3,d/c.txt,/d/c.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d/c.txt,/sub/keep/index.html,,GET,,301,Location\x1e./,
+sfs,t3,x..y.md,/x..y.md,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e4\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,dots
+sfs,t3,one.txt.bin,/one.txt.bin,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02bin
+sfs,t3,noext,/noext,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLAIN
+sfs,t3,dir/index.css,/dir/index.css,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1etext/css; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:36:40 GMT,body{}
+sfs,t3,burn.txt,/burn.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,perm.txt,/perm.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/perm2.txt,/sub/perm2.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt/b,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/./sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub//b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,../secret,/../secret,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t3,a/../../b,/a/../../b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t3,%2e%2e/x,/%2e%2e/x,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,./ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,ok.txt/,/ok.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22dir/\x22>dir/</a>\n<a href=\x22noext\x22>noext</a>\n<a href=\x22one.txt.bin\x22>one.txt.bin</a>\n<a href=\x22x..y.md\x22>x..y.md</a>\n</pre>\n
+fs,t3,-,/index.html,,GET,,301,Location\x1e./,
+fs,t3,-,/sub/keep/index.html,,GET,,301,Location\x1e./,
+fs,t3,-,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/a.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/d,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/e,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/missing/deep.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/x..y.md,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e4\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,dots
+fs,t3,-,/one.txt.bin,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02bin
+fs,t3,-,/noext,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLAIN
+fs,t3,-,/dir/index.css,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1etext/css; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:36:40 GMT,body{}
+fs,t3,-,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/..,,GET,,301,Location\x1e../,
+fs,t3,-,/a/../b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/a\\..\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/./a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub//b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/burn.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/perm.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/perm2.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/%2e%2e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/index.html?x=1,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t3,/a.txt,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,index.html,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t3,sub,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub/b.html,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d,/d,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,e,/e,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t3,d/c.txt,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t3,one.txt.bin,/one.txt.bin,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02bin
+sfs,t3,noext,/noext,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLAIN
+fs,t3,-,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t3,-,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t3,-,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/b.html,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/d,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/e,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/one.txt.bin,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02bin
+fs,t3,-,/noext,x=1,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLAIN
+sfs,t3,a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t3,/a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,index.html,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t3,sub,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,e,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t3,d/c.txt,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t3,one.txt.bin,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,
+sfs,t3,noext,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,
+fs,t3,-,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t3,-,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t3,-,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,
+fs,t3,-,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,304,Last-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,
+sfs,t3,a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t3,/a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,index.html,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t3,sub,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,e,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t3,d/c.txt,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t3,one.txt.bin,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02bin
+sfs,t3,noext,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLAIN
+fs,t3,-,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t3,-,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t3,-,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02bin
+fs,t3,-,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLAIN
+sfs,t3,a.txt,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t3,/a.txt,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,index.html,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t3,sub,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub/b.html,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d,/d,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,e,/e,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t3,d/c.txt,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+sfs,t3,one.txt.bin,/one.txt.bin,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,
+sfs,t3,noext,/noext,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,
+fs,t3,-,/index.html,,HEAD,,301,Location\x1e./,
+fs,t3,-,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+fs,t3,-,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/b.html,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/d,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/e,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/one.txt.bin,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,
+fs,t3,-,/noext,,HEAD,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,
+sfs,t3,a.txt,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t3,/a.txt,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,index.html,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t3,sub,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub/b.html,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d,/d,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,e,/e,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t3,d/c.txt,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t3,one.txt.bin,/one.txt.bin,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02bin
+sfs,t3,noext,/noext,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLAIN
+fs,t3,-,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t3,-,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t3,-,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/b.html,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/d,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/e,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/one.txt.bin,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02bin
+fs,t3,-,/noext,q=a b,POST,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLAIN
+sfs,t3,a.txt,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,a.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t3,/a.txt,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,index.html,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t3,sub,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub/b.html,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,sub/b.html,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,d,/d,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,e,/e,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t3,missing.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t3,d/c.txt,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t3,one.txt.bin,/one.txt.bin,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02
+sfs,t3,noext,/noext,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLA
+fs,t3,-,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t3,-,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t3,-,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/sub/b.html,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/d,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/e,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t3,-,/one.txt.bin,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/6\x1fContent-Type\x1eapplication/octet-stream\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:35:00 GMT,\x00\x01\x02
+fs,t3,-,/noext,,GET,Range\x1ebytes=0-2,206,Accept-Ranges\x1ebytes\x1fContent-Length\x1e3\x1fContent-Range\x1ebytes 0-2/5\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:38:20 GMT,PLA
+sfs,t4,a.txt,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t4,a.txt,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/../a.txt,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t4,a.txt,/a\\..\\b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t4,a.txt,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/a\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/a.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,.,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22burn.txt\x22>burn.txt</a>\n<a href=\x22ok.txt\x22>ok.txt</a>\n<a href=\x22perm.txt\x22>perm.txt</a>\n<a href=\x22sub/\x22>sub/</a>\n</pre>\n
+sfs,t4,/a.txt,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,index.html,/index.html,,GET,,301,Location\x1e./,
+sfs,t4,index.html,/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub,/sub,,GET,,301,Location\x1esub/,
+sfs,t4,sub,/sub/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22burn2.txt\x22>burn2.txt</a>\n<a href=\x22perm2.txt\x22>perm2.txt</a>\n</pre>\n
+sfs,t4,sub/,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/keep,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/keep/,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d,/d,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d/,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,e,/e,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/index.html,,GET,,301,Location\x1e./,
+sfs,t4,d/c.txt,/d/c.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d/c.txt,/sub/keep/index.html,,GET,,301,Location\x1e./,
+sfs,t4,x..y.md,/x..y.md,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,one.txt.bin,/one.txt.bin,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,noext,/noext,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,dir/index.css,/dir/index.css,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,burn.txt,/burn.txt,,GET,,500,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,500 Internal Server Error\n
+sfs,t4,perm.txt,/perm.txt,,GET,,403,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,403 Forbidden\n
+sfs,t4,sub/perm2.txt,/sub/perm2.txt,,GET,,403,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,403 Forbidden\n
+sfs,t4,ok.txt,/ok.txt,,GET,,200,Accept-Ranges\x1ebytes\x1fContent-Length\x1e4\x1fContent-Type\x1etext/plain; charset=utf-8\x1fLast-Modified\x1eSun\x2c 13 Sep 2020 12:26:40 GMT,fine
+sfs,t4,a.txt/b,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/./sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub//b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,../secret,/../secret,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t4,a/../../b,/a/../../b,,GET,,400,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,invalid URL path\n
+sfs,t4,%2e%2e/x,/%2e%2e/x,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,./ok.txt,/ok.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,ok.txt/,/ok.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22burn.txt\x22>burn.txt</a>\n<a href=\x22ok.txt\x22>ok.txt</a>\n<a href=\x22perm.txt\x22>perm.txt</a>\n<a href=\x22sub/\x22>sub/</a>\n</pre>\n
+fs,t4,-,/index.html,,GET,,301,Location\x1e./,
+fs,t4,-,/sub/keep/index.html,,GET,,301,Location\x1e./,
+fs,t4,-,/a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/a.txt/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub,,GET,,301,Location\x1esub/,
+fs,t4,-,/sub/,,GET,,200,Content-Type\x1etext/html; charset=utf-8,<!doctype html>\n<meta name=\x22viewport\x22 content=\x22width=device-width\x22>\n<pre>\n<a href=\x22burn2.txt\x22>burn2.txt</a>\n<a href=\x22perm2.txt\x22>perm2.txt</a>\n</pre>\n
+fs,t4,-,/sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub/keep,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub/keep/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/d,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/d/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/e,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/missing.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/missing/deep.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/x..y.md,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/one.txt.bin,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/noext,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/dir/index.css,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/a.txt/b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/..,,GET,,301,Location\x1e../,
+fs,t4,-,/a/../b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/a\\..\\b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/a..b,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/./a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub//b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/burn.txt,,GET,,500,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,500 Internal Server Error\n
+fs,t4,-,/perm.txt,,GET,,403,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,403 Forbidden\n
+fs,t4,-,/sub/perm2.txt,,GET,,403,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,403 Forbidden\n
+fs,t4,-,a.txt,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,sub/b.html,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/%2e%2e/,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/index.html?x=1,,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t4,/a.txt,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,index.html,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t4,sub,/sub,x=1,GET,,301,Location\x1esub/?x=1,
+sfs,t4,sub/,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub/b.html,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d,/d,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,e,/e,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t4,d/c.txt,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+sfs,t4,one.txt.bin,/one.txt.bin,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,noext,/noext,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t4,-,/sub/keep/index.html,x=1,GET,,301,Location\x1e./?x=1,
+fs,t4,-,/a.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub,x=1,GET,,301,Location\x1esub/?x=1,
+fs,t4,-,/sub/b.html,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/d,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/e,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/missing.txt,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/one.txt.bin,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/noext,x=1,GET,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t4,/a.txt,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,index.html,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t4,sub,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1esub/?a=1&b=2,
+sfs,t4,sub/,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,e,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t4,d/c.txt,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+sfs,t4,one.txt.bin,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,noext,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t4,-,/sub/keep/index.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1e./?a=1&b=2,
+fs,t4,-,/a.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,301,Location\x1esub/?a=1&b=2,
+fs,t4,-,/sub/b.html,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/d,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/e,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/missing.txt,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/one.txt.bin,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/noext,a=1&b=2,GET,If-Modified-Since\x1eSat\x2c 09 Sep 2286 12:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t4,/a.txt,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,index.html,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t4,sub,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1esub/,
+sfs,t4,sub/,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,e,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t4,d/c.txt,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+sfs,t4,one.txt.bin,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,noext,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t4,-,/sub/keep/index.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1e./,
+fs,t4,-,/a.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,301,Location\x1esub/,
+fs,t4,-,/sub/b.html,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/d,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/e,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/missing.txt,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/one.txt.bin,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/noext,,GET,If-Modified-Since\x1eMon\x2c 02 Jan 1990 00:00:00 GMT,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t4,/a.txt,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,index.html,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t4,sub,/sub,,HEAD,,301,Location\x1esub/,
+sfs,t4,sub/,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub/b.html,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d,/d,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,e,/e,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/index.html,,HEAD,,301,Location\x1e./,
+sfs,t4,d/c.txt,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+sfs,t4,one.txt.bin,/one.txt.bin,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,noext,/noext,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/index.html,,HEAD,,301,Location\x1e./,
+fs,t4,-,/sub/keep/index.html,,HEAD,,301,Location\x1e./,
+fs,t4,-,/a.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub,,HEAD,,301,Location\x1esub/,
+fs,t4,-,/sub/b.html,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/d,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/e,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/missing.txt,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/one.txt.bin,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/noext,,HEAD,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t4,/a.txt,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,index.html,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t4,sub,/sub,q=a b,POST,,301,Location\x1esub/?q=a b,
+sfs,t4,sub/,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub/b.html,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d,/d,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,e,/e,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t4,d/c.txt,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+sfs,t4,one.txt.bin,/one.txt.bin,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,noext,/noext,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t4,-,/sub/keep/index.html,q=a b,POST,,301,Location\x1e./?q=a b,
+fs,t4,-,/a.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub,q=a b,POST,,301,Location\x1esub/?q=a b,
+fs,t4,-,/sub/b.html,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/d,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/e,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/missing.txt,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/one.txt.bin,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/noext,q=a b,POST,,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,a.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t4,/a.txt,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,index.html,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t4,sub,/sub,,GET,Range\x1ebytes=0-2,301,Location\x1esub/,
+sfs,t4,sub/,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub/b.html,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,sub/b.html,/sub,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,d,/d,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,e,/e,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,missing.txt,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t4,d/c.txt,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+sfs,t4,one.txt.bin,/one.txt.bin,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+sfs,t4,noext,/noext,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t4,-,/sub/keep/index.html,,GET,Range\x1ebytes=0-2,301,Location\x1e./,
+fs,t4,-,/a.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/sub,,GET,Range\x1ebytes=0-2,301,Location\x1esub/,
+fs,t4,-,/sub/b.html,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/d,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/e,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/missing.txt,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/one.txt.bin,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n
+fs,t4,-,/noext,,GET,Range\x1ebytes=0-2,404,Content-Type\x1etext/plain; charset=utf-8\x1fX-Content-Type-Options\x1enosniff,404 page not found\n

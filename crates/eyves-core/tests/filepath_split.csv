@@ -1,0 +1,56 @@
+path,dir,file
+,,
+/,/,
+a,,a
+a/,a/,
+/a,/,a
+/a/,/a/,
+/a/b,/a/,b
+a/b,a/,b
+a//b,a//,b
+./a,./,a
+../a,../,a
+a/.,a/,.
+a/..,a/,..
+/tmp/file.txt,/tmp/,file.txt
+file.txt,,file.txt
+.hidden,,.hidden
+a/.hidden,a/,.hidden
+a//,a//,
+a\\b,,a\\b
+a\\,,a\\
+/a\\b/c,/a\\b/,c
+/.,/,.
+/..,/,..
+//,//,
+///,///,
+//a//b,//a//,b
+dir/,dir/,
+dir,,dir
+/dir/sub/,/dir/sub/,
+x/y/z/,x/y/z/,
+  ,,  
+ /a , /,a 
+\t,,\t
+\n,,\n
+a\nb,,a\nb
+ ,, 
+\x00,,\x00
+a\x00b,,a\x00b
+/\x00/,/\x00/,
+\xc3\xa9/\xc3\xbc,\xc3\xa9/,\xc3\xbc
+/\xc3\xa9/\xc3\xbc/,/\xc3\xa9/\xc3\xbc/,
+\xc3\xbc,,\xc3\xbc
+a/\xc3\xa9,a/,\xc3\xa9
+/very/long/path/that/keeps/going/file name with spaces.tar.gz,/very/long/path/that/keeps/going/,file name with spaces.tar.gz
+.tar.gz,,.tar.gz
+a..b,,a..b
+a.,,a.
+.a,,.a
+../,../,
+../../,../../,
+/../a,/../,a
+a/../,a/../,
+C:,,C:
+C:/a,C:/,a
+C:\\a,,C:\\a
