@@ -21,6 +21,7 @@
 //! | [`edge`] | **RS-07d** — the assembly: axum router, hyper connection, rustls, the layer chain | `server.go:693-720,879-897,954-1160` |
 //! | [`login_limit`] | failed-login throttle — sliding window, identity cap, Redis fixed window | `api/ratelimit.go:17-147`, `api/redisgate.go:22-35` |
 //! | [`embedtree`] | **RS-07e** — which files `//go:embed web/**` selects, and the five build errors it can raise | `embed.go:9`, `cmd/go/internal/load/pkg.go:2122-2305`, `cmd/go/internal/fsys/glob.go` |
+//! | [`subpath`] | **RS-08a** — how a subtree handler carves a resource id and a remainder out of `r.URL.Path` | `api/ipam.go:736`, `api/network.go:144`, `api/nodes.go:2957`, `api/apikey.go:93`, `api/admins.go:111`, `api/subuser_apikey.go:91` |
 //!
 //! `edge` is the only module here that opens a socket; everything above it is a decision function, so
 //! RS-07a…c stay reviewable (and testable) without a web framework in the graph. Envelopes and request
@@ -39,6 +40,7 @@ pub mod policy;
 pub mod routes;
 pub mod serve;
 pub mod spa;
+pub mod subpath;
 pub mod target;
 
 pub use admin_path::{
@@ -74,6 +76,12 @@ pub use serve::{
 pub use spa::{
     ADMIN_NONCE_PLACEHOLDER, ADMIN_PATH_PLACEHOLDER, DEFAULT_CSP, SECURITY_HEADERS, SpaIndex,
     must_serve_spa_index, random_nonce, serve_spa_index,
+};
+pub use subpath::{
+    ADMIN_PREFIXES, API_KEY_PREFIXES, FAILOVER_SUFFIX, IPAM_PREFIXES, NODE_PREFIX,
+    SUB_USER_API_KEY_PREFIX, admin_id_from_path, admin_path_rest, api_key_id_from_path,
+    ipam_sub_path, network_id_from_path, parse_network_id_path, split_node_sub_path,
+    sub_user_api_key_id_from_path,
 };
 pub use target::{
     RequestLine, Target, TargetError, parse_request_line, parse_target, verdict,

@@ -3,7 +3,7 @@
 The HTTP edge of the EyvesCloud v3.6.37 Rust port (Apache-2.0): what a request line becomes,
 which registration answers it, what a refusal looks like on the wire, and when TLS is on.
 Ported as **decision functions**, not as middleware — only `edge.rs` opens a socket, which is
-what keeps the other ten modules reviewable and testable without a web framework in the graph.
+what keeps the other eleven modules reviewable and testable without a web framework in the graph.
 
 Depends on `eyves-core`, and it is the one crate in the workspace allowed the HTTP stack:
 `axum`, `tokio`, `tower`, `tower-http`, `hyper`, `hyper-util`, `http`, `http-body-util`,
@@ -11,7 +11,7 @@ Depends on `eyves-core`, and it is the one crate in the workspace allowed the HT
 
 ## What lives here
 
-11 files / 4,981 source lines. Upstream `internal/server` is 1,231 non-test lines across 11
+12 files / 5,242 source lines. Upstream `internal/server` is 1,231 non-test lines across 11
 files; `edge.rs` is bigger than that package because it is where axum's layer chain, rustls and
 the hyper accept loop get assembled to reproduce behaviour Go spread over `server.go` plus
 `net/http` internals.
@@ -28,15 +28,19 @@ the hyper accept loop get assembled to reproduce behaviour Go spread over `serve
 | `admin_path.rs` | 152 | **F-1** — the configurable admin entry path | `config.go:1281-1342, 1400-1409` |
 | `clientip.rs` | 66 | **RS-07c** — the peer half of `clientAddress` | `server.go:52-64` |
 | `embedtree.rs` | 598 | **RS-07e** — which files `//go:embed web/**` selects, and the five build errors | `cmd/go/internal/load/pkg.go:2122-2305`, `cmd/go/internal/fsys/glob.go`, `path/match.go` |
-| `lib.rs` | 80 | — | module table |
+| `subpath.rs` | 253 | **RS-08a** — how a subtree handler carves an id and a remainder out of `r.URL.Path` | `api/ipam.go:736`, `api/network.go:144`, `api/nodes.go:2957`, `api/apikey.go:93`, `api/admins.go:111`, `api/subuser_apikey.go:91` |
+| `lib.rs` | 88 | — | module table |
 
 ## Contract surface
 
-12 corpora under `tests/` (3,981 file lines, header included), replayed by
+13 corpora under `tests/` (5,707 file lines, header included), replayed by
 `tests/http_contract.rs`, `tests/edge_assembly.rs` and `tests/embed_replay.rs`. Oracles:
 `refbackend/internal/server/routeoracle_test.go` (both route files) and
 `refbackend/internal/server/adapteroracle_test.go` (the adapter five), plus
 `refbackend/internal/api/loginlimit_oracle_test.go` for the three `login_*.csv`.
+`subpath.csv` is the one corpus whose oracle is **not** a `refbackend` file: the eight helpers it
+records are unexported, so its oracle is `/tmp/eyves-3.6.37/backend/internal/api/zz_rs08_oracle_test.go`,
+a `_test.go` dropped into the pinned upstream tree and run from inside package `api`.
 
 The two that carry the weight:
 
@@ -54,6 +58,14 @@ The two that carry the weight:
   ones only `isBadEmbedName` would have caught (`web/.git` named directly, `web/a*b` reached through
   `web/a\*b`), because keeping a corpus green by porting a rule the card records as unported is not
   evidence, it is laundering.
+- `subpath.csv` — **1,725 rows** = 75 paths × 23 (helper, prefix) families, each row one call to one
+  of the eight remainder helpers. The replay asserts ten counters alongside the row diff, and each is a
+  claim about upstream: 48 rows where `splitNodeSubPath` accepts a path it was never given a guard for,
+  534 where an "id" still contains a `/`, 12 where `networkIDFromPath` throws away the failover flag it
+  just computed (8 of them for regions and ISOs, which have no failover), 81 where an `ipamSubPath`
+  "action" is really a whole remainder, 4 where one path carries both alias prefixes and so both
+  `TrimPrefix` calls fire, and 0 where an answer is not a contiguous run of the input bytes. 92 paths and
+  72 answers are not valid UTF-8, which is why the module is byte-typed.
 - `routes.csv` — **639 request probes × 2 build shapes** (frontend embedded / not), i.e. the
   mux's actual answer: match, 404, or 307 and to what. That is where the subtleties live — the
   bare-subtree redirect applies to CONNECT while the uncleaned-path one does not, and a
@@ -81,8 +93,11 @@ no pattern carries a host, no pattern contains a wildcard or `?`.
   decision recorded before the code.
 - **RT-12** — `docs/API-V2.md` covers 20 of 222 v2 endpoints; C-98 requires it to be generated
   from `contracts/openapi-v2.json` once RD-17 lands.
-- **RT-9 (the half that is not here)** — the 47 subtree patterns mean a handler receives whole
-  sub-trees; how each one parses the remainder of `r.URL.Path` is RS-08's subject.
+- **RT-9 / RS-08b** — *how* the remainder is parsed is pinned (RS-08a, `subpath.rs`); what the 47
+  inline dispatch shapes then **do** with `(id, action)` is not. That is where the reachable-bug question
+  actually lives — an id like `api/v1/api-keys/x` only becomes a wrong lookup once a handler compares it
+  against a key — and it needs a handler-level oracle (`httptest` against the real `api` package), not a
+  string-level one.
 
 ## Ground rules for adding to this crate
 

@@ -1348,10 +1348,11 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (76 corpus files, 29,946 lines, counted 2026-12-25; 41 of
+  eyves-impl/refbackend (77 corpus files, 31,672 lines, counted 2026-12-25; 41 of
   those lines are `embed_select.csv` rows whose oracle is `go build` on this
-  host and 228 are `mime_type.csv` rows whose oracle is `go run` in a mount
-  namespace, neither of them a file in that tree - see §6).
+  host, 228 are `mime_type.csv` rows whose oracle is `go run` in a mount
+  namespace, and 1,725 are `subpath.csv` rows whose oracle is `go test` inside
+  the pinned upstream tree itself, none of them a file in that tree - see §6).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1443,7 +1444,53 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        (RT-51), and `updated_at` is dropped from every input map
                        and marked `ts` in every output map (RT-48 again).
     internal/api       origins.go, session_cookie.go, rbac.go, the JWT/session
-                       claims path of auth.go, ratelimit.go
+                       claims path of auth.go, ratelimit.go, and the eight
+                       subtree path-remainder helpers (RS-08a)
+                       `subpath.csv` is the corpus whose oracle is not in
+                       refbackend at all: `ipamSubPath`, `parseNetworkIDPath`,
+                       `networkIDFromPath`, `splitNodeSubPath`, `apiKeyIDFromPath`,
+                       `adminPathRest`, `adminIDFromPath` and
+                       `subUserAPIKeyIDFromPath` are all unexported, so the only way
+                       to get a Go answer rather than a transcription of the source
+                       is a `_test.go` dropped into the pinned tree and run from
+                       inside package `api` (RT-24). 1,725 rows = 75 paths × 23
+                       (helper, prefix) families, generated twice with the two runs
+                       byte-compared (RT-50). The port is eyves-http's
+                       `subpath.rs`, byte-typed because 92 of those paths and 72 of
+                       the answers are not valid UTF-8 - an id lifted out of
+                       `/api/admins/\xff\xfe` *is* `\xff\xfe`, and a `&str` API
+                       could not replay the row. The counters beside the replay
+                       carry the findings, and each is a claim about upstream rather
+                       than about this port:
+                       `splitNodeSubPath` has no `HasPrefix` guard, so 48 rows parse
+                       a path outside its own sub-tree (`nodes.go:2957`; through
+                       `HandleNodeSubRoutes` those are unreachable, through
+                       `agent_gateway.go:32` they are not); 534 answers contain a
+                       `/`, because no helper checks that an id is one segment; 12
+                       rows show `networkIDFromPath` discarding the failover flag it
+                       just computed, 8 of them under `/api/regions/` and
+                       `/api/isos/`, which have no failover concept - so
+                       `GET /api/isos/x/failover` is answered as ISO `x` rather than
+                       as a miss; 4 rows are the converse, where one path carries
+                       *both* alias prefixes and both `TrimPrefix` calls fire
+                       (`/api/api-keys//api/v1/api-keys/x` answers `x`); and 81
+                       `ipamSubPath` "actions" contain a slash, because `SplitN(rest,
+                       "/", 2)` yields a remainder and not a token. Two upstream
+                       guards are unreachable and now measured as such -
+                       `nodes.go:2960`'s `len(parts) == 0` (Go's `SplitN` never
+                       returns an empty slice) and `nodes.go:100`'s `nodeID == ""` -
+                       so they are left out of the port, which is the one place this
+                       card is not a transcription. The method note matters more than
+                       any of that: the first probe set held 1,518 rows and a
+                       deliberate defect swapping the order of `apikey.go:94-95`'s two
+                       trims **survived** it, because no path put the second prefix
+                       behind the first. Nine paths later the mutant dies, and
+                       thirteen of thirteen injected defects now turn the suite
+                       red — four of them on the corpus alone, with no unit test
+                       noticing, which is the point of having one. A corpus's
+                       size is not its falsifiability; only a mutation sweep
+                       tells you which, and the sweep belongs to the card, not
+                       the code.
     internal/{sts,kms,license,rbac,apiratelimit}  whole-package surfaces
     internal/server    setupRoutes as the Go 1.26 ServeMux sees it (all 341
                        registrations), the request-line adapter, the HTTPS 301,
@@ -1459,7 +1506,9 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                        replaced by their definition: `crates/*/src/*.rs`, counted
                        2026-12-25 - eyves-core 21,120 (of which 6,490 are
                        standard-library ports), eyves-auth 4,303, eyves-http
-                       4,981. `strings.ToLower` joined that list in RS-05b-3-n:
+                       5,242 - to which its `tests/` add 2,213 lines of replay and
+                       5,707 of corpus. `strings.ToLower` joined that list in
+                       RS-05b-3-n:
                        `gostrings.csv` went 711 -> 852 rows, of
                        which 21 materialise the lowered bytes (including one
                        U+FFFD per ill-formed byte, as Go's `Map` emits them) and
@@ -1630,7 +1679,9 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
     RT-1   the generated schema has never been executed against a real
            PostgreSQL; the build host has none, so `schema-live.sql` is still
            a hand-derived expectation.
-    RT-9   the sub-path table for prefix-registered handlers is not written.
+    RT-9   the *parsing* half is written (RS-08a); what the 47 dispatch shapes
+           then do with `(id, action)` is not, and that half needs a handler-level
+           oracle rather than a string-level one.
     RT-17  ALPN offers http/1.1 only; a Go TLS server negotiates h2 without the
            author opting in, and `h2` is not in the offline registry.
     RT-18  nothing is ever compressed: no DEFLATE crate exists offline, so

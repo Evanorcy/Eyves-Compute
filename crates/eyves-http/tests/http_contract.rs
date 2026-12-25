@@ -20,6 +20,7 @@
 //! | `json_string.csv` | 26 | `json.Marshal` on 26 probe strings, 5 of them not valid UTF-8 | input, encoded |
 //! | `ssl_state.csv` | 17 | `sslEnabled()` over 17 config states | ready flag, the Chinese error text |
 //! | `remote_host.csv` | 486 | `clientAddress()` over 18 addresses × 9 header chains × 3 trust groups | the address the limiter keys on |
+//! | `subpath.csv` | 1,725 | the eight unexported `r.URL.Path` remainder helpers, called from inside package `api` | id, sub-action/flag, ok |
 //!
 //! The Go harnesses are `/tmp/eyves-impl/refbackend/internal/api/loginlimit_oracle_test.go` and
 //! `/tmp/eyves-impl/refbackend/internal/server/routeoracle_test.go` (RS-07a/b) plus
@@ -41,6 +42,14 @@
 //!     ./internal/server/
 //! ```
 //!
+//! RS-08a's oracle is not in `refbackend` at all: it runs against the pinned upstream tree itself,
+//! because these helpers are unexported and only package `api` can call them.
+//!
+//! ```text
+//! cd /tmp/eyves-3.6.37/backend && GOTOOLCHAIN=go1.26.11 GOPROXY=off \
+//!   EYVES_RS_OUT=/tmp/rs08/subpath.csv go test ./internal/api -run TestRealSubPathOracle -count=1
+//! ```
+//!
 //! `routes.csv` is the only fixture here whose *inputs* are also data: the probe list comes from the
 //! registered patterns, and the Go harness refuses to verify a fixture that is missing probes it now
 //! runs, so coverage cannot shrink by accident.
@@ -58,6 +67,7 @@ use eyves_http::login_limit::{
     SharedError, SharedWindow, login_rate_limited, login_window_key,
 };
 use eyves_http::routes::{Match, Frontend, REGISTRATIONS};
+use eyves_http::subpath;
 use eyves_http::serve;
 use eyves_http::serve::{
     FORBIDDEN, MOVED_PERMANENTLY, PANEL_ACCESS_BLOCKED_MESSAGE, PANEL_ACCESS_DENIED_MESSAGE,
@@ -1157,6 +1167,218 @@ fn client_address_direct_peer_matches_upstream() {
     assert!(failures.is_empty(), "clientAddress diverged:\n{}", failures.join("\n"));
 }
 
+// ---- RS-08a: how a subtree handler carves an id out of `r.URL.Path` ----------------------------
+
+/// `subpath.csv`: what each of the eight unexported remainder helpers answers for one path.
+///
+/// The oracle is `go test` **inside package `api`**
+/// (`/tmp/eyves-3.6.37/backend/internal/api/zz_rs08_oracle_test.go`), because none of these functions is
+/// exported and RT-24 forbids substituting a transcription of the source for a real answer. Run it twice
+/// and compare bytes (RT-50); the file is stable, 1,725 rows of 75 paths × 23 (helper, prefix) families.
+///
+/// Every cell is an escaped byte string and 92 of the paths are not valid UTF-8 at all, which is why
+/// [`subpath`] takes `&[u8]`: 72 of Go's *answers* are themselves non-UTF-8 bytes that a handler goes on
+/// to use as a lookup key, and a `&str` API could not replay those rows rather than merely being
+/// inconvenient.
+///
+/// The ten counters below the replay are the findings, and each is a claim about upstream rather
+/// than about this port:
+///
+/// * `node_ok_without_prefix` — `splitNodeSubPath` (`nodes.go:2957`) has **no `HasPrefix` guard**, unlike
+///   `ipamSubPath` and `parseNetworkIDPath`. A path that does not carry `/api/nodes/` still parses, so
+///   `x/heartbeat` yields `("x", "heartbeat", true)`. Unreachable through the mux (`r.URL.Path` always
+///   begins with `/`, and all 48 of those rows lack a leading slash) but not through `agent_gateway.go:32`,
+///   which builds its own mux. The counterpart, `node_ok_with_empty_id`, is **zero** — which is the proof
+///   that the `nodeID == ""` half of the check at `nodes.go:100` cannot fire.
+/// * `failover_lost` — `networkIDFromPath` (`network.go:159`) throws away the `failover` flag that
+///   `parseNetworkIDPath` just computed, so a path ending in `/failover` yields its **parent's** id. Eight
+///   of the twelve are regions and ISOs, which have no failover concept at all: `GET /api/isos/x/failover`
+///   is answered as ISO `x`, not as a miss.
+/// * `id_holds_a_slash` — no helper checks that what it extracted is one path segment. 534 answers contain
+///   a `/`, including `apiKeyIDFromPath("/api/api-keys/api/v1/api-keys/x")` = `api/v1/api-keys/x`, because
+///   `apikey.go:94-95` strips two prefixes *in sequence* and the second can only fire on what the first
+///   left behind.
+/// * `both_alias_prefixes` — 4 rows are the converse, where **one path carries both aliases** and so both
+///   `TrimPrefix` calls fire: `/api/api-keys//api/v1/api-keys/x` answers `x`, and the same shape under
+///   `/api/v1/admins/` answers `x` for the admin id. These four rows are the only evidence in the corpus
+///   that the two trims happen in a particular *order* — before they were added, swapping that order was a
+///   defect the 1,518-row file could not see.
+/// * `ipam_action_deep` — `ipamSubPath` splits with `SplitN(rest, "/", 2)` (`ipam.go:744`), so the second
+///   value is *not* an action token but an unbounded remainder: 81 rows put a slash inside it. A handler
+///   that `switch`es on it exactly is safe; one that uses `strings.HasPrefix` on it is a routing oracle.
+/// * `not_a_subslice` — every byte answer Go returned is a contiguous run of bytes from the input path, so
+///   this layer percent-decodes, lower-cases and normalises nothing. `/api/nodes/x%2fheartbeat` keeps its
+///   literal `%2f` *as text* — the decoding happened earlier, in `net/url`, and is pinned by RS-07c. That
+///   is the property RS-08b's dispatch trees may rely on.
+#[test]
+fn subpath_helpers_match_go() {
+    let rows = records("subpath.csv");
+    let mut failures: Vec<String> = Vec::new();
+    let mut counts: BTreeMap<String, usize> = BTreeMap::new();
+    let mut non_utf8_path = 0usize;
+    let mut non_utf8_id = 0usize;
+    let mut node_ok_without_prefix = 0usize;
+    let mut node_ok_with_empty_id = 0usize;
+    let mut id_holds_a_slash = 0usize;
+    let mut failover_lost = 0usize;
+    let mut failover_lost_foreign = 0usize;
+    let mut ipam_action_deep = 0usize;
+    let mut not_a_subslice = 0usize;
+    let mut both_alias_prefixes = 0usize;
+    const IP_GROUPS: &[u8] = b"/api/ip-groups/";
+    const NODE_PREFIX: &[u8] = b"/api/nodes/";
+    const FAILOVER: &[u8] = b"/failover";
+    // Spelled out rather than read from [`subpath`], so a port holding the wrong prefix constant moves this
+    // counter instead of staying consistent with itself.
+    const ALIAS_PAIRS: [(&[u8], &[u8]); 2] =
+        [(b"/api/api-keys/", b"/api/v1/api-keys/"), (b"/api/v1/admins/", b"/api/admins/")];
+
+    let tf = |v: bool| -> Vec<u8> { if v { b"true".to_vec() } else { b"false".to_vec() } };
+    let substring = |hay: &[u8], needle: &[u8]| -> bool {
+        needle.is_empty() || hay.windows(needle.len()).any(|w| w == needle)
+    };
+
+    for (i, row) in rows.iter().enumerate() {
+        let helper = row[0].as_str();
+        *counts.entry(helper.to_string()).or_insert(0) += 1;
+        let path = unescape_cell(&row[1]);
+        let prefix = unescape_cell(&row[2]);
+        let want = (unescape_cell(&row[3]), unescape_cell(&row[4]), unescape_cell(&row[5]));
+        if std::str::from_utf8(&path).is_err() {
+            non_utf8_path += 1;
+        }
+        let got: (Vec<u8>, Vec<u8>, Vec<u8>) = match helper {
+            "ipamSubPath" | "ipamSubPathMiss" => {
+                let (id, action) = subpath::ipam_sub_path(&path, &prefix);
+                (id.to_vec(), action.to_vec(), Vec::new())
+            }
+            "parseNetworkIDPath" => match subpath::parse_network_id_path(&path, &prefix) {
+                Some((id, failover)) => (id.to_vec(), tf(failover), tf(true)),
+                None => (Vec::new(), tf(false), tf(false)),
+            },
+            "networkIDFromPath" => (subpath::network_id_from_path(&path, &prefix).to_vec(), Vec::new(), Vec::new()),
+            "splitNodeSubPath" => match subpath::split_node_sub_path(&path) {
+                Some((id, rest)) => (id.to_vec(), rest.to_vec(), tf(true)),
+                None => (Vec::new(), Vec::new(), tf(false)),
+            },
+            "apiKeyIDFromPath" => (subpath::api_key_id_from_path(&path).to_vec(), Vec::new(), Vec::new()),
+            "adminPathRest" => (subpath::admin_path_rest(&path).to_vec(), Vec::new(), Vec::new()),
+            "adminIDFromPath" => (subpath::admin_id_from_path(&path).to_vec(), Vec::new(), Vec::new()),
+            "subUserAPIKeyIDFromPath" => {
+                (subpath::sub_user_api_key_id_from_path(&path).to_vec(), Vec::new(), Vec::new())
+            }
+            other => panic!("row {i} names {other}, which this corpus does not know"),
+        };
+        if got != want {
+            failures.push(format!(
+                "row {i} {helper}(path={}, prefix={}): port returns ({}, {}, {}), Go said ({}, {}, {})",
+                shown(&path),
+                shown(&prefix),
+                shown(&got.0),
+                shown(&got.1),
+                shown(&got.2),
+                shown(&want.0),
+                shown(&want.1),
+                shown(&want.2),
+            ));
+        }
+        let answers: Vec<&[u8]> = match helper {
+            "ipamSubPath" | "ipamSubPathMiss" => vec![&got.0, &got.1],
+            _ => vec![&got.0],
+        };
+        for cell in answers {
+            if !cell.is_empty() && !substring(&path, cell) {
+                not_a_subslice += 1;
+            }
+        }
+        if !want.0.is_empty() {
+            if std::str::from_utf8(&want.0).is_err() {
+                non_utf8_id += 1;
+            }
+            if want.0.contains(&b'/') {
+                id_holds_a_slash += 1;
+            }
+        }
+        match helper {
+            "splitNodeSubPath" => {
+                if want.2 == b"true" {
+                    if !path.starts_with(NODE_PREFIX) {
+                        node_ok_without_prefix += 1;
+                    }
+                    if want.0.is_empty() {
+                        node_ok_with_empty_id += 1;
+                    }
+                }
+            }
+            "ipamSubPath" if want.1.contains(&b'/') => ipam_action_deep += 1,
+            "apiKeyIDFromPath" | "adminPathRest" => {
+                let (first, second) =
+                    if helper == "apiKeyIDFromPath" { ALIAS_PAIRS[0] } else { ALIAS_PAIRS[1] };
+                if path.starts_with(first) && path[first.len()..].starts_with(second) {
+                    both_alias_prefixes += 1;
+                }
+            }
+            "networkIDFromPath" => {
+                let stripped: &[u8] =
+                    if path.starts_with(&prefix) { &path[prefix.len()..] } else { &path };
+                // strings.Trim(stripped, "/") for bytes: `[u8]::trim_matches` is unstable, and this is
+                // the same primitive the port needs, so it is spelled out here rather than imported.
+                let first = stripped.iter().position(|c| *c != b'/').unwrap_or(stripped.len());
+                let last = stripped
+                    .iter()
+                    .rposition(|c| *c != b'/')
+                    .map_or(first, |x| x + 1);
+                let trimmed = &stripped[first..last];
+                if trimmed.ends_with(FAILOVER) && trimmed != want.0.as_slice() {
+                    failover_lost += 1;
+                    if prefix != IP_GROUPS {
+                        failover_lost_foreign += 1;
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    assert_eq!(
+        counts,
+        [
+            ("adminIDFromPath".to_string(), 225usize),
+            ("adminPathRest".to_string(), 225),
+            ("apiKeyIDFromPath".to_string(), 225),
+            ("ipamSubPath".to_string(), 225),
+            ("ipamSubPathMiss".to_string(), 225),
+            ("networkIDFromPath".to_string(), 225),
+            ("parseNetworkIDPath".to_string(), 75),
+            ("splitNodeSubPath".to_string(), 225),
+            ("subUserAPIKeyIDFromPath".to_string(), 75),
+        ]
+        .into_iter()
+        .collect::<BTreeMap<String, usize>>(),
+        "subpath.csv helper coverage moved"
+    );
+    // The guard arm: ipamSubPath is called against a prefix the path does not carry in 225 of its rows.
+    assert_eq!(
+        rows.iter()
+            .filter(|r| r[0] == "ipamSubPathMiss")
+            .filter(|r| r[3].is_empty() && r[4].is_empty())
+            .count(),
+        225,
+        "every non-matching prefix must answer the empty pair (`ipam.go:737-739`)"
+    );
+    assert_eq!(non_utf8_path, 92, "paths no Rust String can hold");
+    assert_eq!(non_utf8_id, 72, "answers no Rust String can hold");
+    assert_eq!(node_ok_without_prefix, 48, "`splitNodeSubPath` parses paths it was not meant to see");
+    assert_eq!(node_ok_with_empty_id, 0, "so `nodes.go:100`'s `nodeID == \"\"` arm is dead code");
+    assert_eq!(id_holds_a_slash, 534, "no helper validates that an id is one segment");
+    assert_eq!(failover_lost, 12, "`networkIDFromPath` discards the failover flag it just computed");
+    assert_eq!(failover_lost_foreign, 8, "and does so for regions and ISOs, which have no failover");
+    assert_eq!(ipam_action_deep, 81, "`ipamSubPath`'s second value is a remainder, not a token");
+    assert_eq!(both_alias_prefixes, 4, "one path can carry both aliases, and then both trims fire");
+    assert_eq!(not_a_subslice, 0, "an answer that is not a run of the input bytes means hidden decoding");
+    assert!(failures.is_empty(), "sub-path helpers diverged:\n{}", failures.join("\n"));
+}
+
 // ---- corpus bookkeeping ---------------------------------------------------------------------
 
 #[test]
@@ -1223,6 +1445,8 @@ fn fixture_corpus_sizes_are_the_ones_the_docs_quote() {
     assert_eq!(edge[5].1, 3 * 18 * 9);
     // RS-07e: what `//go:embed web/**` selects. One row per pattern, oracle = `go build` itself.
     let embedding = [("embed_select.csv", 118usize)];
+    // RS-08a: the path-remainder helpers. 75 paths over 23 (helper, prefix) families.
+    let subpath = [("subpath.csv", 1725usize)];
     let mut embedding_total = 0usize;
     for (name, rows) in embedding {
         let got = records(name).len();
@@ -1234,4 +1458,19 @@ fn fixture_corpus_sizes_are_the_ones_the_docs_quote() {
         embedding_total += got;
     }
     assert_eq!(embedding_total, 118, "total RS-07e differential records");
+    let mut subpath_total = 0usize;
+    for (name, rows) in subpath {
+        let got = records(name).len();
+        assert_eq!(
+            got, rows,
+            "{name} now has {got} records, not {rows}: regenerate the corpus deliberately, then \
+             update this test, the table above, and NOTICE"
+        );
+        subpath_total += got;
+    }
+    // 75 paths, 23 (helper, prefix) families: 3 for ipamSubPath and 3 each for its miss arm, the two
+    // network helpers, the node split and both api-key/admin pairs, one each for parseNetworkIDPath and
+    // subUserAPIKeyIDFromPath. 75 × 23 = 1,725, and `subpath_helpers_match_go` asserts the per-helper
+    // breakdown as well, so the total cannot stay right by trading one helper's rows for another's.
+    assert_eq!(subpath_total, 75 * 23, "total RS-08a differential records");
 }
