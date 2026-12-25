@@ -1221,4 +1221,17 @@ fn fixture_corpus_sizes_are_the_ones_the_docs_quote() {
     assert_eq!(edge[2].1, 5 * 17);
     assert_eq!(edge[3].1, 20 + 6);
     assert_eq!(edge[5].1, 3 * 18 * 9);
+    // RS-07e: what `//go:embed web/**` selects. One row per pattern, oracle = `go build` itself.
+    let embedding = [("embed_select.csv", 118usize)];
+    let mut embedding_total = 0usize;
+    for (name, rows) in embedding {
+        let got = records(name).len();
+        assert_eq!(
+            got, rows,
+            "{name} now has {got} records, not {rows}: regenerate the corpus deliberately, then \
+             update this test, the table above, and NOTICE"
+        );
+        embedding_total += got;
+    }
+    assert_eq!(embedding_total, 118, "total RS-07e differential records");
 }

@@ -20,6 +20,7 @@
 //! | [`serve`] | **RS-07c** — HTTP→HTTPS 301, the two denial shapes, `sslEnabled` | `server.go:1094-1160`, `access_policy.go`, `net/http.Redirect` |
 //! | [`edge`] | **RS-07d** — the assembly: axum router, hyper connection, rustls, the layer chain | `server.go:693-720,879-897,954-1160` |
 //! | [`login_limit`] | failed-login throttle — sliding window, identity cap, Redis fixed window | `api/ratelimit.go:17-147`, `api/redisgate.go:22-35` |
+//! | [`embedtree`] | **RS-07e** — which files `//go:embed web/**` selects, and the five build errors it can raise | `embed.go:9`, `cmd/go/internal/load/pkg.go:2122-2305`, `cmd/go/internal/fsys/glob.go` |
 //!
 //! `edge` is the only module here that opens a socket; everything above it is a decision function, so
 //! RS-07a…c stay reviewable (and testable) without a web framework in the graph. Envelopes and request
@@ -32,6 +33,7 @@
 pub mod admin_path;
 pub mod clientip;
 pub mod edge;
+pub mod embedtree;
 pub mod login_limit;
 pub mod policy;
 pub mod routes;
@@ -44,6 +46,7 @@ pub use admin_path::{
     normalize_admin_path,
 };
 pub use clientip::{client_address, direct_peer};
+pub use embedtree::{Entry, Kind, Outcome, resolve_embed};
 pub use login_limit::{
     DEFAULT_MAX_FAIL, DEFAULT_MAX_KEYS, DEFAULT_WINDOW_US, JSON_CONTENT_TYPE, LOGIN_RATE_LIMITED_BODY,
     LOGIN_RATE_LIMITED_MESSAGE, LOGIN_RATE_LIMITED_STATUS, LOGIN_WINDOW_KEY_PREFIX, LoginDenial,

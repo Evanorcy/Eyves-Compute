@@ -3,7 +3,7 @@
 The HTTP edge of the EyvesCloud v3.6.37 Rust port (Apache-2.0): what a request line becomes,
 which registration answers it, what a refusal looks like on the wire, and when TLS is on.
 Ported as **decision functions**, not as middleware — only `edge.rs` opens a socket, which is
-what keeps the other nine modules reviewable and testable without a web framework in the graph.
+what keeps the other ten modules reviewable and testable without a web framework in the graph.
 
 Depends on `eyves-core`, and it is the one crate in the workspace allowed the HTTP stack:
 `axum`, `tokio`, `tower`, `tower-http`, `hyper`, `hyper-util`, `http`, `http-body-util`,
@@ -11,7 +11,7 @@ Depends on `eyves-core`, and it is the one crate in the workspace allowed the HT
 
 ## What lives here
 
-10 files / 4,380 source lines. Upstream `internal/server` is 1,231 non-test lines across 11
+11 files / 4,981 source lines. Upstream `internal/server` is 1,231 non-test lines across 11
 files; `edge.rs` is bigger than that package because it is where axum's layer chain, rustls and
 the hyper accept loop get assembled to reproduce behaviour Go spread over `server.go` plus
 `net/http` internals.
@@ -27,12 +27,13 @@ the hyper accept loop get assembled to reproduce behaviour Go spread over `serve
 | `target.rs` | 186 | **RS-07c** — request line → `url.URL` → the key the matcher uses | `net/http.readRequest`, `net/url.ParseRequestURI` |
 | `admin_path.rs` | 152 | **F-1** — the configurable admin entry path | `config.go:1281-1342, 1400-1409` |
 | `clientip.rs` | 66 | **RS-07c** — the peer half of `clientAddress` | `server.go:52-64` |
-| `lib.rs` | 77 | — | module table |
+| `embedtree.rs` | 598 | **RS-07e** — which files `//go:embed web/**` selects, and the five build errors | `cmd/go/internal/load/pkg.go:2122-2305`, `cmd/go/internal/fsys/glob.go`, `path/match.go` |
+| `lib.rs` | 80 | — | module table |
 
 ## Contract surface
 
-11 corpora under `tests/` (3,862 file lines, header included), replayed by
-`tests/http_contract.rs` and `tests/edge_assembly.rs`. Oracles:
+12 corpora under `tests/` (3,981 file lines, header included), replayed by
+`tests/http_contract.rs`, `tests/edge_assembly.rs` and `tests/embed_replay.rs`. Oracles:
 `refbackend/internal/server/routeoracle_test.go` (both route files) and
 `refbackend/internal/server/adapteroracle_test.go` (the adapter five), plus
 `refbackend/internal/api/loginlimit_oracle_test.go` for the three `login_*.csv`.
@@ -42,6 +43,17 @@ The two that carry the weight:
 - `route_table.csv` — **341 rows**, produced by a `go/ast` walk of `server.go`, not by a
   transcription: a route added upstream fails a test here instead of 404-ing in production.
   Each row carries source line, CORS flag, guard list and handler symbol.
+- `embed_select.csv` — **118 rows** of `//go:embed` selections and build errors, and the one corpus
+  here whose oracle is not a `_test.go`: `//go:embed` is resolved by the compiler, so each pattern was
+  compiled as its own throwaway module under `GOTOOLCHAIN=go1.26.11` and the row records what the
+  resulting `embed.FS` held. `tree` and `out` are length-prefixed (RT-51) because paths carry spaces
+  and CSS bodies carry colons. The rules it pins that a reading of the Go docs gets wrong are in
+  `NOTICE` §6; `embedtree.rs` replays all 118 byte for byte, so the file is no longer an oracle with no
+  port. 41 of those rows came from a second, deliberately-unseen batch written *after* the port existed
+  — the anti-overfitting check — and two candidate rows were thrown away rather than committed, the
+  ones only `isBadEmbedName` would have caught (`web/.git` named directly, `web/a*b` reached through
+  `web/a\*b`), because keeping a corpus green by porting a rule the card records as unported is not
+  evidence, it is laundering.
 - `routes.csv` — **639 request probes × 2 build shapes** (frontend embedded / not), i.e. the
   mux's actual answer: match, 404, or 307 and to what. That is where the subtleties live — the
   bare-subtree redirect applies to CONNECT while the uncleaned-path one does not, and a
@@ -60,8 +72,13 @@ no pattern carries a host, no pattern contains a wildcard or `?`.
   decisions that `eyves-configstore` has had real implementations for since RS-04b. Wiring them
   is assembly (RS-09), not porting; until then 403 and TLS-path judgements have shape evidence
   only, and `NOTICE` §6 says so.
-- **RD-10** — static asset embedding (`include_dir`-equivalent) is not decided; `spa.rs` is
-  pinned for the placeholder logic, not for where the bytes come from.
+- **RD-10** — the *selection* half is ported and replayed (`embedtree.rs`, RS-07e), but the emit
+  half is not: no `build.rs` turns a selected list into `include_bytes!` yet, so `spa.rs` is still
+  pinned for the placeholder logic rather than for where the bytes come from. The open question is
+  deliberately narrow — which directory a Rust build embeds (upstream embeds `web/**`, produced by
+  the frontend's `npm build`), and what a build with no `web/` present should do. A `build.rs` that
+  fails the workspace whenever `dist/` is missing is not an acceptable answer, so this needs the
+  decision recorded before the code.
 - **RT-12** — `docs/API-V2.md` covers 20 of 222 v2 endpoints; C-98 requires it to be generated
   from `contracts/openapi-v2.json` once RD-17 lands.
 - **RT-9 (the half that is not here)** — the 47 subtree patterns mean a handler receives whole

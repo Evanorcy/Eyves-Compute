@@ -1348,7 +1348,9 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
   That order narrows where a *real upstream Go answer* is on record, so the
   boundary is written down rather than left to be discovered. Everything under
   "pinned" below was replayed byte for byte against Go output captured in
-  eyves-impl/refbackend (75 corpus files, 29,676 lines, counted 2026-12-24).
+  eyves-impl/refbackend (75 corpus files, 29,717 lines, counted 2026-12-25; 41 of
+  those lines are `embed_select.csv` rows whose oracle is `go build` on this
+  host, not a file in that tree - see §6).
   Everything under "not pinned" is a translation whose only evidence today is
   that it compiles, that its own tests pass, and - where an injection entry
   exists - that a deliberate defect turns the suite red.
@@ -1509,23 +1511,60 @@ Updated on: 2026-12-24 (RS-04b-2a: the `EyvescloudConfig` struct closure — 76 
                       typing, the WS subprotocol echo), not against a rendered
                       DOM diff of the React original.
     internal/server   the *static embedding* half only. `embed_select.csv`
-                      (77 rows) records what `go build` does with a `//go:embed`
+                      (118 rows) records what `go build` does with a `//go:embed`
                       pattern - which files it selects and the exact text of the
-                      four build errors - measured by compiling one throwaway
-                      module per pattern, because `cmd/go/internal/load` resolves
+                      build errors - measured by compiling one throwaway module
+                      per pattern, because `cmd/go/internal/load` resolves
                       directives at build time and exposes nothing a test can
-                      call. Nothing under crates/ replays it yet: the Rust
-                      counterpart (`eyves-http/src/embedtree.rs` plus a std-only
-                      `build.rs`) is the card in progress, so until that replay
-                      exists the file is an oracle with no port, not evidence of
-                      equivalence (RT-24). Two facts the harness settled that a
-                      reasonable reading of the Go docs would have got wrong: a
+                      call. That recipe re-derives on this build host - go1.26.11
+                      is reachable through `GOTOOLCHAIN` - so it is the one corpus
+                      here whose oracle does not depend on `eyves-impl/refbackend`
+                      being present: all 118 `out` cells were reproduced from
+                      their `tree` cells on 2026-12-25, and the recipe was proven
+                      on the 77 rows that already existed before the port was
+                      touched. `eyves-http/src/embedtree.rs` replays all 118 rows
+                      byte for byte via `tests/embed_replay.rs`, so RT-24 is
+                      closed for this file: it is a port with evidence, not an
+                      oracle with none. 41 of the rows came from a second batch
+                      written *after* the port existed, as the anti-overfitting
+                      check; it is what found the two divergences below, and two
+                      further candidate rows were thrown away rather than
+                      committed (`web/.git` named directly, `web/a*b` reached
+                      through `web/a\*b`) because the only rule that would catch
+                      them is one this file records as unported, and quietly
+                      porting a rule to keep a corpus green is laundering, not
+                      evidence. The emit half is still missing - no std-only
+                      `build.rs` turns a selected list into `include_bytes!`, so
+                      where the bytes come from stays undecided (RD-10). Two rules
+                      of the resolver are ported as documented gaps rather than
+                      guessed at, because no committed row exercises them: the
+                      `go.mod` arm of the ancestor walk (a Rust build has no
+                      module boundary to stop at) and `isBadEmbedName`, whose four
+                      VCS names are all dot-prefixed and so already take the same
+                      verdict from the `.`/`_` rule. Facts the replay settled that
+                      a reading of the Go docs would get wrong: `io/fs.ValidPath`
+                      has *no* backslash rule - unlike `path/filepath.ValidPath` -
+                      so `web/a\b.txt` is a glob at all, and `path.Match` then eats
+                      the backslash as an escape, selecting `web/ab.txt`. A
                       wildcard that hits a name directly keeps `.`- and
                       `_`-prefixed entries - which is why upstream's
                       `//go:embed web/**` compiles against a directory holding
                       only `.gitkeep` - while the recursion into a matched
-                      *directory* drops them again; and `**` does not cross a
-                      path separator, so `web/**` is `web/*`. RD-10 named
+                      *directory* drops them again. `**` does not cross a path
+                      separator, so `web/**` is `web/*`. And the `Glob` the
+                      resolver calls is `cmd/go/internal/fsys/glob.go` - a copy of
+                      `path/filepath`'s - not `io/fs/glob.go`, which the module
+                      docs never mention; the two differ where this port can see
+                      it, in the arm for a pattern with no metacharacters:
+                      `fsys` tests existence with `Lstat`, `io/fs` with `Stat`. So
+                      a symlink named directly is a *match* that then fails as
+                      "cannot embed irregular file", not "no matching files
+                      found", and `hasMeta` counts `\` as meta in `fsys` but not in
+                      `io/fs`. Following links for ancestors - which `Lstat` does,
+                      because POSIX resolves them - is what surfaces the next
+                      error: `web/lnk/*` through a linked directory reaches
+                      `web/lnk/x` and then fails as "in non-directory web/lnk"
+                      rather than embedding through the link. RD-10 named
                       `rust-embed`; it and `include_dir` are absent from the
                       offline registry, so the decision is corrected to
                       `build.rs` + `include_bytes!`. `whmcs`'s
